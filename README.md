@@ -3,7 +3,13 @@
 **Status: In Development — planning and documentation**  
 **Planning initiated:** December 28, 2026 · **Type:** Personal educational capstone · **Environment:** Fictional financial services company
 
-![Three-phase project roadmap: honeypot and security operations, Windows 11 STIG assessments, and AI security assurance. All three technical phases are planned.](assets/roadmap.svg)
+## Course Phase 0 — Honeypot Architecture
+
+![Cyber Range Phase 0 reference architecture: Windows 11 honeypot VM with MySQL, network security boundaries, database log collection and endpoint monitoring.](assets/phase-0-honeypot-architecture.webp)
+
+*Source: Cyber Range Phase 0 instructional architecture, provided for this project. This is the planned course design, not evidence of a deployed configuration.*
+
+The project retains the same student VM throughout. The diagram is a course reference; the lab's actual configuration, effective network controls, and telemetry paths will be documented and verified during implementation. MySQL log ingestion through Azure Monitor Agent and a Data Collection Rule will be checked separately from Microsoft Defender for Endpoint onboarding. Any planned exposure must be explicitly authorized and subject to verified isolation and monitoring safeguards.
 
 ## Project Overview
 
