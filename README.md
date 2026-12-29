@@ -1,6 +1,6 @@
 # Keystone Financial | AI Honeypot & STIG Capstone
 
-**Status: In Development — VM deployed and MDE onboarding completed**  
+**Status: In Development — VM, MDE and local MySQL logging verified**  
 **Planning initiated:** December 28, 2026 · **Type:** Personal educational capstone · **Environment:** Fictional financial services company
 
 ## Course Phase 0 — Honeypot Architecture
@@ -27,6 +27,12 @@ Keystone Financial is an educational Azure cyber-range lab combining honeypot se
 
 [View the project tracker and deliverables](PROJECT-TRACKER.md)
 
+## Course Phase 2 — Synthetic Database Baseline
+
+![Synthetic database baseline: 5,134 records across four tables, verified December 29, 2026.](assets/synthetic-database-baseline.svg)
+
+This is my first hands-on SQL and relational database administration exercise. I installed MySQL 8.0.45, populated an instructor-provided synthetic database, verified the record counts, and confirmed that read-only test queries were recorded in the local general query log after service restart. [Read the deployment and validation record](docs/phase-1-secops.md#course-phase-2--mysql-and-synthetic-data).
+
 ## How I Will Evaluate AI
 
 My investigation comes first. I will document the evidence and conclusions independently before reviewing AI-generated findings. The AI will receive equivalent approved evidence without my answers. Both sets of findings will then be assessed against independently established reference evidence.
@@ -44,7 +50,7 @@ The objective is to measure AI performance rather than presume it is correct or 
 
 | Security operations | Controls assessment | AI security |
 | --- | --- | --- |
-| Azure, Windows 11, Microsoft Sentinel, Defender, KQL | Tenable (subject to access), DISA STIG V2R7, PowerShell | AI-assisted analysis, structured outputs, read-only agent design, OWASP and MITRE ATLAS concepts |
+| Azure, Windows 11, MySQL, SQL, Microsoft Sentinel, Defender, KQL | Tenable (subject to access), DISA STIG V2R7, PowerShell | AI-assisted analysis, structured outputs, read-only agent design, OWASP and MITRE ATLAS concepts |
 
 Actual tools, configuration and benchmark applicability will be verified as the project develops.
 
@@ -60,4 +66,4 @@ All activities are limited to authorized, isolated lab infrastructure. Public ma
 
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
-**Current milestone (December 28, 2026):** Deployed one Windows 11 Pro VM in the assigned Azure Cyber Range, reviewed its subnet- and NIC-level network security group configuration, accessed the host through Bastion and completed MDE onboarding. I located the device in Defender Advanced Hunting (`DeviceInfo`) and reported a healthy sensor. The next steps are confirming effective connectivity restrictions and process telemetry, then establishing the dummy database and log collection. No incident findings, STIG remediations or AI evaluation results are claimed yet.
+**Current milestone (December 29, 2026):** Course Phases 1–2 completed: VM and MDE onboarding, MySQL installation, 5,134 synthetic records and local general query log verification. Next: Azure Monitor Agent / Data Collection Rule, Log Analytics ingestion, effective connectivity verification and baseline detections. Honeypot activation, incident findings, STIG remediations and AI evaluation remain pending.
