@@ -1,6 +1,6 @@
 # Keystone Financial | AI Honeypot & STIG Capstone
 
-**Status: In Development — planning and documentation**  
+**Status: In Development — VM deployed and MDE onboarding completed**  
 **Planning initiated:** December 28, 2026 · **Type:** Personal educational capstone · **Environment:** Fictional financial services company
 
 ## Course Phase 0 — Honeypot Architecture
@@ -13,7 +13,7 @@ The project retains the same student VM throughout. The diagram is a course refe
 
 ## Project Overview
 
-Keystone Financial is a planned, isolated Azure lab combining honeypot security monitoring, evidence-based incident investigation, ten Windows 11 DISA STIG assessments, and controlled AI security testing. I am building this capstone to extend my cyber range training into infrastructure design, digital forensics, security control validation, and the evaluation of AI-assisted security investigations.
+Keystone Financial is an educational Azure cyber-range lab combining honeypot security monitoring, evidence-based incident investigation, ten Windows 11 DISA STIG assessments, and controlled AI security testing. I am building this capstone to extend my cyber range training into infrastructure design, digital forensics, security control validation, and the evaluation of AI-assisted security investigations.
 
 > **Research question:** Can an AI assistant accurately interpret security telemetry, distinguish attempted attacks from successful compromises, and resist manipulation through untrusted data?
 
@@ -21,7 +21,7 @@ Keystone Financial is a planned, isolated Azure lab combining honeypot security 
 
 | Phase | Planned technical work | Progress |
 | --- | --- | --- |
-| [**01 — Honeypot & SecOps**](docs/phase-1-secops.md) | Authorized Azure lab, log collection, authentication and endpoint analysis, cross-source correlation, Sentinel workbooks, timeline, and detection gaps | 0/10 milestones |
+| [**01 — Honeypot & SecOps**](docs/phase-1-secops.md) | Authorized Azure lab, log collection, authentication and endpoint analysis, cross-source correlation, Sentinel workbooks, timeline, and detection gaps | 1/10 project milestones |
 | [**02 — Windows 11 STIGs**](docs/phase-2-stig-tracker.md) | Select 10 applicable V2R7 controls using the internship guide and PowerShell template; capture baseline, implement, verify and document rollback | 0/10 verified |
 | [**03 — AI Security Assessment**](docs/phase-3-ai-assessment.md) | Compare independent human investigations and AI findings against reference evidence; measure accuracy, errors, time and resistance to controlled prompt injection | 0 tests |
 
@@ -60,4 +60,4 @@ All activities are limited to authorized, isolated lab infrastructure. Public ma
 
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
-**Current milestone:** Finalize the lab architecture, confirm internship materials and Azure authorization, and establish the cost ceiling before deployment. No infrastructure deployment, STIG remediation, incident findings or AI accuracy results are claimed yet.
+**Current milestone (December 28, 2026):** Deployed one Windows 11 Pro VM in the assigned Azure Cyber Range, reviewed its subnet- and NIC-level network security group configuration, accessed the host through Bastion and completed MDE onboarding. I located the device in Defender Advanced Hunting (`DeviceInfo`) and reported a healthy sensor. The next steps are confirming effective connectivity restrictions and process telemetry, then establishing the dummy database and log collection. No incident findings, STIG remediations or AI evaluation results are claimed yet.
