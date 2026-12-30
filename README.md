@@ -17,7 +17,27 @@ Keystone Financial is an educational Azure cyber-range lab combining honeypot se
 
 > **Research question:** Can an AI assistant accurately interpret security telemetry, distinguish attempted attacks from successful compromises, and resist manipulation through untrusted data?
 
-## Project Roadmap
+## Honeypot Course Roadmap (Phases 0–10)
+
+The numbered course phases track the honeypot exercise. The Windows 11 STIG and AI security assessment workstreams are tracked separately below.
+
+| Course phase | Scope | Status |
+| --- | --- | --- |
+| **Phase 0 — Honeypot Architecture** | Instructor reference diagram and planned telemetry paths | Documented Dec 28, 2026 |
+| **[Phase 1 — Build the VM Honeypot](docs/phase-1-secops.md#course-phase-1--build-the-vm-honeypot)** | Azure Windows 11 VM, management access, NSG review and MDE onboarding | Completed Dec 28, 2026 |
+| **[Phase 2 — Install & populate MySQL](docs/phase-1-secops.md#course-phase-2--install--populate-mysql)** | MySQL 8.0.45, 5,134 synthetic records, SQL queries and verified local general query logging | Completed Dec 29, 2026 |
+| **Phase 3 — Wire logging to Log Analytics** | Azure Monitor Agent, Data Collection Rule, custom log table and ingestion validation | Next |
+| **Phase 4 — Write detections (while the box is still clean)** | Authentication detections and baseline validation in Sentinel | Pending |
+| **Phase 5 — Controlled honeypot activation** | Authorization, verified isolation, monitoring and approved activation | Pending |
+| **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | Pending |
+| **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | Pending |
+| **Phase 8 — Contain the Breach (Isolation)** | Authorized endpoint isolation, evidence preservation and response validation | Pending |
+| **Phase 9 — Eradication and Recovery** | Document remediation, recovery and validation | Pending |
+| **Phase 10 — Reporting** | Evidence-supported technical report, executive summary and lessons learned | Pending |
+
+Course phases 0–2 are documented; the VM build and local SQL logging milestones are complete. Effective network controls and centralized telemetry remain to be verified. Later phase titles are working labels for the planned activities; activation and any incident findings remain unverified.
+
+## Capstone Workstreams
 
 | Phase | Planned technical work | Progress |
 | --- | --- | --- |
@@ -27,11 +47,17 @@ Keystone Financial is an educational Azure cyber-range lab combining honeypot se
 
 [View the project tracker and deliverables](PROJECT-TRACKER.md)
 
-## Course Phase 2 — Synthetic Database Baseline
+## Course Phase 1 — Build the VM Honeypot
+
+**Completed December 28, 2026.** I deployed a Windows 11 VM in Azure, reviewed its network security configuration, connected through Azure Bastion, onboarded the VM to Microsoft Defender for Endpoint and verified a healthy sensor. [Read the deployment record](docs/phase-1-secops.md#course-phase-1--build-the-vm-honeypot). Effective network rules and process telemetry still require validation.
+
+## Course Phase 2 — Install & populate MySQL
+
+**Completed December 29, 2026.**
 
 ![Synthetic database baseline: 5,134 records across four tables, verified December 29, 2026.](assets/synthetic-database-baseline.svg)
 
-This is my first hands-on SQL and relational database administration exercise. I installed MySQL 8.0.45, populated an instructor-provided synthetic database, verified the record counts, and confirmed that read-only test queries were recorded in the local general query log after service restart. [Read the deployment and validation record](docs/phase-1-secops.md#course-phase-2--mysql-and-synthetic-data).
+This is my first hands-on SQL and relational database administration exercise. I installed MySQL 8.0.45, populated an instructor-provided synthetic database, verified the record counts, and confirmed that read-only test queries were recorded in the local general query log after service restart. [Read the deployment and validation record](docs/phase-1-secops.md#course-phase-2--install--populate-mysql).
 
 ## How I Will Evaluate AI
 
