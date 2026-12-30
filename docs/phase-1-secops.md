@@ -16,7 +16,9 @@
 - [ ] Identify detection gaps, distinguish attempted activity from confirmed compromise and prioritize remediation.
 - [ ] Review and sanitize the report before publishing.
 
-## Course Phase 1 — Deployment record
+## Course Phase 1 — Build the VM Honeypot
+
+**December 28, 2026 · Guided Azure lab**
 
 | Item | Evidence / outcome |
 | --- | --- |
@@ -29,7 +31,7 @@
 
 This completes the course VM-build milestone, not the whole security operations phase. I performed the configuration and checked the device using instructor materials and AI-assisted troubleshooting. Screenshots and raw records remain private; this is a sanitized progress record. No compromise or complete isolation is claimed.
 
-## Course Phase 2 — MySQL and Synthetic Data
+## Course Phase 2 — Install & populate MySQL
 
 **December 29, 2026 · Guided lab with AI-assisted troubleshooting**
 
