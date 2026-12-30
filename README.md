@@ -1,6 +1,6 @@
 # Keystone Financial | AI Honeypot & STIG Capstone
 
-**Status: In Development — VM, MDE and centralized MySQL logging verified**  
+**Status: In Development — VM, MDE, centralized logging and authentication detection queries verified**  
 **Planning initiated:** December 28, 2026 · **Type:** Personal educational capstone · **Environment:** Fictional financial services company
 
 ## Course Phase 0 — Honeypot Architecture
@@ -27,21 +27,21 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **[Phase 1 — Build the VM Honeypot](docs/phase-1-secops.md#course-phase-1--build-the-vm-honeypot)** | Azure Windows 11 VM, management access, NSG review and MDE onboarding | Completed Dec 28, 2026 |
 | **[Phase 2 — Install & populate MySQL](docs/phase-1-secops.md#course-phase-2--install--populate-mysql)** | MySQL 8.0.45, 5,134 synthetic records, SQL queries and verified local general query logging | Completed Dec 29, 2026 |
 | **[Phase 3 — Wire logging to Log Analytics](#course-phase-3--wire-logging-to-log-analytics)** | Azure Monitor Agent, Data Collection Rule, custom log table and ingestion validation | Completed Dec 30, 2026 |
-| **Phase 4 — Write detections (while the box is still clean)** | Authentication detections and baseline validation in Sentinel | Next |
-| **Phase 5 — Controlled honeypot activation** | Authorization, verified isolation, monitoring and approved activation | Pending |
+| **[Phase 4 — Write detections (while the box is still clean)](#course-phase-4--write-detections)** | Two Sentinel scheduled analytics rules and baseline validation | Completed Dec 30, 2026 |
+| **Phase 5 — Controlled honeypot activation** | Authorization, verified isolation, monitoring and approved activation | Next (safety review required) |
 | **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | Pending |
 | **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | Pending |
 | **Phase 8 — Contain the Breach (Isolation)** | Authorized endpoint isolation, evidence preservation and response validation | Pending |
 | **Phase 9 — Eradication and Recovery** | Document remediation, recovery and validation | Pending |
 | **Phase 10 — Reporting** | Evidence-supported technical report, executive summary and lessons learned | Pending |
 
-Course phases 0–3 are documented. The VM build, SQL setup and centralized logging milestones are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels for the planned activities; activation and any incident findings remain unverified.
+Course phases 0–4 are documented. The VM build, SQL setup, centralized logging and detection-query validation milestones are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels for the planned activities; activation and any incident findings remain unverified.
 
 ## Capstone Workstreams
 
 | Phase | Planned technical work | Progress |
 | --- | --- | --- |
-| [**01 — Honeypot & SecOps**](docs/phase-1-secops.md) | Authorized Azure lab, log collection, authentication and endpoint analysis, cross-source correlation, Sentinel workbooks, timeline, and detection gaps | 1/10 fully verified project milestones; monitoring partially verified |
+| [**01 — Honeypot & SecOps**](docs/phase-1-secops.md) | Authorized Azure lab, log collection, authentication and endpoint analysis, cross-source correlation, Sentinel workbooks, timeline, and detection gaps | 2/10 project milestones complete; monitoring partially verified |
 | [**02 — Windows 11 STIGs**](docs/phase-2-stig-tracker.md) | Select 10 applicable V2R7 controls using the internship guide and PowerShell template; capture baseline, implement, verify and document rollback | 0/10 verified |
 | [**03 — AI Security Assessment**](docs/phase-3-ai-assessment.md) | Compare independent human investigations and AI findings against reference evidence; measure accuracy, errors, time and resistance to controlled prompt injection | 0 tests |
 
@@ -81,6 +81,28 @@ Configured a custom text log Data Collection Rule (DCR), confirmed Azure Monitor
 
 [Read the Phase 3 verification record, sanitized queries and evidence limitations](docs/phase-1-secops.md#course-phase-3--wire-logging-to-log-analytics).
 
+## Course Phase 4 — Write detections
+
+**Completed December 30, 2026 · Two scheduled Sentinel analytics rules created and reported enabled**
+
+I configured separate Windows and MySQL authentication detections, mapped alert entities, and validated their queries against pre-activation data. The Windows query returned no matching logons; the database query correctly surfaced two known local connections, which I correlated with Phase 3 test activity.
+
+| Detection | Data source | Baseline result | Interpretation |
+| --- | --- | ---: | --- |
+| VM Administrator / Guest successful logon | `DeviceLogonEvents` | 0 | No matching logons in the tested 24-hour window |
+| MySQL successful login | `MySQLAudit_CL` | 2 distinct connections | Expected local Workbench activity from Phase 3 |
+
+| Source event time (UTC, Dec 30, 2026) | Connection ID | Account / origin | Classification |
+| --- | ---: | --- | --- |
+| 12:50:27.145686 | 9 | root / localhost | Expected local connection |
+| 12:50:29.541755 | 10 | root / localhost | Expected local connection |
+
+The Windows rule is scheduled every 10 minutes with a 10-minute lookback; the MySQL rule is scheduled every 5 hours with a 5-hour lookback. Both use medium severity and a threshold of more than zero results. I corrected a device-name placeholder that initially prevented the MySQL query from matching my VM.
+
+**Evidence limits:** The database records are query-test results, not confirmed generated incidents or external compromises. The database query labels candidate successful connections; it does not establish a failed-then-successful sequence or guarantee the origin is an IP address. Scheduled alert delivery and responses remain unverified.
+
+[Read the rule configuration, sanitized KQL and baseline evidence](docs/phase-1-secops.md#course-phase-4--write-detections).
+
 ## How I Will Evaluate AI
 
 My investigation comes first. I will document the evidence and conclusions independently before reviewing AI-generated findings. The AI will receive equivalent approved evidence without my answers. Both sets of findings will then be assessed against independently established reference evidence.
@@ -114,4 +136,4 @@ All activities are limited to authorized, isolated lab infrastructure. Public ma
 
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
-**Current milestone (December 30, 2026):** Course Phases 1–3 completed. Central SQL log ingestion and five endpoint telemetry sources verified. Next: Phase 4 — Write detections and establish a baseline. Effective network controls, activation, incident findings, STIG remediations and AI evaluation remain pending.
+**Current milestone (December 30, 2026):** Course Phases 1–4 completed. Central SQL log ingestion and five endpoint telemetry sources verified; two Sentinel analytics rules configured and queries validated against the pre-activation baseline. Next: Phase 5 safety and authorization review. Scheduled alert delivery, effective network controls, activation, incident findings, STIG remediations and AI evaluation remain pending.
