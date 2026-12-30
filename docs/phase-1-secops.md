@@ -1,6 +1,6 @@
 # Phase 1 — Honeypot & Security Operations
 
-**Status:** In progress — Course Phase 1 (VM and MDE) completed December 28; Course Phase 2 (MySQL and local logging) completed December 29, 2026; Course Phase 3 (centralized log ingestion) completed December 30, 2026.  
+**Status:** In progress — Course Phase 1 (VM and MDE) completed December 28; Course Phase 2 (MySQL and local logging) completed December 29, 2026; Course Phases 3–4 (centralized log ingestion and detection queries) completed December 30, 2026.  
 **Environment:** Fictional financial services company; isolated, authorized lab only.
 
 ## Milestones
@@ -10,7 +10,7 @@
 - [ ] Design and review the isolated lab architecture, management access, outbound restrictions, and emergency shutdown procedure.
 - [x] Configure authorized infrastructure and capture a reproducible configuration record.
 - [ ] Configure monitoring and verify log delivery, time synchronization, retention and visibility.
-- [ ] Establish normal activity with controlled, documented actions.
+- [x] Establish a limited normal-activity baseline with controlled SQL activity and authentication query tests.
 - [ ] Investigate authentication, process and network events; correlate available sources.
 - [ ] Create Sentinel workbooks and evidence-supported timeline.
 - [ ] Identify detection gaps, distinguish attempted activity from confirmed compromise and prioritize remediation.
@@ -108,7 +108,99 @@ union withsource=TableName DeviceInfo, DeviceLogonEvents,
 
 The instructor's VM-filtered export returned **47** database log records (43 Query, 2 Connect, and 2 other/continuation). The device-table export returned **5,552** endpoint records. This establishes end-to-end collection for the test and visibility into five endpoint event sources, not comprehensive coverage or evidence of an attack. Failed login coverage, effective network controls, retention, clock synchronization and detection effectiveness are not yet established.
 
-**Next:** Phase 4 — Write detections while the VM is still in its baseline state.
+**Next milestone at the time:** Phase 4 — Write detections while the VM is still in its baseline state.
+
+## Course Phase 4 — Write detections
+
+**Completed December 30, 2026 · Instructor-guided configuration and AI-assisted troubleshooting**
+
+### Scheduled analytics rule configuration
+
+| Setting | VM logon rule | MySQL login rule |
+| --- | --- | --- |
+| Source | `DeviceLogonEvents` | `MySQLAudit_CL` |
+| Detection | Administrator or Guest + LogonSuccess, scoped to my lab VM | Parse Connect records; exclude access-denied events and connection IDs associated with failures |
+| Severity / tactic | Medium / Initial Access | Medium / Initial Access |
+| Frequency / lookback | 10 minutes / 10 minutes | 5 hours / 5 hours |
+| Alert threshold / grouping | More than 0 / per event | More than 0 / per event |
+| Entity mappings | Account: Name → AccountName; Host: HostName → DeviceName; IP: Address → RemoteIP | IP: Address → IpAddress; Host: HostName → DeviceName |
+| Incident creation | Enabled | Enabled |
+| Alert grouping / suppression | Disabled / not configured | Disabled / not configured |
+| Status | Saved and enabled (student confirmed) | Saved and enabled (student confirmed) |
+
+Existing shared-workspace automation rules were left unchanged. No new automated response is claimed.
+
+### Baseline query evidence
+
+| Detection | Data source | Baseline result | Interpretation |
+| --- | --- | ---: | --- |
+| VM Administrator / Guest successful logon | `DeviceLogonEvents` | 0 | No matching logons in the tested 24-hour window |
+| MySQL successful login | `MySQLAudit_CL` | 2 distinct connections | Expected local Workbench activity from Phase 3 |
+
+| Source event time (UTC, Dec 30, 2026) | Connection ID | Account / origin | Classification |
+| --- | ---: | --- | --- |
+| 12:50:27.145686 | 9 | root / localhost | Expected local connection |
+| 12:50:29.541755 | 10 | root / localhost | Expected local connection |
+
+The two MySQL connection IDs are distinct; repeated display of connection ID 9 in the pasted results was not counted as an additional event. The source timestamps correspond to the earlier Workbench session and the Phase 3 export's two Connect records. The database query's TimeGenerated values were approximately 12:50:28 and 12:50:30 UTC.
+
+### Sanitized detection logic
+
+Instructor-provided KQL, adapted to the assigned lab device; the live device name has been replaced with a placeholder in this public record.
+
+**VM rule**
+
+```kusto
+let MyDevice = "<lab-vm-name>";
+DeviceLogonEvents
+| where DeviceName == MyDevice
+| where AccountName in~ ("administrator", "guest")
+| where ActionType == "LogonSuccess"
+| project TimeGenerated, RemoteIP, AccountName, DeviceName, ActionType, LogonType
+```
+
+**MySQL rule**
+
+```kusto
+let MyDevice = "<lab-vm-name>";
+let MyTimeframe = ago(7d);
+let FailedConnections =
+    MySQLAudit_CL
+    | where TimeGenerated > MyTimeframe
+    | extend RawData = replace_string(RawData, "\t", " ")
+    | extend DeviceName = tostring(split(_ResourceId, "/")[-1])
+    | where DeviceName == MyDevice
+    | where RawData has "Access denied"
+    | extend ConnectionId = extract(@"^\S+\s+(\d+)\s+Connect", 1, RawData)
+    | distinct ConnectionId;
+MySQLAudit_CL
+| where TimeGenerated > MyTimeframe
+| extend RawData = replace_string(RawData, "\t", " ")
+| extend DeviceName = tostring(split(_ResourceId, "/")[-1])
+| where DeviceName == MyDevice
+| where RawData has "Connect"
+| extend ConnectionId = extract(@"^\S+\s+(\d+)\s+Connect", 1, RawData)
+| extend ActionType = case(
+    RawData has "Access denied", "LogonFailure",
+    ConnectionId in (FailedConnections), "Ignore",
+    "LogonSuccess")
+| where ActionType != "Ignore"
+| extend Username = replace_string(tostring(split(tostring(split(RawData,"@")[0]), " ")[-1]), "'", "")
+| extend IpAddress = replace_string(tostring(split(split(RawData,"@")[1], " ")[0]), "'", "")
+| where ActionType == "LogonSuccess"
+| project TimeGenerated, DeviceName, Username, IpAddress, ActionType, RawData
+| order by TimeGenerated desc
+```
+
+### Troubleshooting and detection limitations
+
+- The MySQL table was initially unresolved in the rule preview; the query was retested with the correct workspace context.
+- The copied device placeholder and remaining angle brackets prevented a match. I corrected the exact device name, reran the query and confirmed the known local connections. An empty result alone would not have established a clean baseline until the filter had been checked.
+- The VM rule projects RemoteIP but does not restrict results to public IP addresses.
+- The MySQL rule classifies candidate successful connections by excluding failure records; it does not establish that a failed login preceded a successful one. It can return expected local activity and the parsed IpAddress field may contain a hostname such as localhost. The configured five-hour scheduled window bounds evaluation even though the query contains a seven-day time expression.
+- The query tests demonstrate expected results from available telemetry, not validation of a scheduled alert, incident, failed-authentication coverage or an external compromise.
+
+**Next:** Phase 5 — authorization and safety review before any controlled activation. The investigation record below remains pending until there is actual evidence to investigate.
 
 ## Planned telemetry and evidence
 
