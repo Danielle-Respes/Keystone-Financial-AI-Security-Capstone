@@ -1,6 +1,6 @@
 # Keystone Financial | AI Honeypot & STIG Capstone
 
-**Status: In Development — VM, MDE and local MySQL logging verified**  
+**Status: In Development — VM, MDE and centralized MySQL logging verified**  
 **Planning initiated:** December 28, 2026 · **Type:** Personal educational capstone · **Environment:** Fictional financial services company
 
 ## Course Phase 0 — Honeypot Architecture
@@ -9,7 +9,7 @@
 
 *Source: Cyber Range Phase 0 instructional architecture, provided for this project. This is the planned course design, not evidence of a deployed configuration.*
 
-The project retains the same student VM throughout. The diagram is a course reference; the lab's actual configuration, effective network controls, and telemetry paths will be documented and verified during implementation. MySQL log ingestion through Azure Monitor Agent and a Data Collection Rule will be checked separately from Microsoft Defender for Endpoint onboarding. Any planned exposure must be explicitly authorized and subject to verified isolation and monitoring safeguards.
+The project retains the same student VM throughout. The diagram is a course reference; the lab's actual configuration, effective network controls, and telemetry paths will be documented and verified during implementation. MySQL log ingestion through Azure Monitor Agent and a Data Collection Rule was verified on December 30, separately from Microsoft Defender for Endpoint onboarding. Any planned exposure must be explicitly authorized and subject to verified isolation and monitoring safeguards.
 
 ## Project Overview
 
@@ -26,8 +26,8 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **Phase 0 — Honeypot Architecture** | Instructor reference diagram and planned telemetry paths | Documented Dec 28, 2026 |
 | **[Phase 1 — Build the VM Honeypot](docs/phase-1-secops.md#course-phase-1--build-the-vm-honeypot)** | Azure Windows 11 VM, management access, NSG review and MDE onboarding | Completed Dec 28, 2026 |
 | **[Phase 2 — Install & populate MySQL](docs/phase-1-secops.md#course-phase-2--install--populate-mysql)** | MySQL 8.0.45, 5,134 synthetic records, SQL queries and verified local general query logging | Completed Dec 29, 2026 |
-| **Phase 3 — Wire logging to Log Analytics** | Azure Monitor Agent, Data Collection Rule, custom log table and ingestion validation | Next |
-| **Phase 4 — Write detections (while the box is still clean)** | Authentication detections and baseline validation in Sentinel | Pending |
+| **[Phase 3 — Wire logging to Log Analytics](#course-phase-3--wire-logging-to-log-analytics)** | Azure Monitor Agent, Data Collection Rule, custom log table and ingestion validation | Completed Dec 30, 2026 |
+| **Phase 4 — Write detections (while the box is still clean)** | Authentication detections and baseline validation in Sentinel | Next |
 | **Phase 5 — Controlled honeypot activation** | Authorization, verified isolation, monitoring and approved activation | Pending |
 | **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | Pending |
 | **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | Pending |
@@ -35,13 +35,13 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **Phase 9 — Eradication and Recovery** | Document remediation, recovery and validation | Pending |
 | **Phase 10 — Reporting** | Evidence-supported technical report, executive summary and lessons learned | Pending |
 
-Course phases 0–2 are documented; the VM build and local SQL logging milestones are complete. Effective network controls and centralized telemetry remain to be verified. Later phase titles are working labels for the planned activities; activation and any incident findings remain unverified.
+Course phases 0–3 are documented. The VM build, SQL setup and centralized logging milestones are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels for the planned activities; activation and any incident findings remain unverified.
 
 ## Capstone Workstreams
 
 | Phase | Planned technical work | Progress |
 | --- | --- | --- |
-| [**01 — Honeypot & SecOps**](docs/phase-1-secops.md) | Authorized Azure lab, log collection, authentication and endpoint analysis, cross-source correlation, Sentinel workbooks, timeline, and detection gaps | 1/10 project milestones |
+| [**01 — Honeypot & SecOps**](docs/phase-1-secops.md) | Authorized Azure lab, log collection, authentication and endpoint analysis, cross-source correlation, Sentinel workbooks, timeline, and detection gaps | 1/10 fully verified project milestones; monitoring partially verified |
 | [**02 — Windows 11 STIGs**](docs/phase-2-stig-tracker.md) | Select 10 applicable V2R7 controls using the internship guide and PowerShell template; capture baseline, implement, verify and document rollback | 0/10 verified |
 | [**03 — AI Security Assessment**](docs/phase-3-ai-assessment.md) | Compare independent human investigations and AI findings against reference evidence; measure accuracy, errors, time and resistance to controlled prompt injection | 0 tests |
 
@@ -49,7 +49,7 @@ Course phases 0–2 are documented; the VM build and local SQL logging milestone
 
 ## Course Phase 1 — Build the VM Honeypot
 
-**Completed December 28, 2026.** I deployed a Windows 11 VM in Azure, reviewed its network security configuration, connected through Azure Bastion, onboarded the VM to Microsoft Defender for Endpoint and verified a healthy sensor. [Read the deployment record](docs/phase-1-secops.md#course-phase-1--build-the-vm-honeypot). Effective network rules and process telemetry still require validation.
+**Completed December 28, 2026.** I deployed a Windows 11 VM in Azure, reviewed its network security configuration, connected through Azure Bastion, onboarded the VM to Microsoft Defender for Endpoint and verified a healthy sensor. [Read the deployment record](docs/phase-1-secops.md#course-phase-1--build-the-vm-honeypot). Process telemetry was subsequently verified in Phase 3; effective network rules still require validation.
 
 ## Course Phase 2 — Install & populate MySQL
 
@@ -58,6 +58,28 @@ Course phases 0–2 are documented; the VM build and local SQL logging milestone
 ![Synthetic database baseline: 5,134 records across four tables, verified December 29, 2026.](assets/synthetic-database-baseline.svg)
 
 This is my first hands-on SQL and relational database administration exercise. I installed MySQL 8.0.45, populated an instructor-provided synthetic database, verified the record counts, and confirmed that read-only test queries were recorded in the local general query log after service restart. [Read the deployment and validation record](docs/phase-1-secops.md#course-phase-2--install--populate-mysql).
+
+## Course Phase 3 — Wire logging to Log Analytics
+
+**Completed December 30, 2026 · Evidence verified**
+
+Configured a custom text log Data Collection Rule (DCR), confirmed Azure Monitor Agent (AMA) provisioning, and tested database-to-SIEM log ingestion. The MySQL general query log reached `MySQLAudit_CL`; five Defender endpoint telemetry tables also returned records for my VM.
+
+| Telemetry table | Records returned | Latest event / log-table timestamp (UTC) |
+| --- | ---: | --- |
+| `DeviceInfo` | 25 | Dec 30, 12:23:21.606 |
+| `DeviceLogonEvents` | 35 | Dec 30, 12:49:19.746 |
+| `DeviceFileEvents` | 2,862 | Dec 30, 12:53:05.141 |
+| `DeviceProcessEvents` | 1,178 | Dec 30, 12:53:28.134 |
+| `DeviceNetworkEvents` | 1,452 | Dec 30, 12:53:14.928 |
+| **Endpoint telemetry subtotal** | **5,552** | |
+| `MySQLAudit_CL` | **47** | Separate SQL log query; test marker verified at 12:50:45.994827 UTC (source log) |
+
+*Source: My own VM-filtered Log Analytics query exports, Dec 30, 2026. Counts are snapshots of the returned results, not lifetime totals; the two exports were run separately. Raw shared-workspace data and infrastructure identifiers are not published.*
+
+**End-to-end test:** I executed a unique, read-only SQL test marker in MySQL Workbench, then retrieved the same marker in `MySQLAudit_CL` using KQL. The log recorded the statement at **2026-12-30 12:50:45.994827 UTC**. The export contained 43 Query records, 2 Connect records and 2 other/continuation records.
+
+[Read the Phase 3 verification record, sanitized queries and evidence limitations](docs/phase-1-secops.md#course-phase-3--wire-logging-to-log-analytics).
 
 ## How I Will Evaluate AI
 
@@ -92,4 +114,4 @@ All activities are limited to authorized, isolated lab infrastructure. Public ma
 
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
-**Current milestone (December 29, 2026):** Course Phases 1–2 completed: VM and MDE onboarding, MySQL installation, 5,134 synthetic records and local general query log verification. Next: Azure Monitor Agent / Data Collection Rule, Log Analytics ingestion, effective connectivity verification and baseline detections. Honeypot activation, incident findings, STIG remediations and AI evaluation remain pending.
+**Current milestone (December 30, 2026):** Course Phases 1–3 completed. Central SQL log ingestion and five endpoint telemetry sources verified. Next: Phase 4 — Write detections and establish a baseline. Effective network controls, activation, incident findings, STIG remediations and AI evaluation remain pending.
