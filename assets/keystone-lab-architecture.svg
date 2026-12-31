@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 710" width="1440" height="710"><title>Keystone Financial lab architecture</title>
+<rect x="0" y="0" width="1440" height="710" rx="0" fill="#091828"/>
+<text font-family="Arial,sans-serif" x="42" y="48" font-size="21" fill="#51e4ce" font-weight="700">KEYSTONE FINANCIAL    /    AZURE CYBER RANGE</text>
+<text font-family="Arial,sans-serif" x="42" y="108" font-size="48" fill="#f4f8ff" font-weight="700">One Windows VM, two sources of evidence</text>
+<text font-family="Arial,sans-serif" x="42" y="177" font-size="21" fill="#bdd1e3" font-weight="700">01    LAB ENVIRONMENT</text>
+<text font-family="Arial,sans-serif" x="493" y="177" font-size="21" fill="#bdd1e3" font-weight="700">02    LOG COLLECTION</text>
+<text font-family="Arial,sans-serif" x="964" y="177" font-size="21" fill="#bdd1e3" font-weight="700">03    DETECTION</text>
+<rect x="42" y="200" width="382" height="363" rx="12" fill="#122b41"/>
+<rect x="493" y="200" width="402" height="363" rx="12" fill="#122b41"/>
+<rect x="964" y="200" width="434" height="363" rx="12" fill="#122b41"/>
+<path d="M424 273h50v-7l15 9-15 9v-7h-50Z" fill="#51e4ce"/>
+<path d="M895 273h50v-7l15 9-15 9v-7h-50Z" fill="#51e4ce"/>
+<rect x="42" y="227" width="5" height="98" rx="2" fill="#51e4ce"/>
+<rect x="493" y="227" width="5" height="98" rx="2" fill="#51e4ce"/>
+<rect x="964" y="227" width="5" height="98" rx="2" fill="#51e4ce"/>
+<path d="M424 446h50v-7l15 9-15 9v-7h-50Z" fill="#ffb962"/>
+<path d="M895 446h50v-7l15 9-15 9v-7h-50Z" fill="#ffb962"/>
+<rect x="42" y="400" width="5" height="98" rx="2" fill="#ffb962"/>
+<rect x="493" y="400" width="5" height="98" rx="2" fill="#ffb962"/>
+<rect x="964" y="400" width="5" height="98" rx="2" fill="#ffb962"/>
+<rect x="71" y="249" width="23" height="23" rx="1" fill="#ffb962"/>
+<rect x="71" y="276" width="23" height="23" rx="1" fill="#ffb962"/>
+<rect x="98" y="249" width="23" height="23" rx="1" fill="#ffb962"/>
+<rect x="98" y="276" width="23" height="23" rx="1" fill="#ffb962"/>
+<rect x="71" y="249" width="50" height="50" rx="0" fill="#122b41"/>
+<rect x="71" y="253" width="50" height="40" rx="1" fill="#51e4ce"/>
+<ellipse cx="96" cy="253" rx="25" ry="9" fill="#51e4ce" stroke="#122b41" stroke-width="3"/>
+<ellipse cx="96" cy="270" rx="25" ry="9" fill="#51e4ce" stroke="#122b41" stroke-width="3"/>
+<ellipse cx="96" cy="289" rx="25" ry="9" fill="#51e4ce" stroke="#122b41" stroke-width="3"/>
+<rect x="71" y="421" width="23" height="23" rx="1" fill="#ffb962"/>
+<rect x="71" y="448" width="23" height="23" rx="1" fill="#ffb962"/>
+<rect x="98" y="421" width="23" height="23" rx="1" fill="#ffb962"/>
+<rect x="98" y="448" width="23" height="23" rx="1" fill="#ffb962"/>
+<text font-family="Arial,sans-serif" x="140" y="261" font-size="29" fill="#51e4ce" font-weight="700">MySQL 8.0.45</text>
+<text font-family="Arial,sans-serif" x="140" y="294" font-size="22" fill="#f4f8ff" font-weight="400">5,134 synthetic records</text>
+<text font-family="Arial,sans-serif" x="140" y="325" font-size="22" fill="#bdd1e3" font-weight="400">General query log</text>
+<text font-family="Arial,sans-serif" x="140" y="436" font-size="29" fill="#ffb962" font-weight="700">Windows 11</text>
+<text font-family="Arial,sans-serif" x="140" y="470" font-size="22" fill="#f4f8ff" font-weight="400">One Azure VM</text>
+<text font-family="Arial,sans-serif" x="140" y="501" font-size="22" fill="#bdd1e3" font-weight="400">Azure Bastion access</text>
+<rect x="70" y="366" width="320" height="2" rx="0" fill="#30516a"/>
+<rect x="521" y="366" width="340" height="2" rx="0" fill="#30516a"/>
+<rect x="993" y="366" width="370" height="2" rx="0" fill="#30516a"/>
+<text font-family="Arial,sans-serif" x="521" y="255" font-size="28" fill="#51e4ce" font-weight="700">Azure Monitor Agent</text>
+<text font-family="Arial,sans-serif" x="521" y="293" font-size="23" fill="#f4f8ff" font-weight="400">Custom data collection rule</text>
+<text font-family="Arial,sans-serif" x="521" y="326" font-size="22" fill="#bdd1e3" font-weight="400">Log Analytics • MySQLAudit_CL</text>
+<text font-family="Arial,sans-serif" x="521" y="430" font-size="28" fill="#ffb962" font-weight="700">Defender for Endpoint</text>
+<text font-family="Arial,sans-serif" x="521" y="468" font-size="23" fill="#f4f8ff" font-weight="400">Five tables returned events</text>
+<text font-family="Arial,sans-serif" x="521" y="501" font-size="22" fill="#bdd1e3" font-weight="400">Logons • processes • files</text>
+<text font-family="Arial,sans-serif" x="521" y="532" font-size="22" fill="#bdd1e3" font-weight="400">Network activity • device info</text>
+<text font-family="Arial,sans-serif" x="993" y="255" font-size="28" fill="#51e4ce" font-weight="700">Microsoft Sentinel</text>
+<text font-family="Arial,sans-serif" x="993" y="293" font-size="23" fill="#f4f8ff" font-weight="400">MySQL login rule</text>
+<text font-family="Arial,sans-serif" x="993" y="326" font-size="22" fill="#bdd1e3" font-weight="400">Every 5 hours</text>
+<text font-family="Arial,sans-serif" x="993" y="430" font-size="28" fill="#ffb962" font-weight="700">Microsoft Sentinel</text>
+<text font-family="Arial,sans-serif" x="993" y="468" font-size="23" fill="#f4f8ff" font-weight="400">Administrator or Guest logon</text>
+<text font-family="Arial,sans-serif" x="993" y="501" font-size="22" fill="#bdd1e3" font-weight="400">DeviceLogonEvents</text>
+<text font-family="Arial,sans-serif" x="993" y="532" font-size="22" fill="#bdd1e3" font-weight="400">Every 10 minutes</text>
+<text font-family="Arial,sans-serif" x="42" y="625" font-size="28" fill="#f4f8ff" font-weight="700">How I verified the setup</text>
+<text font-family="Arial,sans-serif" x="42" y="670" font-size="24" fill="#bdd1e3" font-weight="400">I found my MySQL test query in Log Analytics using KQL. I tested both rule queries. Alert delivery is still unverified.</text>
+</svg>
