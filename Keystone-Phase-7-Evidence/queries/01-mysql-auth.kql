@@ -1,0 +1,18 @@
+let Exposure = datetime(2026-12-31T01:38:22.3426143Z);
+let MyDevice = "kfin-db-prd01";
+MySQLAudit_CL
+| where TimeGenerated > Exposure
+| extend DeviceName = tostring(split(_ResourceId, "/")[-1])
+| where DeviceName =~ MyDevice
+| extend RawData = replace_string(tostring(RawData), "\t", " ")
+| extend ConnectionId = extract(@"^\S+\s+(\d+)\s+Connect\b", 1, RawData)
+| where isnotempty(ConnectionId)
+| extend Detail = extract(@"^\S+\s+\d+\s+Connect\s*(.*)$", 1, RawData)
+| extend Username = extract(@"(?:user\s+)?'?([^'@\s]+)'?@", 1, Detail),
+         IpAddress = extract(@"@'?([^'\s]+)", 1, Detail)
+| extend ActionType = case(
+    Detail contains "Access denied", "LogonFailure",
+    isnotempty(Username) and isnotempty(IpAddress) and Detail contains " using ", "CandidateSuccess",
+    "Review")
+| project TimeGenerated, DeviceName, ConnectionId, Username, IpAddress, ActionType, RawData
+| order by TimeGenerated desc

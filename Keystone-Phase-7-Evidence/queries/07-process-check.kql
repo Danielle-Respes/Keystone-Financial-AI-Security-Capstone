@@ -1,0 +1,9 @@
+let Exposure = datetime(2026-12-31T01:38:22.3426143Z);
+DeviceProcessEvents
+| where Timestamp > Exposure
+| where Timestamp between (datetime(2026-12-31T16:13:00Z) .. datetime(2026-12-31T16:30:00Z))
+| where tostring(split(DeviceName, ".")[0]) =~ "kfin-db-prd01"
+| where LogonId == 22906895 or IsProcessRemoteSession == true or AccountName =~ "administrator"
+| project Timestamp, AccountName, FileName, ProcessCommandLine, LogonId,
+          IsProcessRemoteSession, ProcessRemoteSessionIP, InitiatingProcessFileName
+| order by Timestamp asc

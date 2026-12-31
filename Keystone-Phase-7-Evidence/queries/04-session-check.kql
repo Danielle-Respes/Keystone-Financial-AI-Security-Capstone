@@ -1,0 +1,9 @@
+let Exposure = datetime(2026-12-31T01:38:22.3426143Z);
+let MyDevice = "kfin-db-prd01";
+DeviceLogonEvents
+| where TimeGenerated > Exposure
+| where tostring(split(DeviceName, ".")[0]) =~ MyDevice
+| where TimeGenerated between (datetime(2026-12-31T16:12:00Z) .. datetime(2026-12-31T16:15:00Z))
+| project TimeGenerated, DeviceName, AccountName, ActionType, LogonType,
+          RemoteIP, RemoteDeviceName, Protocol, LogonId
+| order by TimeGenerated asc

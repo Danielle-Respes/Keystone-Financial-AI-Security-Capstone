@@ -1,0 +1,9 @@
+let Exposure = datetime(2026-12-31T01:38:22.3426143Z);
+let MyDevice = "kfin-db-prd01";
+DeviceLogonEvents
+| where Timestamp > Exposure
+| where tostring(split(DeviceName, ".")[0]) =~ MyDevice
+| where Timestamp >= datetime(2026-12-31T05:00:00Z) and Timestamp < datetime(2027-01-01T05:00:00Z)
+| where LogonType =~ "RemoteInteractive"
+| project Timestamp, DeviceName, AccountName, ActionType, RemoteIP, RemoteDeviceName, LogonId, Protocol
+| order by Timestamp asc

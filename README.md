@@ -144,6 +144,21 @@ My case list was empty until I removed a priority filter that started at 15. My 
 
 I verified that my Windows Sentinel rule generated an alert for a successful Administrator network logon. I’ll [test the same evidence with and without the priority score](docs/phase-3-ai-assessment.md#a09--does-the-priority-score-change-the-decision) to see whether the agent changes its recommendation. **Planned · no tests run.**
 
+## Phase 7 — From Detection to Digital Forensics
+
+*I knew something had happened. Now I wanted to know how far they actually got.*
+
+[![Five investigation questions covering database changes, data transfer, endpoint activity, persistence and network activity](Keystone-Phase-7-Evidence/investigation-plan.svg)](Keystone-Phase-7-Evidence/)
+
+**[Open the evidence folder · KQL, Defender screenshots and three findings](Keystone-Phase-7-Evidence/)**
+
+<details>
+<summary><strong>Investigation methodology</strong></summary>
+
+I’ll compare the database with its original 5,134 synthetic records and check endpoint and network events against my timeline. I’ll separate my own work, Defender collection and possible range simulations from suspicious activity. I’ll record my initial assessment before checking AI suggestions against the logs.
+
+</details>
+
 ## Honeypot Course Roadmap (Phases 0–10)
 
 <details>
@@ -160,7 +175,7 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **[Phase 4 — Write detections (while the box is still clean)](#course-phase-4--write-detections)** | Two Sentinel scheduled analytics rules and baseline validation | Completed Dec 30, 2026 |
 | **[Phase 5 — Controlled honeypot activation (Weaken & expose)](#course-phase-5--controlled-honeypot-activation-weaken--expose)** | Pre-breach evidence, lab configuration, UTC exposure reference and enabled detections | Course checklist completed Dec 30, 2026; containment verification pending |
 | **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | [Both alerts reviewed Dec 31, 2026](docs/phase-1-secops.md#phase-6-detection-review) |
-| **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | Pending |
+| **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | [Evidence review in progress](Keystone-Phase-7-Evidence/) |
 | **Phase 8 — Contain the Breach (Isolation)** | Authorized endpoint isolation, evidence preservation and response validation | Pending |
 | **Phase 9 — Eradication and Recovery** | Document remediation, recovery and validation | Pending |
 | **Phase 10 — Reporting** | Evidence-supported technical report, executive summary and lessons learned | Pending |
@@ -333,7 +348,7 @@ All activities are limited to authorized lab infrastructure designed for isolati
 
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
-**Next · Phase 7** — Assess database impact, endpoint activity and network evidence. Effective containment and actual downtime still need verification.
+**In progress · Phase 7** — Assess database impact, endpoint activity and network evidence. Effective containment and actual downtime still need verification.
 
 </details>
 

@@ -1,0 +1,7 @@
+let Exposure = datetime(2026-12-31T01:38:22.3426143Z);
+SecurityAlert
+| where TimeGenerated > Exposure
+| where AlertName =~ "Cyber-Defense-Final-MySQL-KFIN"
+| extend Elapsed = TimeGenerated - StartTime
+| project TimeGenerated, AlertName, AlertSeverity, StartTime, EndTime, SystemAlertId, Elapsed
+| order by StartTime asc
