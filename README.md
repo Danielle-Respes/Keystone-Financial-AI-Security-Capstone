@@ -49,11 +49,29 @@ What stood out to me was the order of events. The note claimed the data had alre
 
 ### Where the connections came from
 
-![Preliminary map of nine MySQL and four Windows source IPs. Dashed lines show two estimates for the same IP group in San Jose and Wiesbaden.](assets/phase-6-source-map.svg)
+![Preliminary map of nine MySQL and five Windows source IPs. Dashed lines show two estimates for the same IP group in San Jose and Wiesbaden.](assets/phase-6-source-map.svg)
 
 **Working hypothesis** · Two addresses in `36.255.97.x` submitted the same `RECOVER_YOUR_DATA` database creation statement. Two other MySQL addresses did too. That repetition suggests shared infrastructure or an automated campaign. Separate operators using the same script could also explain it.
 
-**Windows activity** · I found 16 failed Administrator network logons from one IP before its first recorded success at 5:40 AM EST. None of the four Windows source IPs matched the nine MySQL IPs. I haven’t established a link between the two sets of events or confirmed an interactive desktop session.
+**Windows activity** · I found 16 failed Administrator network logons from one IP before its first recorded success at 5:40 AM EST. None of the five Windows source IPs matched the nine MySQL IPs. I haven’t established a link between the two sets of events or confirmed an interactive desktop session.
+
+<details>
+<summary><strong>Investigating one IP address · How I traced a blank RemoteIP to Jeonju, South Korea</strong></summary>
+
+The alert showed a successful Administrator logon, but the IP field was blank. If I’d stopped there, I would have missed a new external IP address that didn’t appear in my earlier exports.
+
+I narrowed my Defender search to three minutes around **11:13:21 AM EST on December 31**. With AI assistance, I compared two records on the same VM.
+
+| Administrator network logon | Time (EST) | Logon ID | Remote IP | Protocol |
+| --- | --- | --- | --- | --- |
+| First record | 11:13:21 AM | 22906895 | Blank | Blank |
+| Second record | 11:13:21 AM | 22906895 | 220.124.99.98 | NTLM |
+
+**Why I counted one session** · The [logon ID](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicelogonevents-table) matched on the same device at the same second. The second record supplied the missing source address. Defender mapped it to Jeonju, South Korea (Korea Telecom, AS4766). That estimate describes the IP. I couldn’t establish the operator’s location or confirm an RDP desktop session.
+
+**Why I checked the dates** · The IP page showed cases created December 17, 24 and 26. I deployed the VM on December 28. Those cases predated my build, so I excluded them from my findings about this VM.
+
+</details>
 
 <details>
 <summary><strong>How I counted the events and checked the map</strong></summary>
@@ -62,7 +80,8 @@ What stood out to me was the order of events. The note claimed the data had alre
 | --- | ---: | --- |
 | MySQL connections | 81 | 66 labeled successful, including four with no username or address, and 15 failures |
 | MySQL statements | 183 | Matched queries to connections using the device, time and connection ID |
-| Windows network logons | 26 | 19 failures and seven success records, three without a source IP |
+| Initial Windows logon export | 26 | 19 failures and seven success records, three without a source IP |
+| Windows follow-up at 11:13 AM EST | 7 | Two Administrator records for one network session and five other Windows events |
 
 The dashed lines show two estimates for the **same group of addresses**. For the primary IP, [IP-DB](https://ip-db.com/en/ip/36.255.97.142) reports San Jose and [IPGeolocation](https://ipgeolocation.io/browse/ip/36.255.97.142) reports Wiesbaden. These lookups can change over time. I can’t establish where the operators were or how many people were involved.
 
