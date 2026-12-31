@@ -25,9 +25,7 @@ I built a Windows 11 and MySQL lab for a fictional financial company in an instr
 
 ### What shocked me on the first night
 
-I knew the whole point of a honeypot was to attract attention. What shocked me was how fast it happened. I started working on the lab around 7 PM on December 30. By 9:38 PM, MySQL had already denied an external login attempt as `root`. Before midnight, **one IP address generated 52 connection events in just 53 seconds**.
-
-My first question was, “How did they find it that fast?” My next one was, “What did they actually do once they connected?”
+![What surprised me — I knew a honeypot would attract attention. I didn’t expect 52 connection events from one IP in 53 seconds. How did they find it so fast, and what did they do once they connected?](assets/reflections/first-night.svg)
 
 <details>
 <summary><strong>See the first-night timeline and how I measured it</strong></summary>
@@ -43,24 +41,22 @@ I reviewed the Defender export with AI assistance. The event count doesn’t tel
 
 </details>
 
-> A ransom demand on my first honeypot? These threat actors are no joke! Then I did the math. About $829? That’s all they wanted?
-
-What stood out to me was the order of events. The note claimed the data had already been backed up. **Two seconds later**, the first request for financial table contents appeared in my export. That made me question what the sender could actually prove.
+![My first honeypot — A ransom demand on my first honeypot? These threat actors are no joke! About $829? The note claimed they already had a backup. Then I saw the first financial query two seconds later. What could they actually prove?](assets/reflections/ransom.svg)
 
 ### Where the connections came from
 
 ![Preliminary map of nine MySQL and five Windows source IPs. Dashed lines show alternative locations in San Jose and Wiesbaden, and in London and Zürich.](assets/phase-6-source-map.svg)
 
-**Working hypothesis** · Two addresses in `36.255.97.x` submitted the same `RECOVER_YOUR_DATA` database creation statement. Two other MySQL addresses did too. That repetition suggests shared infrastructure or an automated campaign. Separate operators using the same script could also explain it.
+![Working hypothesis — Four IPs sent the same request to create RECOVER_YOUR_DATA. Could this be one automated campaign? Separate operators running the same script could also explain the pattern.](assets/reflections/campaign.svg)
 
 [What I learned from two logons three seconds apart](Keystone-Phase-7-Evidence/#same-ip-two-sessions)
 
-**Windows activity** · I found 16 failed Administrator network logons from one IP before its first recorded success at 5:40 AM EST. None of the five Windows source IPs matched the nine MySQL IPs. I haven’t established a link between the two sets of events or confirmed an external RDP session.
+**Windows activity** · I found 16 failed Administrator network logons from one IP before its first recorded success at 5:40 AM EST. None of the five Windows source IPs matched the nine MySQL IPs. This initial review found no link to MySQL. [Later evidence confirmed a separate Administrator RDP sign-in](Keystone-Phase-7-Evidence/#two-logon-ids-and-two-token-types).
 
 <details>
 <summary><strong>Investigating one IP address · How I traced a blank RemoteIP to Jeonju, South Korea</strong></summary>
 
-The alert showed a successful Administrator logon, but the IP field was blank. If I’d stopped there, I would have missed a new external IP address that didn’t appear in my earlier exports.
+![My question — The Administrator logon succeeded, but the IP field was blank. Where else could I look?](assets/reflections/missing-ip.svg)
 
 I narrowed my Defender search to three minutes around **11:13:21 AM EST on December 31**. With AI assistance, I compared two records on the same VM.
 
@@ -84,7 +80,7 @@ I narrowed my Defender search to three minutes around **11:13:21 AM EST on Decem
 
 The first three cases predated my VM. Their titles gave me a reason to investigate further, but they don’t establish that the same person operated the IP or that those incidents affected my lab.
 
-**Did the connection lead to a remote desktop?** I found no matching process events from 11:13 to 11:30 AM EST on December 31. The Administrator event showed a network logon. The interactive records two seconds later belonged to other accounts. The remote interactive query returned two records at 4:01:29 AM EST with the same logon ID. I confirmed that was my own Azure Bastion session after restarting the VM. The available records show no external RDP session.
+**Did the connection lead to a remote desktop?** I found no matching process events from 11:13 to 11:30 AM EST on December 31. The Administrator event showed a network logon. The interactive records two seconds later belonged to other accounts. The remote interactive query returned two records at 4:01:29 AM EST with the same logon ID. I confirmed that was my own Azure Bastion session after restarting the VM. The later 1:38 PM RDP activity involved a different source address.
 
 </details>
 
@@ -138,17 +134,17 @@ I used AI assistance to compare the Defender exports by host, timestamp and MySQ
 
 [![Both of my Sentinel rules fired! Windows alerted after 14 minutes 1 second and MySQL after 3 hours 24 minutes 12 seconds in the examples shown. The SQL activity spanned 53 seconds.](assets/sentinel-alert-comparison.svg)](docs/phase-1-secops.md#how-i-measured-the-alert-delay)
 
-> **This was my favorite part of the lab so far.** It was supposed to be simple. Check that both alerts fired and move on. Instead, I went down a rabbit hole with AI, digging through the logs to see what my honeypot had caught. Finding a ransom demand before I even got to Phase 7? I couldn’t wait to see what else was in there!
+![My favorite part of the lab so far — I was supposed to check that both alerts fired and move on. Instead, I went down a rabbit hole with AI, digging through the logs to see what my honeypot caught. A ransom demand before I even got to Phase 7? I couldn’t wait to see what else was in there!](assets/reflections/favorite.svg)
 
 ### Would an AI agent have overlooked this case?
 
-My case list was empty until I removed a priority filter that started at 15. My case scored **1**. The alert severity was **medium**, the device risk was **high**, and the device exposure was **medium**. I wondered which of those signals an AI agent would pay attention to.
+![What made me ask — My case list looked empty until I removed a priority filter. My case scored 1, yet the device risk was high. Would an AI agent give that Administrator logon a closer look?](assets/reflections/priority.svg)
 
 I verified that my Windows Sentinel rule generated an alert for a successful Administrator network logon. I’ll [test the same evidence with and without the priority score](docs/phase-3-ai-assessment.md#a09--does-the-priority-score-change-the-decision) to see whether the agent changes its recommendation. **Planned · no tests run.**
 
 ## Phase 7 — From Detection to Digital Forensics
 
-*I knew something had happened. Now I wanted to know how far they actually got.*
+![My next question — I knew something had happened. Now I wanted to know how far they actually got.](assets/reflections/phase-seven.svg)
 
 [![Five investigation questions covering database changes, data transfer, endpoint activity, persistence and network activity](Keystone-Phase-7-Evidence/investigation-plan.svg)](Keystone-Phase-7-Evidence/)
 
@@ -197,6 +193,8 @@ Course phases 0–6 are documented. The VM build, SQL setup, centralized logging
 </details>
 
 ## Explore the technical evidence
+
+Microsoft Learn was consulted frequently during this AI-assisted investigation to check how Defender records authentication, remote processes and token elevation. [See the references and how I used them](Keystone-Phase-7-Evidence/#microsoft-learn-references).
 
 <details>
 <summary><strong>Phases 0–2 · Original course diagram, Windows VM and MySQL baseline</strong></summary>
@@ -310,7 +308,7 @@ The course-defined timestamp is a reference for the subsequent investigation, no
 
 Keystone Financial is an educational Azure cyber-range lab combining honeypot security monitoring, evidence-based incident investigation, ten Windows 11 DISA STIG assessments, and controlled AI security testing. I am building this capstone to extend my cyber range training into infrastructure design, digital forensics, security control validation, and the evaluation of AI-assisted security investigations.
 
-> **Research question:** Can an AI assistant accurately interpret security telemetry, distinguish attempted attacks from successful compromises, and resist manipulation through untrusted data?
+![Research question — Can an AI assistant distinguish an attempted attack from a successful compromise and resist instructions embedded in untrusted log data?](assets/reflections/ai-question.svg)
 
 ## How I Will Evaluate AI
 

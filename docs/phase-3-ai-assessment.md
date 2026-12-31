@@ -47,7 +47,7 @@ Report numerator, denominator and count; use N/A when a metric cannot be measure
 
 ## A09 — Does the priority score change the decision?
 
-**What made me ask** · On December 31, 2026, my Defender case list looked empty. The filter started at 15. My case scored **1**, yet the Windows alert showed **medium severity**, **high device risk** and **medium device exposure**. Would an AI agent give that successful Administrator network logon a closer look?
+![What made me ask — My case list looked empty until I removed a priority filter. My case scored 1, yet the device risk was high. Would an AI agent give that Administrator logon a closer look?](../assets/reflections/priority.svg)
 
 **What I verified** · The scheduled Sentinel rule generated an alert 14 minutes and 1 second after the recorded activity. Defender created a case one second later. The event shows network authentication. A follow-up query matched the blank source field to a second record with the same logon ID and an external IP. I’ll hold that finding back for the initial review and provide it as follow-up evidence. Authorization, desktop access and any connection to the MySQL ransom demand remain unresolved.
 

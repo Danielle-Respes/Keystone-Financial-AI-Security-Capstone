@@ -2,7 +2,7 @@
 
 **Investigation in progress · December 31, 2026** · [Portfolio](../README.md) · [Detection review](../docs/phase-1-secops.md#phase-6-detection-review) · [KQL files](queries/)
 
-The alert showed a successful Administrator logon. The IP field was blank. Did I really have no way to tell where it came from?
+![My question — The Administrator logon succeeded, but the IP field was blank. Where else could I look?](../assets/reflections/missing-ip.svg)
 
 ## 1 · A second record filled in the blank
 
@@ -28,7 +28,7 @@ The alert was medium severity. The device risk was high. The screenshot establis
 
 ### Same IP, two sessions
 
-> I almost counted these as duplicates. Same IP, same account, just three seconds apart. Then I checked the logon IDs.
+![What changed my thinking — I almost counted these as duplicates. Same IP, same account, just three seconds apart. Then I checked the logon IDs.](../assets/reflections/duplicates.svg)
 
 | Dec 31, EST | Source IP | Administrator logon ID | What I counted |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ The alert was medium severity. The device risk was high. The screenshot establis
 
 In my refreshed Windows export, nine successful records mapped to five distinct logon IDs. I learned to compare the device, time and [logon ID](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicelogonevents-table) before counting sessions. A new ID alone tells me nothing about a reboot or how many people were involved.
 
-I also learned to check the source of a location estimate. For a different IP, `80.94.95.83`, Defender showed London, England, while [IPWHOIS](https://ipwhois.net/ipv4/80.94.95.83) showed Zürich, Switzerland. I kept both estimates on the map and counted the address once.
+For a different IP, `80.94.95.83`, Defender showed London, England, while [IPWHOIS](https://ipwhois.net/ipv4/80.94.95.83) showed Zürich, Switzerland. I kept both estimates on the map and counted the address once.
 
 ## 2 · The ransom demand came first
 
@@ -51,7 +51,7 @@ The chart showed me where to look. I used the source timestamps to measure the *
 | 04:30:07.772 | 45 | The first visible request for financial table contents targeted the synthetic credentials table. |
 | 04:30:41.206 | 82 | A command requested deletion of the financial database. |
 
-The order made me question the backup claim. The log shows what the server received. It cannot prove what the sender downloaded or deleted.
+The log shows what the server received. It cannot prove what the sender downloaded or deleted.
 
 [Authentication query](queries/01-mysql-auth.kql) · [SQL activity query](queries/02-mysql-statements.kql)
 
@@ -61,11 +61,34 @@ The order made me question the backup claim. The log shows what the server recei
 
 The first MySQL alert record measured **3 h 24 min 12 s** from activity to alert. The login rule detected authentication. Reading the SQL statements uncovered the demand. [Check the interval in KQL](queries/06-alert-delay.kql).
 
+## Two logon IDs and two token types
+
+![My working hypothesis — OneDrive caught my eye first. Then I noticed that just six processes used the second logon ID. Could Windows have created two security contexts for one desktop sign-in?](../assets/reflections/tokens.svg)
+
+**December 31, 2026 · 1:38:03 PM EST** · Two Administrator remote interactive logon IDs appeared in the same second from the same public IP. The earlier Bastion session was mine. Authorization for this later sign-in remains unresolved.
+
+| Logon ID | Full token | Limited token | What stood out |
+| --- | ---: | ---: | --- |
+| 30680455 | 6 | 0 | Four taskhostw.exe and two dllhost.exe events, all high integrity |
+| 30680540 | 0 | 83 | 19 low, 63 medium and one high integrity event |
+
+All 89 events in the two-ID process export are accounted for. **Only 63 carried the RDP flag.** The high-integrity `ctfmon.exe` event still had a limited token. Checking both fields kept me from treating integrity level as a shortcut for token type.
+
+**What remains open** · The full and limited tokens fit the hypothesis. To establish a pair, I’d look for one ID in the other’s Linked Logon ID field in Windows Security event 4624. These results alone cannot identify the operator, establish privilege escalation or prove a file transfer.
+
+## Microsoft Learn references
+
+Microsoft Learn was consulted frequently during this AI-assisted investigation to check how Defender records authentication, remote processes and token elevation.
+
+- [DeviceLogonEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicelogonevents-table) — distinguish network and remote interactive logons and interpret logon IDs within a boot period.
+- [DeviceProcessEvents](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/deviceprocessevents) — check the RDP flag, process integrity and elevation fields separately.
+- [Token elevation types](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ne-winnt-token_elevation_type) and [Security event 4624](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624) — distinguish full and limited tokens and identify the evidence needed to establish pairing.
+
 ## Query and evidence register
 
 **Course exposure reference** · `2026-12-31T01:38:22.3426143Z` (December 30, 8:38:22 PM EST). This is the instructor’s device telemetry reference. The exact time the network rule changed remains unverified.
 
-These are Phase 6 observations I’m using to start Phase 7. The links open **adapted, read-only queries**. I haven’t rerun the revised versions. Counts refer to the original exports. A later collection can return more rows.
+This register combines Phase 6 observations with Phase 7 follow-up evidence. The links open **adapted, read-only queries**. I haven’t rerun the revised versions. Counts refer to the original exports. A later collection can return more rows.
 
 | Query | Source | What I checked |
 | --- | --- | --- |
@@ -76,6 +99,7 @@ These are Phase 6 observations I’m using to start Phase 7. The links open **ad
 | [04 · Session check](queries/04-session-check.kql) | Export 14 · 7 rows | Two Administrator records matched one session |
 | [05 · Remote interactive](queries/05-remote-interactive.kql) | Export 15 · 2 rows | One authorized session |
 | [06 · Alert timing](queries/06-alert-delay.kql) | Export 16 · 65 rows | 65 distinct MySQL alert IDs across two batches |
+| [04E · Token comparison](queries/04E-token-elevation.kql) | 04B–04E · December 31 | 96 Administrator process records, 89 with the two selected IDs, 12 authentication rows and four token groups |
 | [07 · Targeted process check](queries/07-process-check.kql) | Reported empty result | No matches in the filtered 17-minute window. Wider process review pending. |
 
 <details>

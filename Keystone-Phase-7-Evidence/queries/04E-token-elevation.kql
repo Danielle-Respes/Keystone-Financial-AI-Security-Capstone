@@ -1,0 +1,8 @@
+DeviceProcessEvents
+| where DeviceName =~ "kfin-db-prd01"
+| where TimeGenerated between (datetime(2026-12-31T18:35:00Z) .. datetime(2026-12-31T19:00:00Z))
+| where LogonId in (30680455, 30680540)
+| summarize Events = count(), Processes = make_set(FileName, 50),
+    ParentAccounts = make_set(InitiatingProcessAccountName)
+    by LogonId, AccountName, ProcessTokenElevation, ProcessIntegrityLevel
+| order by LogonId asc
