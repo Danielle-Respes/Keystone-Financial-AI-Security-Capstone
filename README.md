@@ -166,6 +166,14 @@ The investigation used instructor guidance, Microsoft Learn and AI-assisted anal
 
 </details>
 
+### Phase 8 — Post-breach collection
+
+I collected the post-breach investigation package and have both pre- and post-breach ZIPs for comparison. After connecting through Bastion, MySQL Workbench displayed a `recover_your_data` schema and table.
+
+![Cropped MySQL Workbench schema navigator showing recover_your_data and its table](assets/mysql-post-breach-schema.webp)
+
+The screenshot documents what the navigator displayed. It does not establish the fate of the financial records. Isolation and its timestamp remain pending.
+
 ## Honeypot Course Roadmap (Phases 0–10)
 
 <details>
