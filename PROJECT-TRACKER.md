@@ -7,9 +7,9 @@
 
 | Workstream | Completion | Next action |
 | --- | --- | --- |
-| [1 — Honeypot & SecOps](docs/phase-1-secops.md) | 2/10 project milestones complete; monitoring partially verified | Verify effective network controls, retention, time synchronization and scheduled alert delivery; begin Phase 6 evidence review on Dec 31. |
+| [1 — Honeypot & SecOps](docs/phase-1-secops.md) | 2/10 project milestones complete; monitoring partially verified | Verify effective network controls, retention, time synchronization and MySQL alert delivery. Phase 6 evidence review is underway. |
 | [2 — Windows 11 STIGs](docs/phase-2-stig-tracker.md) | 0/10 verified controls | Obtain official V2R7 internship guide and template; assess baseline. |
-| [3 — AI Security Assessment](docs/phase-3-ai-assessment.md) | 0 tests executed | Define labeled evidence packets and scoring protocol before testing. |
+| [3 — AI Security Assessment](docs/phase-3-ai-assessment.md) | 0 tests executed | [A09 priority-score comparison](docs/phase-3-ai-assessment.md#a09--does-the-priority-score-change-the-decision) planned. Prepare sanitized inputs. |
 
 ## Honeypot course progress
 
@@ -34,7 +34,7 @@ Phase 0 tracks the course reference map, not verified deployed architecture. The
 - [ ] Reviewed lab architecture diagram (actual, not proposed)
 - [x] Synthetic database inventory and local general query logging verified
 - [x] Verified monitoring and telemetry inventory (six tables returned VM-scoped results; retention and full coverage not assessed)
-- [x] Two scheduled Sentinel authentication rules configured; baseline queries validated; both Enabled confirmed (scheduled alert delivery not tested)
+- [x] Two scheduled Sentinel authentication rules configured; baseline queries validated; both Enabled confirmed (Windows alert verified December 31, MySQL pending)
 - [x] Pre-breach investigation package capture reported complete; contents not reviewed
 - [x] Course-defined exposure reference (UTC): `2026-12-31T01:38:22.3426143Z`; exact NSG modification time unverified
 - [ ] Verify effective containment and document actual VM runtime/downtime before continuing
@@ -55,6 +55,6 @@ Phase 0 tracks the course reference map, not verified deployed architecture. The
 | 2026-12-30 | DCR configured, AMA 1.47.1.0 provisioned; 47 MySQL log records including an exact test marker, plus 5,552 records across five Defender tables returned from VM-filtered queries | Course Phase 3 complete; detection baseline next |
 | 2026-12-30 | Created two enabled Sentinel scheduled analytics rules (Windows: 10 min; MySQL: 5 hr), corrected the database device filter, and validated zero matching VM logons and two known local MySQL connections | Course Phase 4 complete; scheduled alert delivery unverified |
 | 2026-12-30 (EST) | Completed Phase 5 configuration checklist; reported pre-breach package capture; confirmed both enabled rules in unified view; recorded DeviceInfo reference in UTC and documented missing matching network-rule audit event | Course Phase 5 checklist complete; effective containment unverified; no compromise established |
-| 2026-12-31 | Planned review of VM-scoped authentication activity, incident evidence and observed runtime; complete investigation record after evidence collection | Phase 6 pending |
+| 2026-12-31 | Verified one scheduled Windows alert and associated Defender case. Documented A09 to test how priority affects AI review. | Phase 6 underway. A09 planned, zero runs. |
 
-Update this tracker only when evidence supports the change. Effective network controls, retention, time synchronization, full authentication coverage, scheduled alert delivery, STIG implementation, incident findings and AI performance results require further verification.
+Update this tracker only when evidence supports the change. Effective network controls, retention, time synchronization, full authentication coverage, MySQL alert delivery, STIG implementation, incident findings and AI performance results require further verification.
