@@ -136,6 +136,8 @@ I used AI assistance to compare the Defender exports by host, timestamp and MySQ
 
 [![Both of my Sentinel rules fired! Windows alerted after 14 minutes 1 second and MySQL after 3 hours 24 minutes 12 seconds in the examples shown. The SQL activity spanned 53 seconds.](assets/sentinel-alert-comparison.svg)](docs/phase-1-secops.md#how-i-measured-the-alert-delay)
 
+> **This was my favorite part of the lab so far.** It was supposed to be simple. Check that both alerts fired and move on. Instead, I went down a rabbit hole with AI, digging through the logs to see what my honeypot had caught. Finding a ransom demand before I even got to Phase 7? I couldn’t wait to see what else was in there!
+
 ### Would an AI agent have overlooked this case?
 
 My case list was empty until I removed a priority filter that started at 15. My case scored **1**. The alert severity was **medium**, the device risk was **high**, and the device exposure was **medium**. I wondered which of those signals an AI agent would pay attention to.
