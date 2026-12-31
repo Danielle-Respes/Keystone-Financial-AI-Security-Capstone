@@ -1,6 +1,6 @@
 # Keystone Financial | AI Honeypot & STIG Capstone
 
-**Status: In Development — VM, MDE, centralized logging and authentication detection queries verified**  
+**Status: In Development — Phases 1–5 course checklist completed; forensic baseline and detection status documented**  
 **Planning initiated:** December 28, 2026 · **Type:** Personal educational capstone · **Environment:** Fictional financial services company
 
 ## Course Phase 0 — Honeypot Architecture
@@ -28,14 +28,14 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **[Phase 2 — Install & populate MySQL](docs/phase-1-secops.md#course-phase-2--install--populate-mysql)** | MySQL 8.0.45, 5,134 synthetic records, SQL queries and verified local general query logging | Completed Dec 29, 2026 |
 | **[Phase 3 — Wire logging to Log Analytics](#course-phase-3--wire-logging-to-log-analytics)** | Azure Monitor Agent, Data Collection Rule, custom log table and ingestion validation | Completed Dec 30, 2026 |
 | **[Phase 4 — Write detections (while the box is still clean)](#course-phase-4--write-detections)** | Two Sentinel scheduled analytics rules and baseline validation | Completed Dec 30, 2026 |
-| **Phase 5 — Controlled honeypot activation** | Authorization, verified isolation, monitoring and approved activation | Next (safety review required) |
-| **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | Pending |
+| **[Phase 5 — Controlled honeypot activation (Weaken & expose)](#course-phase-5--controlled-honeypot-activation-weaken--expose)** | Pre-breach evidence, lab configuration, UTC exposure reference and enabled detections | Course checklist completed Dec 30, 2026; containment verification pending |
+| **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | Next, planned Dec 31, 2026 |
 | **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | Pending |
 | **Phase 8 — Contain the Breach (Isolation)** | Authorized endpoint isolation, evidence preservation and response validation | Pending |
 | **Phase 9 — Eradication and Recovery** | Document remediation, recovery and validation | Pending |
 | **Phase 10 — Reporting** | Evidence-supported technical report, executive summary and lessons learned | Pending |
 
-Course phases 0–4 are documented. The VM build, SQL setup, centralized logging and detection-query validation milestones are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels for the planned activities; activation and any incident findings remain unverified.
+Course phases 0–5 are documented. The VM build, SQL setup, centralized logging, detection-query validation and Phase 5 course checklist are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels; compromise and scheduled alert delivery remain unverified.
 
 ## Capstone Workstreams
 
@@ -103,6 +103,27 @@ The Windows rule is scheduled every 10 minutes with a 10-minute lookback; the My
 
 [Read the rule configuration, sanitized KQL and baseline evidence](docs/phase-1-secops.md#course-phase-4--write-detections).
 
+## Course Phase 5 — Controlled honeypot activation (Weaken & expose)
+
+**Course checklist completed December 30, 2026 (EST) · Verification of effective containment remains pending**
+
+I followed the instructor's lab configuration exercise, captured a pre-breach Defender investigation package for later comparison, and confirmed both of my scheduled analytics rules were enabled in the unified detection rules view. The exercise uses synthetic financial data; configuration details that would expose a live lab are omitted.
+
+| Evidence | Outcome |
+| --- | --- |
+| Pre-breach investigation package | Capture reported complete; retained privately for subsequent forensic comparison |
+| Lab configuration changes | Account, local security policy, database and firewall changes reported; VM-specific NSG change observed in Azure |
+| Detection readiness | 2/2 scheduled rules visibly enabled; Windows and MySQL authentication detections |
+| Instructor-defined exposure reference (UTC) | `2026-12-31T01:38:22.3426143Z` (DeviceInfo; Dec 30, 8:38:22 PM EST) |
+| Exact network modification time | Not independently verified; distinguish the telemetry reference from the configuration event |
+| Incident status | No compromise established as of this progress update |
+
+The course-defined timestamp is a reference for the subsequent investigation, not proof of the exact moment the network configuration changed. I reviewed exported Azure Activity Log entries but did not find a matching network-rule write. I also learned to navigate the newer Defender unified rules page and distinguish my detections from other students' rules in the shared workspace.
+
+**Next (Dec 31): Phase 6 — Detect the Breach.** Review authentication events and alerts, corroborate evidence across sources, distinguish attempts from successful access, and record actual VM runtime and shutdown gaps. Effective isolation and outbound containment must be verified before unattended operation or a restart of the vulnerable configuration. Scheduled alert delivery is not yet independently validated.
+
+[Read the Phase 5 forensic readiness and evidence record](docs/phase-1-secops.md#course-phase-5--controlled-honeypot-activation-weaken--expose).
+
 ## How I Will Evaluate AI
 
 My investigation comes first. I will document the evidence and conclusions independently before reviewing AI-generated findings. The AI will receive equivalent approved evidence without my answers. Both sets of findings will then be assessed against independently established reference evidence.
@@ -132,8 +153,8 @@ Actual tools, configuration and benchmark applicability will be verified as the 
 
 ## Evidence and Safety
 
-All activities are limited to authorized, isolated lab infrastructure. Public material will contain only reviewed, sanitized or synthetic evidence. No real financial records, employer or volunteer-organization data, credentials, secrets or unsanitized telemetry will be shared with external AI services or published here. Control-to-incident relationships will not be described as proven prevention without testing.
+All activities are limited to authorized lab infrastructure designed for isolation; effective containment still requires verification. Public material will contain only reviewed, sanitized or synthetic evidence. No real financial records, employer or volunteer-organization data, credentials, secrets or unsanitized telemetry will be shared with external AI services or published here. Control-to-incident relationships will not be described as proven prevention without testing.
 
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
-**Current milestone (December 30, 2026):** Course Phases 1–4 completed. Central SQL log ingestion and five endpoint telemetry sources verified; two Sentinel analytics rules configured and queries validated against the pre-activation baseline. Next: Phase 5 safety and authorization review. Scheduled alert delivery, effective network controls, activation, incident findings, STIG remediations and AI evaluation remain pending.
+**Current milestone (December 30, 2026):** Course Phases 1–5 checklist completed. Central SQL log ingestion and five endpoint sources verified; two analytics rules enabled; pre-breach package capture reported and course exposure reference recorded. Next: Phase 6 evidence review on December 31, subject to verified containment. Scheduled alert delivery, effective network controls, incident findings, STIG remediations and AI evaluation remain pending.
