@@ -1,6 +1,8 @@
 # Keystone Financial · Phase 7 evidence
 
-**Investigation in progress · December 31, 2026** · [Portfolio](../README.md) · [Detection review](../docs/phase-1-secops.md#phase-6-detection-review) · [KQL files](queries/)
+**Evidence review · December 31, 2026** · [Portfolio](../README.md) · [Detection review](../docs/phase-1-secops.md#phase-6-detection-review) · [KQL files](queries/)
+
+**Conclusion** · A MySQL ransom attempt and external Administrator RDP sign-in were observed. Data theft, successful deletion and malicious persistence remain unverified. [Read the concise conclusion](../README.md#phase-7--investigation-conclusion).
 
 ![My question — The Administrator logon succeeded, but the IP field was blank. Where else could I look?](../assets/reflections/missing-ip.svg)
 
