@@ -76,6 +76,27 @@ All 89 events in the two-ID process export are accounted for. **Only 63 carried 
 
 **What remains open** · The full and limited tokens fit the hypothesis. To establish a pair, I’d look for one ID in the other’s Linked Logon ID field in Windows Security event 4624. These results alone cannot identify the operator, establish privilege escalation or prove a file transfer.
 
+## Scheduled task review
+
+![My question about persistence. Could someone have planted a scheduled task? I compared the changes with my own sign-in.](../assets/reflections/tasks.svg)
+
+**Dec 31, 2026 · 1:38:03 PM EST** — Administrator signed in through Remote Desktop. The timelines show selected events in order. Totals cover unequal observation windows.
+
+![Before RDP, 13 task events. My authorized Bastion login was followed by OneDrive task updates.](../assets/tasks-before.svg)
+
+![After RDP, 24 task events. SoftLanding appeared after 20 seconds, followed by OneDrive setup and 16 SoftLanding events at 2:08 PM.](../assets/tasks-after.svg)
+
+**What changed?** The export contains 37 task events across 25 distinct task names. After the sign-in, all 24 events list Administrator as the initiating account. That identifies the account context. It does not establish who requested the changes.
+
+| Evidence | What I checked |
+| --- | --- |
+| My Bastion session | At 4:04:40 AM, OneDrive updated the startup task for my account. Its launcher path included version `26.228.1122.0005`. |
+| Administrator session | At 1:40:16 PM, OneDrive created three tasks. At 1:41:09 PM the startup path changed from `25.087.0506.0001` to the version seen earlier under my account. |
+| SoftLanding | The first creation followed the sign-in by 20 seconds. At 2:08:01 PM the same folder recorded 11 creations and five deletions. The creation records reference COM handlers. Their targets still need verification. |
+| File activity | 106 file events carried a OneDrive setup argument for startup registration. Those rows describe file operations. The scheduled task export shows seven OneDrive task events under Administrator. |
+
+**Assessment** · The OneDrive pattern is consistent with per-user setup and an update. Task registration alone does not demonstrate task execution or malicious persistence. The two periods differ in length and actual VM uptime remains unverified.
+
 ## Microsoft Learn references
 
 Microsoft Learn was consulted frequently during this AI-assisted investigation to check how Defender records authentication, remote processes and token elevation.
@@ -100,6 +121,7 @@ This register combines Phase 6 observations with Phase 7 follow-up evidence. The
 | [05 · Remote interactive](queries/05-remote-interactive.kql) | Export 15 · 2 rows | One authorized session |
 | [06 · Alert timing](queries/06-alert-delay.kql) | Export 16 · 65 rows | 65 distinct MySQL alert IDs across two batches |
 | [04E · Token comparison](queries/04E-token-elevation.kql) | 04B–04E · December 31 | 96 Administrator process records, 89 with the two selected IDs, 12 authentication rows and four token groups |
+| [05B · Scheduled tasks](queries/05B-scheduled-tasks.kql) | 05A · 855 file events and 05B · 37 task events | Compared account, task action and executable path before and after RDP |
 | [07 · Targeted process check](queries/07-process-check.kql) | Reported empty result | No matches in the filtered 17-minute window. Wider process review pending. |
 
 <details>

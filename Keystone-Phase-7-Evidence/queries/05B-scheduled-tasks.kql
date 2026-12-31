@@ -1,0 +1,9 @@
+let MyDevice = "kfin-db-prd01";
+let ExposureTime = datetime(2026-12-31T01:38:22.3426143Z);
+DeviceEvents
+| where TimeGenerated >= ExposureTime
+| where DeviceName =~ MyDevice
+| where ActionType contains "ScheduledTask"
+| project TimeGenerated, ActionType, DeviceName, InitiatingProcessAccountName,
+    InitiatingProcessFileName, InitiatingProcessCommandLine, AdditionalFields
+| order by TimeGenerated asc

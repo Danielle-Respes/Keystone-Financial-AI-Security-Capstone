@@ -148,7 +148,7 @@ I verified that my Windows Sentinel rule generated an alert for a successful Adm
 
 [![Five investigation questions covering database changes, data transfer, endpoint activity, persistence and network activity](Keystone-Phase-7-Evidence/investigation-plan.svg)](Keystone-Phase-7-Evidence/)
 
-**[Open the evidence folder · KQL, Defender screenshots and three findings](Keystone-Phase-7-Evidence/)**
+**[Open the evidence folder · KQL, Defender screenshots and findings](Keystone-Phase-7-Evidence/)**
 
 <details>
 <summary><strong>Investigation methodology</strong></summary>
@@ -156,6 +156,18 @@ I verified that my Windows Sentinel rule generated an alert for a successful Adm
 I’ll compare the database with its original 5,134 synthetic records and check endpoint and network events against my timeline. I’ll separate my own work, Defender collection and possible range simulations from suspicious activity. I’ll record my initial assessment before checking AI suggestions against the logs.
 
 </details>
+
+### Scheduled tasks before and after RDP
+
+![My question about persistence. Could someone have planted a scheduled task? I compared the changes with my own sign-in.](assets/reflections/tasks.svg)
+
+**Dec 31, 2026 · 1:38:03 PM EST** — Administrator signed in through Remote Desktop. The timelines show selected events in order. Totals cover unequal observation windows.
+
+![Before RDP, 13 task events. My authorized Bastion login was followed by OneDrive task updates.](assets/tasks-before.svg)
+
+![After RDP, 24 task events. SoftLanding appeared after 20 seconds, followed by OneDrive setup and 16 SoftLanding events at 2:08 PM.](assets/tasks-after.svg)
+
+Both accounts’ OneDrive startup tasks ended up pointing to the same launcher version. No malicious persistence was confirmed. [See the task evidence and KQL](Keystone-Phase-7-Evidence/#scheduled-task-review).
 
 ## Honeypot Course Roadmap (Phases 0–10)
 
