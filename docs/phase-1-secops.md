@@ -1,6 +1,6 @@
 # Phase 1 — Honeypot & Security Operations
 
-**Status:** In progress — Course Phase 1 (VM and MDE) completed December 28; Course Phase 2 (MySQL and local logging) completed December 29, 2026; Course Phases 3–5 (centralized log ingestion, detection queries and pre-breach preparation) course checklist completed December 30, 2026. Phase 6 detection review completed December 31.  
+**Status:** In progress — Course Phase 1 (VM and MDE) completed December 28; Course Phase 2 (MySQL and local logging) completed December 29, 2026; Course Phases 3–5 (centralized log ingestion, detection queries and pre-breach preparation) course checklist completed December 30, 2026. Phase 6 detection review in progress.  
 **Environment:** Fictional financial services company; authorized lab designed for isolation, effective containment not independently verified.
 
 ## Milestones
@@ -241,7 +241,14 @@ The instructor uses device telemetry as the lab's exposure-reference timestamp. 
 
 ## Phase 6 detection review
 
-**Completed December 31, 2026 · Phase 7 impact analysis pending**
+**In progress · December 31, 2026 · 1 of 2 alert reviews complete**
+
+| Scheduled Sentinel rule | Alert review |
+| --- | --- |
+| Windows Administrator or Guest logon | Verified the alert, matching network logon and Defender case. |
+| MySQL login | Pending. I verified query log ingestion and reviewed SQL activity. I still need to match a generated alert to its underlying connection records and check for an associated case. |
+
+The MySQL rule looks for logins. The ransom demand appears in the SQL log. A matching login alert alone would not show that the rule detected extortion.
 
 ![Separate timelines for the MySQL ransom demand and Windows authentication alerts](../assets/phase-6-detection-timeline.svg)
 
@@ -254,7 +261,7 @@ I reviewed five Defender hunting exports and the alert and case details with AI 
 | Remote desktop check | I confirmed that I used Azure Bastion with my lab admin account after the restart. The two 4:01:29 AM EST records shared one logon ID and represent my single authorized session. | No other remote interactive session appeared in the available export. Coverage ends at collection time. |
 | Sentinel and Defender | The 11:13:21 AM EST network logon triggered a Windows alert at 11:27:22 AM and a case one second later. | The 14-minute, 1-second interval measures one alert. MySQL alert delivery remains unverified. |
 
-**Phase 7 handoff** · I’ll check database state, endpoint activity and available network flows for evidence of impact. I also need to verify MySQL alert delivery, outbound controls and actual VM uptime. The midnight shutdown was scheduled, but the logs include activity before my reported 4 AM restart. I haven’t established the downtime interval.
+**Remaining checks** · I’ll check database state, endpoint activity and available network flows for evidence of impact. I also need to verify MySQL alert delivery, outbound controls and actual VM uptime. The midnight shutdown was scheduled, but the logs include activity before my reported 4 AM restart. I haven’t established the downtime interval.
 
 ## Planned telemetry and evidence
 
