@@ -39,7 +39,7 @@ I reviewed the Defender export with AI assistance. The event count doesn’t tel
 
 </details>
 
-> A ransom demand on my first honeypot? These threat actors are no joke!
+> A ransom demand on my first honeypot? These threat actors are no joke! Then I did the math. About $829? That’s all they wanted?
 
 What stood out to me was the order of events. The note claimed the data had already been backed up. **Two seconds later**, the first request for financial table contents appeared in my export. That made me question what the sender could actually prove.
 
@@ -63,6 +63,27 @@ I used AI assistance to compare the Defender exports by host, timestamp and MySQ
 **Ransom value** · About **$829.02 USD** using the [December 31 BTC–USD opening price](https://finance.yahoo.com/quote/BTC-USD/history/) of $49,941.16 per BTC. This estimates the demand. No payment is documented.
 
 **Evidence limits** · The [MySQL general query log](https://dev.mysql.com/doc/refman/8.0/en/query-log.html) records statements received. I still need corroborating evidence to establish whether data left the VM, databases were deleted or the service stopped.
+
+</details>
+
+### Where the connections came from
+
+![Preliminary map of nine MySQL and four Windows source IPs. Dashed lines show two estimates for the same IP group in San Jose and Wiesbaden.](assets/phase-6-source-map.svg)
+
+**Working hypothesis** · Two addresses in `36.255.97.x` submitted the same `RECOVER_YOUR_DATA` database creation statement. Two other MySQL addresses did too. That repetition suggests shared infrastructure or an automated campaign. Separate operators using the same script could also explain it.
+
+**Windows activity** · I found 16 failed Administrator network logons from one IP before its first recorded success at 5:40 AM EST. None of the four Windows source IPs matched the nine MySQL IPs. I haven’t established a link between the two sets of events or confirmed an interactive desktop session.
+
+<details>
+<summary><strong>How I counted the events and checked the map</strong></summary>
+
+| Defender export | Records | What I checked with AI assistance |
+| --- | ---: | --- |
+| MySQL connections | 81 | 66 labeled successful, including four with no username or address, and 15 failures |
+| MySQL statements | 183 | Matched queries to connections using the device, time and connection ID |
+| Windows network logons | 26 | 19 failures and seven success records, three without a source IP |
+
+The dashed lines show two estimates for the **same group of addresses**. For the primary IP, [IP-DB](https://ip-db.com/en/ip/36.255.97.142) reports San Jose and [IPGeolocation](https://ipgeolocation.io/browse/ip/36.255.97.142) reports Wiesbaden. These lookups can change over time. I can’t establish where the operators were or how many people were involved.
 
 </details>
 
