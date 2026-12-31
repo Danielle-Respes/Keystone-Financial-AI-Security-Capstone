@@ -6,7 +6,7 @@
 
 ## The story so far
 
-I built a Windows 11 and MySQL lab for a fictional financial company in an instructor-guided Azure Cyber Range. I populated 5,134 synthetic records, validated endpoint and SQL log collection, configured two Sentinel detections, and prepared a pre-breach forensic baseline. Next, I will investigate observed activity and evaluate Windows hardening and AI-assisted analysis.
+I built a Windows 11 and MySQL lab for a fictional financial company in an instructor-guided Azure Cyber Range. I populated 5,134 synthetic records, validated endpoint and SQL log collection, configured two Sentinel detections, and prepared a pre-breach forensic baseline. I’m now investigating the first night’s MySQL activity.
 
 | What I demonstrated | Evidence |
 | --- | --- |
@@ -15,9 +15,29 @@ I built a Windows 11 and MySQL lab for a fictional financial company in an instr
 | **Detection engineering** | Two scheduled Sentinel rules enabled; baseline queries validated |
 | **Forensic readiness** | Pre-breach package capture reported; UTC reference recorded |
 
-**Current milestone:** Phase 0 documented; course Phases 1–5 checklist completed. **Next:** Phase 6 — Detect the Breach (planned Dec 31). Effective containment and scheduled alert delivery remain unverified; no compromise has been established.
+**Current milestone:** Phase 0 documented; course Phases 1–5 checklist completed. **Phase 6 is underway** as of December 31. Effective containment and scheduled alert delivery remain unverified; no compromise has been established.
 
 [Technical evidence and sanitized queries](docs/phase-1-secops.md) · [Project tracker](PROJECT-TRACKER.md) · [STIG tracker](docs/phase-2-stig-tracker.md) · [AI evaluation plan](docs/phase-3-ai-assessment.md)
+
+### What shocked me on the first night
+
+I knew the whole point of a honeypot was to attract attention. What shocked me was how fast it happened. I started working on the lab around 7 PM on December 30. By 9:38 PM, MySQL had already denied an external login attempt as `root`. Before midnight, **one IP address generated 52 connection events in just 53 seconds**.
+
+My first question was, “How did they find it that fast?” My next one was, “What did they actually do once they connected?”
+
+<details>
+<summary><strong>See the first-night timeline and how I measured it</strong></summary>
+
+| December 30, 2026 (EST) | What the evidence shows |
+| --- | --- |
+| Around 7 PM | I started that evening’s lab work. |
+| 8:38:22 PM | The course uses this DeviceInfo timestamp as an exposure reference. The exact moment MySQL became reachable is unverified. |
+| 9:38:44 PM | First external attempt in the Defender export. MySQL denied the login, about **1 hour and 22 seconds** after the reference time. |
+| 11:29:54–11:30:47 PM | A different IP generated 52 connection events. The query labeled 50 as successful and 2 as failed. |
+
+I reviewed the Defender export with AI assistance. The event count doesn’t tell me how many people were involved or whether anyone read or changed data. My next step is to match MySQL connection IDs to SQL statements.
+
+</details>
 
 ## Phase 6 — Investigation strategy
 
@@ -58,7 +78,7 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **[Phase 3 — Wire logging to Log Analytics](#course-phase-3--wire-logging-to-log-analytics)** | Azure Monitor Agent, Data Collection Rule, custom log table and ingestion validation | Completed Dec 30, 2026 |
 | **[Phase 4 — Write detections (while the box is still clean)](#course-phase-4--write-detections)** | Two Sentinel scheduled analytics rules and baseline validation | Completed Dec 30, 2026 |
 | **[Phase 5 — Controlled honeypot activation (Weaken & expose)](#course-phase-5--controlled-honeypot-activation-weaken--expose)** | Pre-breach evidence, lab configuration, UTC exposure reference and enabled detections | Course checklist completed Dec 30, 2026; containment verification pending |
-| **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | Next, planned Dec 31, 2026 |
+| **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | In progress Dec 31, 2026 |
 | **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | Pending |
 | **Phase 8 — Contain the Breach (Isolation)** | Authorized endpoint isolation, evidence preservation and response validation | Pending |
 | **Phase 9 — Eradication and Recovery** | Document remediation, recovery and validation | Pending |
@@ -179,7 +199,7 @@ I followed the instructor's lab configuration exercise, captured a pre-breach De
 
 The course-defined timestamp is a reference for the subsequent investigation, not proof of the exact moment the network configuration changed. I reviewed exported Azure Activity Log entries but did not find a matching network-rule write. I also learned to navigate the newer Defender unified rules page and distinguish my detections from other students' rules in the shared workspace.
 
-**Next (Dec 31): Phase 6 — Detect the Breach.** Review authentication events and alerts, corroborate evidence across sources, distinguish attempts from successful access, and record actual VM runtime and shutdown gaps. Effective isolation and outbound containment must be verified before unattended operation or a restart of the vulnerable configuration. Scheduled alert delivery is not yet independently validated.
+**In progress (Dec 31) — Phase 6** Review authentication events and alerts, corroborate evidence across sources, distinguish attempts from successful access, and record actual VM runtime and shutdown gaps. Effective isolation and outbound containment must be verified before unattended operation or a restart of the vulnerable configuration. Scheduled alert delivery is not yet independently validated.
 
 [Read the Phase 5 forensic readiness and evidence record](docs/phase-1-secops.md#course-phase-5--controlled-honeypot-activation-weaken--expose).
 
