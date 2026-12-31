@@ -1,6 +1,6 @@
 # Phase 1 — Honeypot & Security Operations
 
-**Status:** In progress — Course Phase 1 (VM and MDE) completed December 28; Course Phase 2 (MySQL and local logging) completed December 29, 2026; Course Phases 3–5 (centralized log ingestion, detection queries and pre-breach preparation) course checklist completed December 30, 2026. Phase 6 detection review in progress.  
+**Status:** In progress — Course Phase 1 (VM and MDE) completed December 28; Course Phase 2 (MySQL and local logging) completed December 29, 2026; Course Phases 3–5 (centralized log ingestion, detection queries and pre-breach preparation) course checklist completed December 30, 2026. Phase 6 detection review completed December 31, 2026.  
 **Environment:** Fictional financial services company; authorized lab designed for isolation, effective containment not independently verified.
 
 ## Milestones
@@ -217,7 +217,7 @@ The course checklist was completed. I prepared a pre-breach forensic baseline, r
 | Pre-breach package | Defender investigation package capture reported complete; contents not independently reviewed; evidence retained privately |
 | Endpoint telemetry | VM-scoped `DeviceInfo` returned recent records; prior export showed Onboarded and Active sensor status |
 | Sentinel detection status | Unified detection rules screenshot showed both custom scheduled authentication rules **Enabled**, Medium severity, Initial Access tactic |
-| Scheduled alert delivery | Not independently tested; enabled status and prior query validation do not prove alert delivery or incident generation |
+| Scheduled alert delivery | Pending at Phase 5. I verified both alerts and linked cases in Phase 6. |
 | Incident findings | Pending; no confirmed compromise, access to data or exfiltration established |
 
 ### Time reference and audit limitations
@@ -241,27 +241,41 @@ The instructor uses device telemetry as the lab's exposure-reference timestamp. 
 
 ## Phase 6 detection review
 
-**In progress · December 31, 2026 · 1 of 2 alert reviews complete**
+**Completed December 31, 2026 · Both authentication alerts reviewed**
 
 | Scheduled Sentinel rule | Alert review |
 | --- | --- |
 | Windows Administrator or Guest logon | Verified the alert, matching network logon and Defender case. |
-| MySQL login | Pending. I verified query log ingestion and reviewed SQL activity. I still need to match a generated alert to its underlying connection records and check for an associated case. |
+| MySQL login | Verified a scheduled Sentinel alert and linked Defender case. The alert showed a root login at 6:52:57 AM EST. The same connection submitted a request to create the ransom database 443 milliseconds later. |
 
 The MySQL rule looks for logins. The ransom demand appears in the SQL log. A matching login alert alone would not show that the rule detected extortion.
 
 ![Separate timelines for the MySQL ransom demand and Windows authentication alerts](../assets/phase-6-detection-timeline.svg)
 
-I reviewed five Defender hunting exports and the alert and case details with AI assistance. My goal was to separate successful authentication from attempts and identify what the scheduled rules actually detected.
+I reviewed five hunting exports, a Sentinel alert export and the alert and case details with AI assistance. My goal was to separate successful authentication from attempts and identify what the scheduled rules actually detected.
 
 | Evidence | Finding | Limit |
 | --- | --- | --- |
 | MySQL authentication and statements | I matched 155 of 165 SQL entries in the 53-second burst to one source by host, time and connection ID. The ransom message preceded requests for financial rows. | Ten entries remain unattributed. The statements alone cannot establish data transfer or deletion. |
 | Windows authentication | Three public IPs appeared in successful Administrator network logons. None matched the MySQL sources. | I found no evidence tying these logons to the ransom demand. |
 | Remote desktop check | I confirmed that I used Azure Bastion with my lab admin account after the restart. The two 4:01:29 AM EST records shared one logon ID and represent my single authorized session. | No other remote interactive session appeared in the available export. Coverage ends at collection time. |
-| Sentinel and Defender | The 11:13:21 AM EST network logon triggered a Windows alert at 11:27:22 AM and a case one second later. | The 14-minute, 1-second interval measures one alert. MySQL alert delivery remains unverified. |
+| Sentinel and Defender | The 11:13:21 AM EST network logon triggered a Windows alert at 11:27:22 AM and a case one second later. | The 14-minute, 1-second interval measures one alert. |
 
-**Remaining checks** · I’ll check database state, endpoint activity and available network flows for evidence of impact. I also need to verify MySQL alert delivery, outbound controls and actual VM uptime. The midnight shutdown was scheduled, but the logs include activity before my reported 4 AM restart. I haven’t established the downtime interval.
+### How I measured the alert delay
+
+I subtracted the activity time from the alert timestamp in each source. All times below are EST. The first row crosses midnight.
+
+| Source | Activity | Alert recorded | Elapsed |
+| --- | --- | --- | --- |
+| MySQL · earliest activity in the Sentinel export | Dec 30, 11:29:54 PM | Dec 31, 2:54:06 AM | **3 h 24 min 12 s** |
+| MySQL · Defender alert details | Dec 31, 6:52:57 AM | Dec 31, 7:54:20 AM | 1 h 1 min 23 s |
+| Windows · Defender alert details | Dec 31, 11:13:21 AM | Dec 31, 11:27:22 AM | 14 min 1 s |
+
+The MySQL export contained **65 distinct medium-severity alert IDs**. Sentinel recorded 61 around 2:54 AM and four around 7:54 AM, five hours apart. The 53-second burst overlapped 54 alert start times and 52 connection records. I couldn’t pair every alert with a connection. The 6:52:57 AM entry in the export also had a different ID and a timestamp nine seconds earlier than the portal alert. I kept those records separate.
+
+The login rule alerted on authentication. I found the ransom demand in the SQL statements. These intervals measure individual examples, not average response time or proof that the schedule caused the entire delay.
+
+**Remaining checks** · I’ll check database state, endpoint activity and available network flows for evidence of impact. I also need to verify outbound controls and actual VM uptime. The midnight shutdown was scheduled, but the logs include activity before my reported 4 AM restart. I haven’t established the downtime interval.
 
 ## Planned telemetry and evidence
 
