@@ -1,13 +1,13 @@
 # Keystone Financial — Project Tracker
 
 **Planning initiated:** December 28, 2026.  
-**Current status:** In development — Course Phases 1–5 checklist completed December 30, 2026; pre-breach baseline, UTC exposure reference and two enabled detections recorded. Containment verification remains pending.
+**Current status** · Phase 6 detection review completed December 31, 2026. Phase 7 analysis is next. Containment remains unverified.
 
 ## Capstone workstreams
 
 | Workstream | Completion | Next action |
 | --- | --- | --- |
-| [1 — Honeypot & SecOps](docs/phase-1-secops.md) | 2/10 project milestones complete; monitoring partially verified | Verify effective network controls, retention, time synchronization and MySQL alert delivery. Phase 6 evidence review is underway. |
+| [1 — Honeypot & SecOps](docs/phase-1-secops.md) | 2/10 project milestones complete; monitoring partially verified | Verify effective network controls, retention, time synchronization and MySQL alert delivery. Phase 7 will assess impact. |
 | [2 — Windows 11 STIGs](docs/phase-2-stig-tracker.md) | 0/10 verified controls | Obtain official V2R7 internship guide and template; assess baseline. |
 | [3 — AI Security Assessment](docs/phase-3-ai-assessment.md) | 0 tests executed | [A09 priority-score comparison](docs/phase-3-ai-assessment.md#a09--does-the-priority-score-change-the-decision) planned. Prepare sanitized inputs. |
 
@@ -21,7 +21,7 @@
 - [x] Phase 3 — Wire logging to Log Analytics (Dec 30, 2026; [evidence](docs/phase-1-secops.md#course-phase-3--wire-logging-to-log-analytics))
 - [x] Phase 4 — Write detections (while the box is still clean) (Dec 30, 2026; [evidence](docs/phase-1-secops.md#course-phase-4--write-detections))
 - [x] Phase 5 — Controlled honeypot activation (Weaken & expose) (Dec 30, 2026; [course evidence](docs/phase-1-secops.md#course-phase-5--controlled-honeypot-activation-weaken--expose); effective containment unverified)
-- [ ] Phase 6 — Detect the Breach (next; planned Dec 31, 2026)
+- [x] [Phase 6 — Detect the Breach](docs/phase-1-secops.md#phase-6-detection-review) (detection review completed Dec 31, 2026)
 - [ ] Phase 7 — Analyze the Breach
 - [ ] Phase 8 — Contain the Breach (Isolation)
 - [ ] Phase 9 — Eradication and Recovery
@@ -55,6 +55,6 @@ Phase 0 tracks the course reference map, not verified deployed architecture. The
 | 2026-12-30 | DCR configured, AMA 1.47.1.0 provisioned; 47 MySQL log records including an exact test marker, plus 5,552 records across five Defender tables returned from VM-filtered queries | Course Phase 3 complete; detection baseline next |
 | 2026-12-30 | Created two enabled Sentinel scheduled analytics rules (Windows: 10 min; MySQL: 5 hr), corrected the database device filter, and validated zero matching VM logons and two known local MySQL connections | Course Phase 4 complete; scheduled alert delivery unverified |
 | 2026-12-30 (EST) | Completed Phase 5 configuration checklist; reported pre-breach package capture; confirmed both enabled rules in unified view; recorded DeviceInfo reference in UTC and documented missing matching network-rule audit event | Course Phase 5 checklist complete; effective containment unverified; no compromise established |
-| 2026-12-31 | Verified one scheduled Windows alert and associated Defender case. Documented A09 to test how priority affects AI review. | Phase 6 underway. A09 planned, zero runs. |
+| 2026-12-31 | Verified one scheduled Windows alert and associated Defender case. Confirmed the only observed RDP session was my own Azure Bastion login. Documented A09 to test how priority affects AI review. | Phase 6 detection review complete. A09 planned, zero runs. |
 
 Update this tracker only when evidence supports the change. Effective network controls, retention, time synchronization, full authentication coverage, MySQL alert delivery, STIG implementation, incident findings and AI performance results require further verification.
