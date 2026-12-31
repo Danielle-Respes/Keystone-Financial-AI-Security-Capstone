@@ -49,9 +49,11 @@ What stood out to me was the order of events. The note claimed the data had alre
 
 ### Where the connections came from
 
-![Preliminary map of nine MySQL and five Windows source IPs. Dashed lines show two estimates for the same IP group in San Jose and Wiesbaden.](assets/phase-6-source-map.svg)
+![Preliminary map of nine MySQL and five Windows source IPs. Dashed lines show alternative locations in San Jose and Wiesbaden, and in London and Zürich.](assets/phase-6-source-map.svg)
 
 **Working hypothesis** · Two addresses in `36.255.97.x` submitted the same `RECOVER_YOUR_DATA` database creation statement. Two other MySQL addresses did too. That repetition suggests shared infrastructure or an automated campaign. Separate operators using the same script could also explain it.
+
+[What I learned from two logons three seconds apart](Keystone-Phase-7-Evidence/#same-ip-two-sessions)
 
 **Windows activity** · I found 16 failed Administrator network logons from one IP before its first recorded success at 5:40 AM EST. None of the five Windows source IPs matched the nine MySQL IPs. I haven’t established a link between the two sets of events or confirmed an external RDP session.
 
@@ -97,7 +99,7 @@ The first three cases predated my VM. Their titles gave me a reason to investiga
 | Remote interactive logons | 2 | One verified Azure Bastion session, recorded twice |
 | Windows follow-up at 11:13 AM EST | 7 | Two Administrator records for one network session and five other Windows events |
 
-The dashed lines show two estimates for the **same group of addresses**. For the primary IP, [IP-DB](https://ip-db.com/en/ip/36.255.97.142) reports San Jose and [IPGeolocation](https://ipgeolocation.io/browse/ip/36.255.97.142) reports Wiesbaden. These lookups can change over time. I can’t establish where the operators were or how many people were involved.
+The gold dashed lines mark one Windows IP, `80.94.95.83`. Defender placed it in Southwark, London, England. [IPWHOIS](https://ipwhois.net/ipv4/80.94.95.83) placed it in Zürich, Switzerland. I counted it once. The teal dashed lines show two estimates for the **same MySQL address group**. For the primary IP, [IP-DB](https://ip-db.com/en/ip/36.255.97.142) reports San Jose and [IPGeolocation](https://ipgeolocation.io/browse/ip/36.255.97.142) reports Wiesbaden. These lookups can change over time. I can’t establish where the operators were or how many people were involved.
 
 </details>
 
