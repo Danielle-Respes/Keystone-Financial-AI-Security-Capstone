@@ -134,13 +134,7 @@ I used AI assistance to compare the Defender exports by host, timestamp and MySQ
 
 ### Detection Engineering — What I Learned
 
-Both of my Sentinel rules generated alerts. Then I compared the timestamps.
-
-In **53 seconds**, one source submitted a ransom demand, requested financial records and tried to delete four databases. The first MySQL login in that burst appeared in the alert export **3 hours, 24 minutes and 12 seconds** after it happened.
-
-The rule caught the login. I found the ransom demand by reading the SQL logs. Now when I test a detection, I ask two questions. *What did it catch? How quickly would I know?*
-
-[Compare the Windows and MySQL alert times](docs/phase-1-secops.md#how-i-measured-the-alert-delay)
+[![Both of my Sentinel rules fired! Windows alerted after 14 minutes 1 second and MySQL after 3 hours 24 minutes 12 seconds in the examples shown. The SQL activity spanned 53 seconds.](assets/sentinel-alert-comparison.svg)](docs/phase-1-secops.md#how-i-measured-the-alert-delay)
 
 ### Would an AI agent have overlooked this case?
 
