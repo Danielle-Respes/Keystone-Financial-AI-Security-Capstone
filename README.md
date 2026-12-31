@@ -15,7 +15,7 @@ I built a Windows 11 and MySQL lab for a fictional financial company in an instr
 | **Detection engineering** | Two scheduled Sentinel rules enabled; baseline queries validated |
 | **Forensic readiness** | Pre-breach package capture reported; UTC reference recorded |
 
-**Current milestone:** Phase 0 documented; course Phases 1–5 checklist completed. **Phase 6 is underway** as of December 31. Effective containment and scheduled alert delivery remain unverified; no compromise has been established.
+**Current milestone:** Phase 0 documented; course Phases 1–5 checklist completed. **Phase 6 is underway** as of December 31. The logs show a ransom demand. Data loss, containment and alert delivery remain unverified.
 
 [Technical evidence and sanitized queries](docs/phase-1-secops.md) · [Project tracker](PROJECT-TRACKER.md) · [STIG tracker](docs/phase-2-stig-tracker.md) · [AI evaluation plan](docs/phase-3-ai-assessment.md)
 
@@ -35,13 +35,40 @@ My first question was, “How did they find it that fast?” My next one was, �
 | 9:38:44 PM | First external attempt in the Defender export. MySQL denied the login, about **1 hour and 22 seconds** after the reference time. |
 | 11:29:54–11:30:47 PM | A different IP generated 52 connection events. The query labeled 50 as successful and 2 as failed. |
 
-I reviewed the Defender export with AI assistance. The event count doesn’t tell me how many people were involved or whether anyone read or changed data. My next step is to match MySQL connection IDs to SQL statements.
+I reviewed the Defender export with AI assistance. The event count doesn’t tell me how many people were involved or whether anyone read or changed data.
+
+</details>
+
+> A ransom demand on my first honeypot? These threat actors are no joke!
+
+What stood out to me was the order of events. The note claimed the data had already been backed up. **Two seconds later**, the first request for financial table contents appeared in my export. That made me question what the sender could actually prove.
+
+<details>
+<summary><strong>What happened in 53 seconds?</strong> · MySQL timeline and ransom demand</summary>
+
+I used AI assistance to compare the Defender exports by host, timestamp and MySQL connection ID. Of 165 SQL entries in this burst, 155 matched 50 connections from one IP. I left 10 entries unattributed because their connection records were missing.
+
+| Dec 30, 2026 (EST) | What MySQL received |
+| --- | --- |
+| 11:29:54 PM | A denied root login followed by a connection that submitted SQL. |
+| 11:30:03–04 PM | A database listing request and commands to create the `RECOVER_YOUR_DATA` database and table. |
+| **11:30:05 PM** | **Connection 40** submitted a demand for **0.0166 BTC** within 48 hours, threatening disclosure and deletion. |
+| 11:30:06 PM | A request to grant database creation and deletion privileges. |
+| 11:30:07–10 PM | Connections 45–48 requested all rows from the synthetic credentials, customers, orders and payments tables. |
+| 11:30:12–40 PM | Further requests targeted the ransom table and two sample databases. |
+| 11:30:41–42 PM | **Connection 82** submitted four `DROP DATABASE` statements, including one for the financial database. |
+| 11:30:43–44 PM | **Connection 83** submitted the ransom setup and message again. |
+| 11:30:44–47 PM | Requests to reset and purge binary logs, change privileges and shut down MySQL, followed by another database listing request. |
+
+**Ransom value** · About **$829.02 USD** using the [December 31 BTC–USD opening price](https://finance.yahoo.com/quote/BTC-USD/history/) of $49,941.16 per BTC. This estimates the demand. No payment is documented.
+
+**Evidence limits** · The [MySQL general query log](https://dev.mysql.com/doc/refman/8.0/en/query-log.html) records statements received. I still need corroborating evidence to establish whether data left the VM, databases were deleted or the service stopped.
 
 </details>
 
 ## Phase 6 — Investigation strategy
 
-I’ll compare Windows and MySQL logons with my own lab activity before treating any successful connection as suspicious. This chart shows the investigation plan. No breach has been confirmed.
+I’ll compare Windows and MySQL logons with my own lab activity before treating any successful connection as suspicious. The Windows network logons and MySQL activity have no matching source IPs in these exports. I’m investigating them separately.
 
 ```mermaid
 flowchart TD
