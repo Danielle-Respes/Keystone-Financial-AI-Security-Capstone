@@ -1,0 +1,8 @@
+let RDPLogon = datetime(2026-12-31T18:38:03Z);
+DeviceNetworkEvents
+| where TimeGenerated >= datetime(2026-12-31T01:38:22.3426143Z)
+| where DeviceName =~ "kfin-db-prd01"
+| extend InvestigationPeriod = iff(TimeGenerated < RDPLogon, "Before RDP", "After RDP")
+| project TimeGenerated, InvestigationPeriod, ActionType, LocalIP, LocalPort, RemoteIP,
+    RemotePort, RemoteUrl, Protocol, InitiatingProcessAccountName, InitiatingProcessFileName
+| order by TimeGenerated asc
