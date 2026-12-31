@@ -1,6 +1,6 @@
 # Keystone Financial | AI Honeypot & STIG Capstone
 
-**In development · Started December 28, 2026 · Last updated December 30, 2026**
+**In development · Started December 28, 2026 · Last updated December 31, 2026**
 
 ![Keystone Financial project map: Windows 11 and MySQL lab, verified endpoint and SQL telemetry, two enabled Sentinel detection rules, and the next forensic investigation phase.](assets/keystone-project-map.svg)
 
@@ -18,6 +18,30 @@ I built a Windows 11 and MySQL lab for a fictional financial company in an instr
 **Current milestone:** Phase 0 documented; course Phases 1–5 checklist completed. **Next:** Phase 6 — Detect the Breach (planned Dec 31). Effective containment and scheduled alert delivery remain unverified; no compromise has been established.
 
 [Technical evidence and sanitized queries](docs/phase-1-secops.md) · [Project tracker](PROJECT-TRACKER.md) · [STIG tracker](docs/phase-2-stig-tracker.md) · [AI evaluation plan](docs/phase-3-ai-assessment.md)
+
+## Phase 6 — Investigation strategy
+
+I’ll compare Windows and MySQL logons with my own lab activity before treating any successful connection as suspicious. This chart shows the investigation plan. No breach has been confirmed.
+
+```mermaid
+flowchart TD
+    A[Internet activity] --> B[Windows authentication]
+    A --> C[MySQL authentication]
+    B --> D[Failed logons]
+    B --> E[Successful logons]
+    C --> F[Denied connections]
+    C --> G[Potential successful connections]
+    E --> H[Investigate processes and files]
+    G --> I[Investigate SQL queries]
+    H --> J[Check outbound traffic]
+    I --> J
+    J --> K[Reconstruct incident timeline]
+    style D fill:#ffdf96,color:#222
+    style F fill:#ffdf96,color:#222
+    style E fill:#ffaaaa,color:#222
+    style G fill:#ffaaaa,color:#222
+    style K fill:#a9d9fa,color:#222
+```
 
 ## Honeypot Course Roadmap (Phases 0–10)
 
