@@ -10,7 +10,7 @@ I started with the [original Cyber Range architecture diagram](assets/phase-0-ho
 
 ## The story so far
 
-I built a Windows 11 and MySQL lab for a fictional financial company in an instructor-guided Azure Cyber Range. I populated 5,134 synthetic records, validated endpoint and SQL log collection, configured two Sentinel detections, and prepared a pre-breach forensic baseline. I traced a ransom demand through the MySQL logs and verified a Windows alert.
+I built a Windows 11 and MySQL lab for a fictional financial company in an instructor-guided Azure Cyber Range. I populated 5,134 synthetic records, validated endpoint and SQL log collection, configured two Sentinel detections, and prepared a pre-breach forensic baseline. I traced a ransom demand through the MySQL logs and verified both authentication alerts.
 
 | What I demonstrated | Evidence |
 | --- | --- |
@@ -19,7 +19,7 @@ I built a Windows 11 and MySQL lab for a fictional financial company in an instr
 | **Detection engineering** | Two scheduled Sentinel rules enabled; baseline queries validated |
 | **Forensic readiness** | Pre-breach package capture reported; UTC reference recorded |
 
-**[Phase 6 in progress · 1 of 2 alert reviews complete](docs/phase-1-secops.md#phase-6-detection-review) · December 31, 2026**. I verified a Windows alert and identified a MySQL ransom demand. I still need to verify which events the MySQL alert captured.
+**[Phase 6 complete · Both alert reviews verified](docs/phase-1-secops.md#phase-6-detection-review) · December 31, 2026**. Both Sentinel rules generated alerts with linked Defender cases.
 
 [Technical evidence and sanitized queries](docs/phase-1-secops.md) · [Project tracker](PROJECT-TRACKER.md) · [STIG tracker](docs/phase-2-stig-tracker.md) · [AI evaluation plan](docs/phase-3-ai-assessment.md)
 
@@ -132,6 +132,16 @@ I used AI assistance to compare the Defender exports by host, timestamp and MySQ
 
 **What limited the attacker?** The financial records were synthetic. I’m checking whether any controls blocked the requests and whether data left the VM. The Windows network logons remain a separate investigation.
 
+### Detection Engineering — What I Learned
+
+Both of my Sentinel rules generated alerts. Then I compared the timestamps.
+
+In **53 seconds**, one source submitted a ransom demand, requested financial records and tried to delete four databases. The first MySQL login in that burst appeared in the alert export **3 hours, 24 minutes and 12 seconds** after it happened.
+
+The rule caught the login. I found the ransom demand by reading the SQL logs. Now when I test a detection, I ask two questions. *What did it catch? How quickly would I know?*
+
+[Compare the Windows and MySQL alert times](docs/phase-1-secops.md#how-i-measured-the-alert-delay)
+
 ### Would an AI agent have overlooked this case?
 
 My case list was empty until I removed a priority filter that started at 15. My case scored **1**. The alert severity was **medium**, the device risk was **high**, and the device exposure was **medium**. I wondered which of those signals an AI agent would pay attention to.
@@ -153,13 +163,13 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **[Phase 3 — Wire logging to Log Analytics](#course-phase-3--wire-logging-to-log-analytics)** | Azure Monitor Agent, Data Collection Rule, custom log table and ingestion validation | Completed Dec 30, 2026 |
 | **[Phase 4 — Write detections (while the box is still clean)](#course-phase-4--write-detections)** | Two Sentinel scheduled analytics rules and baseline validation | Completed Dec 30, 2026 |
 | **[Phase 5 — Controlled honeypot activation (Weaken & expose)](#course-phase-5--controlled-honeypot-activation-weaken--expose)** | Pre-breach evidence, lab configuration, UTC exposure reference and enabled detections | Course checklist completed Dec 30, 2026; containment verification pending |
-| **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | [Windows alert reviewed · MySQL alert pending](docs/phase-1-secops.md#phase-6-detection-review) |
+| **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | [Both alerts reviewed Dec 31, 2026](docs/phase-1-secops.md#phase-6-detection-review) |
 | **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | Pending |
 | **Phase 8 — Contain the Breach (Isolation)** | Authorized endpoint isolation, evidence preservation and response validation | Pending |
 | **Phase 9 — Eradication and Recovery** | Document remediation, recovery and validation | Pending |
 | **Phase 10 — Reporting** | Evidence-supported technical report, executive summary and lessons learned | Pending |
 
-Course phases 0–5 are documented. The VM build, SQL setup, centralized logging, detection-query validation and Phase 5 course checklist are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels; the extent of compromise and MySQL alert delivery remain unverified.
+Course phases 0–6 are documented. The VM build, SQL setup, centralized logging, detection-query validation and Phase 5 course checklist are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels; the extent of compromise remains unverified.
 
 ## Capstone Workstreams
 
@@ -248,7 +258,7 @@ I configured separate Windows and MySQL authentication detections, mapped alert 
 
 The Windows rule is scheduled every 10 minutes with a 10-minute lookback; the MySQL rule is scheduled every 5 hours with a 5-hour lookback. Both use medium severity and a threshold of more than zero results. I corrected a device-name placeholder that initially prevented the MySQL query from matching my VM.
 
-**Evidence limits:** The database records are query-test results, not confirmed generated incidents or external compromises. The database query labels candidate successful connections; it does not establish a failed-then-successful sequence or guarantee the origin is an IP address. MySQL alert delivery and automated responses remain unverified.
+**Evidence limits:** The database records are query-test results, not confirmed generated incidents or external compromises. The database query labels candidate successful connections; it does not establish a failed-then-successful sequence or guarantee the origin is an IP address. I later verified both alerts in Phase 6. Automated responses remain unverified.
 
 [Read the rule configuration, sanitized KQL and baseline evidence](docs/phase-1-secops.md#course-phase-4--write-detections).
 
@@ -327,7 +337,7 @@ All activities are limited to authorized lab infrastructure designed for isolati
 
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
-**Next in Phase 6** — Review the MySQL alert against the query log. Effective containment and actual downtime still need verification.
+**Next · Phase 7** — Assess database impact, endpoint activity and network evidence. Effective containment and actual downtime still need verification.
 
 </details>
 
