@@ -147,7 +147,7 @@
 <path fill="#51e4ce" d="M618 656h18l-9 14Z"/>
 <path d="M778 274 Q820 464 963 659" stroke="#ffb962" fill="none" stroke-width="3.5" stroke-dasharray="none" stroke-linecap="round"/>
 <path fill="#ffb962" d="M954 656h18l-9 14Z"/>
-<path d="M768 296 Q900 464 1070 659" stroke="#ffb962" fill="none" stroke-width="3.5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M768 296 Q900 464 1070 659" stroke="#ffb962" fill="none" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
 <path fill="#ffb962" d="M1061 656h18l-9 14Z"/>
 <circle cx="269" cy="302" r="7" fill="#51e4ce" stroke="#091828" stroke-width="2"/>
 <circle cx="282" cy="313" r="7" fill="#ffb962" stroke="#091828" stroke-width="2"/>
@@ -167,9 +167,9 @@
 <path d="M890 255L940 210H964" stroke="#b5ccdf" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
 <rect x="964" y="192" width="204" height="36" rx="6" fill="#091828"/>
 <text x="974" y="217" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#ffb962">Saratov, Russia</text>
-<path d="M727 244L664 190H638" stroke="#b5ccdf" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M698 249L664 190H638" stroke="#b5ccdf" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
 <rect x="422" y="172" width="218" height="36" rx="6" fill="#091828"/>
-<text x="432" y="197" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#f4f8ff">Western Europe</text>
+<text x="432" y="197" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#f4f8ff">London, England *</text>
 <path d="M743 284L781 186H837" stroke="#b5ccdf" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
 <rect x="837" y="168" width="286" height="36" rx="6" fill="#091828"/>
 <text x="847" y="193" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#51e4ce">Wiesbaden, Germany  *</text>
@@ -184,11 +184,11 @@
 <rect x="735" y="674" width="664" height="5" rx="2" fill="#ffb962"/>
 <text x="758" y="719" font-family="Arial, sans-serif" font-size="30" font-weight="700" text-anchor="start" fill="#ffb962">Windows network logons</text>
 <text x="1372" y="718" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#f4f8ff">5 IPs</text>
-<text x="758" y="757" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#f4f8ff">Los Angeles, US   •   Saratov, Russia</text>
-<text x="758" y="791" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#f4f8ff">Zürich, Switzerland   •   Berngau, Germany</text>
-<text x="758" y="825" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#b5ccdf">Jeonju, South Korea   •   220.124.99.98</text>
+<text x="758" y="757" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#f4f8ff">London, England *   /   Zürich, Switzerland *</text>
+<text x="758" y="791" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#f4f8ff">Berngau, Germany   •   Jeonju, South Korea</text>
+<text x="758" y="825" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#b5ccdf">Los Angeles, US   •   Saratov, Russia</text>
 <path d="M44 888h56" stroke="#51e4ce" fill="none" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>
-<text x="118" y="896" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#f4f8ff">* Two possible locations for the same 36.255.97.x group. Providers disagree.</text>
+<text x="118" y="896" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#f4f8ff">* Dashed paths show conflicting estimates for 36.255.97.x (teal) and 80.94.95.83 (gold).</text>
 <text x="42" y="933" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#b5ccdf">City markers are approximate and spaced for readability. Lines show targets, not network routes.</text>
 <text x="1398" y="933" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="end" fill="#b5ccdf">Map: Natural Earth</text>
 <path d="M1190 307 Q1378 440 1300 659" fill="none" stroke="#ffb962" stroke-width="3.5"/>
@@ -197,4 +197,6 @@
 <circle cx="1190" cy="307" r="8" fill="#ffb962" stroke="#091828" stroke-width="2"/>
 <rect x="1114" y="239" width="254" height="38" rx="6" fill="#091828"/>
 <text x="1124" y="265" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#ffb962">Jeonju, South Korea</text>
-</svg>
+<path d="M698 249 Q665 464 890 659" stroke="#ffb962" fill="none" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+<path d="M881 656h18l-9 14Z" fill="#ffb962"/><circle cx="698" cy="249" r="7" fill="#ffb962" stroke="#091828" stroke-width="2"/>
+<path d="M768 296L841 344H861" stroke="#b5ccdf" fill="none" stroke-width="2"/><rect x="861" y="326" width="245" height="36" rx="6" fill="#091828"/><text x="871" y="351" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#ffb962">Zürich, Switzerland *</text></svg>
