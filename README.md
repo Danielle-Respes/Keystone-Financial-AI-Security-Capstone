@@ -2,7 +2,11 @@
 
 **In development · Started December 28, 2026 · Last updated December 31, 2026**
 
-![Keystone Financial project map: Windows 11 and MySQL lab, verified endpoint and SQL telemetry, two enabled Sentinel detection rules, and the next forensic investigation phase.](assets/keystone-project-map.svg)
+### What I built
+
+![One Azure Windows 11 VM running MySQL. Azure Monitor Agent collects SQL logs and Defender collects endpoint events for two Sentinel rules.](assets/keystone-lab-architecture.svg)
+
+I started with the [original Cyber Range architecture diagram](assets/phase-0-honeypot-architecture.webp). The diagram above shows the configuration I deployed and tested. [Compare the course design and my setup](#explore-the-technical-evidence).
 
 ## The story so far
 
@@ -43,6 +47,31 @@ I reviewed the Defender export with AI assistance. The event count doesn’t tel
 
 What stood out to me was the order of events. The note claimed the data had already been backed up. **Two seconds later**, the first request for financial table contents appeared in my export. That made me question what the sender could actually prove.
 
+### Where the connections came from
+
+![Preliminary map of nine MySQL and four Windows source IPs. Dashed lines show two estimates for the same IP group in San Jose and Wiesbaden.](assets/phase-6-source-map.svg)
+
+**Working hypothesis** · Two addresses in `36.255.97.x` submitted the same `RECOVER_YOUR_DATA` database creation statement. Two other MySQL addresses did too. That repetition suggests shared infrastructure or an automated campaign. Separate operators using the same script could also explain it.
+
+**Windows activity** · I found 16 failed Administrator network logons from one IP before its first recorded success at 5:40 AM EST. None of the four Windows source IPs matched the nine MySQL IPs. I haven’t established a link between the two sets of events or confirmed an interactive desktop session.
+
+<details>
+<summary><strong>How I counted the events and checked the map</strong></summary>
+
+| Defender export | Records | What I checked with AI assistance |
+| --- | ---: | --- |
+| MySQL connections | 81 | 66 labeled successful, including four with no username or address, and 15 failures |
+| MySQL statements | 183 | Matched queries to connections using the device, time and connection ID |
+| Windows network logons | 26 | 19 failures and seven success records, three without a source IP |
+
+The dashed lines show two estimates for the **same group of addresses**. For the primary IP, [IP-DB](https://ip-db.com/en/ip/36.255.97.142) reports San Jose and [IPGeolocation](https://ipgeolocation.io/browse/ip/36.255.97.142) reports Wiesbaden. These lookups can change over time. I can’t establish where the operators were or how many people were involved.
+
+</details>
+
+### Attack reconstruction · preliminary findings
+
+Within 53 seconds, one source submitted a ransom demand, requested synthetic financial records and attempted to drop four databases. The logs show the requests. I still need to verify their impact.
+
 <details>
 <summary><strong>What happened in 53 seconds?</strong> · MySQL timeline and ransom demand</summary>
 
@@ -66,50 +95,7 @@ I used AI assistance to compare the Defender exports by host, timestamp and MySQ
 
 </details>
 
-### Where the connections came from
-
-![Preliminary map of nine MySQL and four Windows source IPs. Dashed lines show two estimates for the same IP group in San Jose and Wiesbaden.](assets/phase-6-source-map.svg)
-
-**Working hypothesis** · Two addresses in `36.255.97.x` submitted the same `RECOVER_YOUR_DATA` database creation statement. Two other MySQL addresses did too. That repetition suggests shared infrastructure or an automated campaign. Separate operators using the same script could also explain it.
-
-**Windows activity** · I found 16 failed Administrator network logons from one IP before its first recorded success at 5:40 AM EST. None of the four Windows source IPs matched the nine MySQL IPs. I haven’t established a link between the two sets of events or confirmed an interactive desktop session.
-
-<details>
-<summary><strong>How I counted the events and checked the map</strong></summary>
-
-| Defender export | Records | What I checked with AI assistance |
-| --- | ---: | --- |
-| MySQL connections | 81 | 66 labeled successful, including four with no username or address, and 15 failures |
-| MySQL statements | 183 | Matched queries to connections using the device, time and connection ID |
-| Windows network logons | 26 | 19 failures and seven success records, three without a source IP |
-
-The dashed lines show two estimates for the **same group of addresses**. For the primary IP, [IP-DB](https://ip-db.com/en/ip/36.255.97.142) reports San Jose and [IPGeolocation](https://ipgeolocation.io/browse/ip/36.255.97.142) reports Wiesbaden. These lookups can change over time. I can’t establish where the operators were or how many people were involved.
-
-</details>
-
-## Phase 6 — Investigation strategy
-
-I’ll compare Windows and MySQL logons with my own lab activity before treating any successful connection as suspicious. The Windows network logons and MySQL activity have no matching source IPs in these exports. I’m investigating them separately.
-
-```mermaid
-flowchart TD
-    A[Internet activity] --> B[Windows authentication]
-    A --> C[MySQL authentication]
-    B --> D[Failed logons]
-    B --> E[Successful logons]
-    C --> F[Denied connections]
-    C --> G[Potential successful connections]
-    E --> H[Investigate processes and files]
-    G --> I[Investigate SQL queries]
-    H --> J[Check outbound traffic]
-    I --> J
-    J --> K[Reconstruct incident timeline]
-    style D fill:#ffdf96,color:#222
-    style F fill:#ffdf96,color:#222
-    style E fill:#ffaaaa,color:#222
-    style G fill:#ffaaaa,color:#222
-    style K fill:#a9d9fa,color:#222
-```
+**What limited the attacker?** The financial records were synthetic. I’m checking whether any controls blocked the requests and whether data left the VM. The Windows network logons remain a separate investigation.
 
 ## Honeypot Course Roadmap (Phases 0–10)
 
@@ -149,7 +135,7 @@ Course phases 0–5 are documented. The VM build, SQL setup, centralized logging
 ## Explore the technical evidence
 
 <details>
-<summary><strong>Phases 0–2 · Architecture, Windows VM and MySQL baseline</strong></summary>
+<summary><strong>Phases 0–2 · Original course diagram, Windows VM and MySQL baseline</strong></summary>
 
 ## Course Phase 0 — Honeypot Architecture
 
@@ -157,7 +143,7 @@ Course phases 0–5 are documented. The VM build, SQL setup, centralized logging
 
 *Source: Cyber Range Phase 0 instructional architecture, provided for this project. This is the planned course design, not evidence of a deployed configuration.*
 
-The project retains the same student VM throughout. The diagram is a course reference; the lab's actual configuration, effective network controls, and telemetry paths will be documented and verified during implementation. MySQL log ingestion through Azure Monitor Agent and a Data Collection Rule was verified on December 30, separately from Microsoft Defender for Endpoint onboarding. Any planned exposure must be explicitly authorized and subject to verified isolation and monitoring safeguards.
+I installed MySQL on the same Windows VM that I onboarded to Defender. On December 30, I verified that Azure Monitor Agent collected the MySQL log separately from the Defender endpoint events. Effective network controls still need verification. Any planned exposure must be explicitly authorized and subject to verified isolation and monitoring safeguards.
 
 ## Course Phase 1 — Build the VM Honeypot
 
