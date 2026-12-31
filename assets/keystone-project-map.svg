@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" role="img" aria-labelledby="title desc">
+  <title id="title">Keystone Financial — From lab build to forensic investigation</title>
+  <desc id="desc">A fictional Azure Windows 11 and MySQL lab with 5,134 synthetic records. Endpoint and SQL telemetry feed Defender and Log Analytics, respectively, then two enabled Sentinel rules. Phase 0 architecture documented; phases 1 through 5 course checklist complete; investigation is next. Effective containment, alert delivery and compromise remain unverified.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#091a31"/><stop offset="1" stop-color="#163452"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#33bfae"/><stop offset="1" stop-color="#157a93"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#537da3"/><stop offset="1" stop-color="#203953"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b2cfe4" stroke-opacity=".055"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#77ded4"/></marker>
+    <style>text{font-family:'DejaVu Sans',Arial,sans-serif;fill:#e9f2fb}.eyebrow{font-size:21px;font-weight:bold;letter-spacing:2px;fill:#8ce4d6}.h1{font-size:43px;font-weight:bold}.sub{font-size:23px;fill:#b7cde1}.label{font-size:21px;font-weight:bold;fill:#8ce4d6;letter-spacing:.5px}.heading{font-size:29px;font-weight:bold}.body{font-size:22px;fill:#cfdfec}.small{font-size:20px;fill:#b7cde1}.number{font-size:34px;font-weight:bold;fill:#fff}.stage{font-size:22px;font-weight:bold}.panel{fill:#142d48;stroke:#45617d;stroke-width:1.5}.line{stroke:#77ded4;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1280" height="780" rx="22" fill="url(#bg)"/>
+  <rect width="1280" height="780" rx="22" fill="url(#grid)"/>
+  <rect x="40" y="37" width="6" height="104" rx="3" fill="#77ded4"/>
+  <text x="64" y="60" class="eyebrow">KEYSTONE FINANCIAL</text>
+  <text x="64" y="110" class="h1">From lab build to forensic investigation</text>
+  <text x="64" y="142" class="sub">Authorized Azure cyber range  /  Synthetic financial data  /  Updated Dec 30, 2026</text>
+  <!-- column cards -->
+  <rect x="40" y="176" width="352" height="380" rx="16" class="panel"/>
+  <rect x="464" y="176" width="352" height="380" rx="16" class="panel"/>
+  <rect x="888" y="176" width="352" height="380" rx="16" class="panel"/>
+  <text x="64" y="211" class="label">AZURE LAB</text>
+  <text x="488" y="211" class="label">TELEMETRY</text>
+  <text x="912" y="211" class="label">DETECT &amp; INVESTIGATE</text>
+  <!-- stylized workstation, isometric server platform -->
+  <g transform="translate(63 233)">
+    <path d="M0 57l46-25 64 32-47 25z" fill="#0a1729"/>
+    <path d="M8 24l39-20 54 27-39 22z" fill="#7b9bb8"/>
+    <path d="M8 24v46l54 27V53z" fill="url(#metal)"/>
+    <path d="M62 53l39-22v46L62 97z" fill="#183c57"/>
+    <path d="M18 36l33 17v21L18 57z" fill="#0d243e" stroke="#7bd0d4" stroke-width="1.5"/>
+    <path d="M25 44l9 4v9l-9-4zm12 6l9 4v9l-9-4zM25 55l9 4v9l-9-4zm12 6l9 4v9l-9-4z" fill="#77ded4"/>
+    <circle cx="83" cy="64" r="3" fill="#77ded4"/>
+  </g>
+  <text x="180" y="259" class="heading">Windows 11</text>
+  <text x="180" y="290" class="body">VM + MDE</text>
+  <text x="180" y="320" class="small">Endpoint events</text>
+  <path d="M64 348H368" stroke="#45617d" stroke-width="1.5"/>
+  <!-- isometric database -->
+  <g transform="translate(66 372)">
+    <ellipse cx="48" cy="98" rx="45" ry="13" fill="#091b32"/>
+    <path d="M6 23v53c0 12 19 22 42 22s42-10 42-22V23" fill="url(#metal)" stroke="#709ab7" stroke-width="1.5"/>
+    <ellipse cx="48" cy="23" rx="42" ry="18" fill="#7cabc3" stroke="#a5c9d9" stroke-width="1.5"/>
+    <ellipse cx="48" cy="23" rx="26" ry="9" fill="#254d68"/>
+    <path d="M6 43c0 12 19 22 42 22s42-10 42-22M6 61c0 12 19 22 42 22s42-10 42-22" fill="none" stroke="#7bd0d4" stroke-width="1.8"/>
+  </g>
+  <text x="180" y="396" class="heading">MySQL</text>
+  <text x="180" y="433" class="number">5,134</text>
+  <text x="180" y="462" class="body">synthetic records</text>
+  <text x="64" y="529" class="small">4 tables · general query log</text>
+  <!-- verified event paths -->
+  <path d="M392 280H458" class="line"/>
+  <path d="M392 424H458" class="line"/>
+  <rect x="488" y="236" width="304" height="108" rx="12" fill="#0d233b" stroke="#52738d"/>
+  <g transform="translate(506 254)" fill="none" stroke="#77ded4" stroke-width="3"><path d="M17 0L33 6v13c0 12-11 19-16 21C12 38 1 31 1 19V6z"/><path d="M9 19l6 6 11-13"/></g>
+  <text x="556" y="272" class="heading">Defender</text>
+  <text x="506" y="307" class="body">5 endpoint tables</text>
+  <text x="506" y="332" class="small">5,552 endpoint records</text>
+  <rect x="488" y="364" width="304" height="150" rx="12" fill="#0d233b" stroke="#52738d"/>
+  <text x="506" y="398" class="heading">AMA + DCR</text>
+  <text x="506" y="430" class="body">Log Analytics</text>
+  <text x="506" y="459" class="body">MySQLAudit_CL</text>
+  <text x="506" y="488" class="small">47 SQL log records</text>
+  <text x="488" y="541" class="small">VM-scoped query snapshots</text>
+  <!-- logically distinct telemetry sources feed Sentinel -->
+  <path d="M816 280H882" class="line"/>
+  <path d="M816 424H850V316H882" class="line"/>
+  <rect x="912" y="236" width="304" height="158" rx="12" fill="#0d233b" stroke="#52738d"/>
+  <g transform="translate(928 250) scale(.84)"><path d="M16 0l16 6v14c0 10-9 17-16 21C9 37 0 30 0 20V6z" fill="url(#accent)"/><path d="M6 21h7l4-10 5 18 4-8h5" stroke="#e7fffc" stroke-width="2" fill="none"/></g>
+  <text x="974" y="278" class="heading">Sentinel</text>
+  <text x="930" y="315" class="number">2</text>
+  <text x="960" y="315" class="body">rules enabled</text>
+  <text x="930" y="346" class="small">VM + MySQL logons</text>
+  <text x="930" y="373" class="small">Baseline queries tested</text>
+  <path d="M1064 394v21" class="line"/>
+  <rect x="912" y="422" width="304" height="112" rx="12" fill="#16393f" stroke="#77ded4" stroke-opacity=".7"/>
+  <text x="930" y="453" class="label">NEXT · PHASE 6</text>
+  <text x="930" y="483" class="heading">Evidence review</text>
+  <text x="930" y="513" class="body">Triage &amp; correlate</text>
+  <!-- milestone bar -->
+  <rect x="40" y="579" width="1200" height="126" rx="15" fill="#0c2037" stroke="#45617d"/>
+  <line x1="79" y1="617" x2="1203" y2="617" stroke="#58758e" stroke-width="3"/>
+  <line x1="79" y1="617" x2="765" y2="617" stroke="#77ded4" stroke-width="4"/>
+  <g fill="#77ded4"><circle cx="79" cy="617" r="8"/><circle cx="371" cy="617" r="8"/><circle cx="765" cy="617" r="8"/></g>
+  <circle cx="1040" cy="617" r="8" fill="#0c2037" stroke="#b7cde1" stroke-width="3"/>
+  <text x="64" y="652" class="stage">0–2 · Build</text><text x="64" y="681" class="small">Architecture + SQL</text>
+  <text x="355" y="652" class="stage">3–4 · Monitor</text><text x="355" y="681" class="small">Logs + rules verified*</text>
+  <text x="742" y="652" class="stage">5 · Prepare</text><text x="742" y="681" class="small">Pre-breach package**</text>
+  <text x="1016" y="652" class="stage">6–10 · DFIR</text><text x="1016" y="681" class="small">Pending</text>
+  <text x="40" y="737" class="small">*Query tests + enabled status, not an alert-delivery test.   **Capture reported.</text>
+  <text x="40" y="761" class="small">Containment verification pending. No compromise established. Counts reflect separate query snapshots.</text>
+</svg>
