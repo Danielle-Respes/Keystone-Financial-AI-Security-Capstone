@@ -142,32 +142,27 @@ I used AI assistance to compare the Defender exports by host, timestamp and MySQ
 
 I verified that my Windows Sentinel rule generated an alert for a successful Administrator network logon. I’ll [test the same evidence with and without the priority score](docs/phase-3-ai-assessment.md#a09--does-the-priority-score-change-the-decision) to see whether the agent changes its recommendation. **Planned · no tests run.**
 
-## Phase 7 — From Detection to Digital Forensics
+## Phase 7 — Investigation conclusion
 
-![My next question — I knew something had happened. Now I wanted to know how far they actually got.](assets/reflections/phase-seven.svg)
+My honeypot recorded a **MySQL ransom attempt and an external Administrator RDP sign-in**. I correlated authentication, SQL, endpoint and network logs with AI assistance. Both Sentinel rules generated alerts.
 
-[![Five investigation questions covering database changes, data transfer, endpoint activity, persistence and network activity](Keystone-Phase-7-Evidence/investigation-plan.svg)](Keystone-Phase-7-Evidence/)
-
-**[Open the evidence folder · KQL, Defender screenshots and findings](Keystone-Phase-7-Evidence/)**
+**Impact remains unverified.** The logs show commands to read and delete data. They don't prove data theft or successful deletion. OneDrive and scheduled task changes are consistent with setup activity, but malicious persistence has not been confirmed.
 
 <details>
-<summary><strong>Investigation methodology</strong></summary>
+<summary><strong>Key evidence and KQL</strong></summary>
 
-I’ll compare the database with its original 5,134 synthetic records and check endpoint and network events against my timeline. I’ll separate my own work, Defender collection and possible range simulations from suspicious activity. I’ll record my initial assessment before checking AI suggestions against the logs.
+| Finding | Evidence and query |
+| --- | --- |
+| MySQL activity | A ransom demand, financial table requests and four database deletion commands in a 53-second burst. [SQL queries](Keystone-Phase-7-Evidence/queries/02-mysql-statements.kql) |
+| Network corroboration | An inbound connection associated with MySQL preceded the observed root login by about one second. [Network query](Keystone-Phase-7-Evidence/queries/07A-network.kql) |
+| Windows access | External Administrator remote interactive authentication followed by RDP-associated process events. [Session and token evidence](Keystone-Phase-7-Evidence/#two-logon-ids-and-two-token-types) |
+| Persistence review | OneDrive task and registry changes resembled per-user setup. [Scheduled tasks](Keystone-Phase-7-Evidence/queries/05B-scheduled-tasks.kql) · [Registry](Keystone-Phase-7-Evidence/queries/06A-registry.kql) · [Before-and-after timelines](Keystone-Phase-7-Evidence/#scheduled-task-review) |
+| Detection | Both rules alerted. The first MySQL alert example appeared 3 h 24 min after its login. [Alert timing](Keystone-Phase-7-Evidence/queries/06-alert-delay.kql) |
+| Process context | 926 process events included SYSTEM activity consistent with security collection and configuration checks. [Process query](Keystone-Phase-7-Evidence/queries/04A-all-processes.kql) |
+
+The investigation used instructor guidance, Microsoft Learn and AI-assisted analysis. The next step is to preserve the post-breach package and isolate the VM.
 
 </details>
-
-### Scheduled tasks before and after RDP
-
-![My question about persistence. Could someone have planted a scheduled task? I compared the changes with my own sign-in.](assets/reflections/tasks.svg)
-
-**Dec 31, 2026 · 1:38:03 PM EST** — Administrator signed in through Remote Desktop. The timelines show selected events in order. Totals cover unequal observation windows.
-
-![Before RDP, 13 task events. My authorized Bastion login was followed by OneDrive task updates.](assets/tasks-before.svg)
-
-![After RDP, 24 task events. SoftLanding appeared after 20 seconds, followed by OneDrive setup and 16 SoftLanding events at 2:08 PM.](assets/tasks-after.svg)
-
-Both accounts’ OneDrive startup tasks ended up pointing to the same launcher version. No malicious persistence was confirmed. [See the task evidence and KQL](Keystone-Phase-7-Evidence/#scheduled-task-review).
 
 ## Honeypot Course Roadmap (Phases 0–10)
 
