@@ -1,7 +1,7 @@
 # Phase 1 — Honeypot & Security Operations
 
-**Status:** In progress — Course Phase 1 (VM and MDE) completed December 28; Course Phase 2 (MySQL and local logging) completed December 29, 2026; Course Phases 3–4 (centralized log ingestion and detection queries) completed December 30, 2026.  
-**Environment:** Fictional financial services company; isolated, authorized lab only.
+**Status:** In progress — Course Phase 1 (VM and MDE) completed December 28; Course Phase 2 (MySQL and local logging) completed December 29, 2026; Course Phases 3–5 (centralized log ingestion, detection queries and pre-breach preparation) course checklist completed December 30, 2026.  
+**Environment:** Fictional financial services company; authorized lab designed for isolation, effective containment not independently verified.
 
 ## Milestones
 
@@ -200,7 +200,48 @@ MySQLAudit_CL
 - The MySQL rule classifies candidate successful connections by excluding failure records; it does not establish that a failed login preceded a successful one. It can return expected local activity and the parsed IpAddress field may contain a hostname such as localhost. The configured five-hour scheduled window bounds evaluation even though the query contains a seven-day time expression.
 - The query tests demonstrate expected results from available telemetry, not validation of a scheduled alert, incident, failed-authentication coverage or an external compromise.
 
-**Next:** Phase 5 — authorization and safety review before any controlled activation. The investigation record below remains pending until there is actual evidence to investigate.
+**Next at the time:** Phase 5 — pre-breach preparation and configuration checklist. The investigation record below remains pending until actual incident evidence is available.
+
+## Course Phase 5 — Controlled honeypot activation (Weaken & expose)
+
+**December 30, 2026 (EST) · Instructor-guided lab configuration, evidence collection and AI-assisted troubleshooting**
+
+The course checklist was completed. I prepared a pre-breach forensic baseline, recorded the instructor-defined exposure reference, and independently checked the displayed status of both of my Sentinel rules. The configuration exercise was performed in the assigned Cyber Range environment using synthetic data. Effective network isolation and outbound controls have not been independently verified; no claim of safe public exposure or successful compromise is made.
+
+### Evidence and readiness
+
+| Step | Observation / verification |
+| --- | --- |
+| Windows and database configuration | Student reported course account and policy changes, database configuration and Windows firewall changes completed; detailed execution and effective settings were not independently verified |
+| Network configuration | Azure screenshot showed the course-specific change on the VM's dedicated NSG; actual network reachability and isolation were not verified |
+| Pre-breach package | Defender investigation package capture reported complete; contents not independently reviewed; evidence retained privately |
+| Endpoint telemetry | VM-scoped `DeviceInfo` returned recent records; prior export showed Onboarded and Active sensor status |
+| Sentinel detection status | Unified detection rules screenshot showed both custom scheduled authentication rules **Enabled**, Medium severity, Initial Access tactic |
+| Scheduled alert delivery | Not independently tested; enabled status and prior query validation do not prove alert delivery or incident generation |
+| Incident findings | Pending; no confirmed compromise, access to data or exfiltration established |
+
+### Time reference and audit limitations
+
+| Time / evidence | Record |
+| --- | --- |
+| Course-defined exposure reference (UTC) | `2026-12-31T01:38:22.3426143Z` |
+| Local equivalent | December 30, 2026, 8:38:22 PM EST |
+| Reference source | Most recent `TimeGenerated` value returned by VM-scoped `DeviceInfo`, formatted explicitly in UTC |
+| Student-estimated configuration window | December 31, 2026, 00:00–00:30 UTC (December 30, 7:00–7:30 PM EST) |
+| Exact NSG change | Not independently verified; 78 exported Azure Activity Log entries reviewed, including 22 associated with my VM. No matching network-rule modification was found in that export. |
+
+The instructor uses device telemetry as the lab's exposure-reference timestamp. The telemetry reference is not an administrative change event, and the student-estimated configuration window is not an independently verified timestamp. For Phase 6, I will preserve both, examine relevant activity around the estimated configuration window, and clearly distinguish reference-based elapsed time from actual time to compromise. No results returned by an audit query establish only the absence of matching records in that query or export, not that a change did not occur.
+
+### Troubleshooting and skills practiced
+
+- Used Defender Advanced Hunting and KQL to select the latest VM-specific DeviceInfo event and render its timestamp in UTC; corrected a case-sensitive device filter.
+- Reviewed Azure Activity Log exports and distinguished management-plane audit events from endpoint telemetry.
+- Located the two existing detections in Defender's unified detection rules view rather than recreating rules when the original Analytics view returned no matches.
+- Established a pre-breach package for planned before/after evidence comparison. Raw packages, screenshots, live identifiers and access configuration are kept private.
+
+### Phase 6 plan — December 31, 2026
+
+The course schedules nightly VM shutdown at midnight Eastern time. I will record actual downtime and resume authorized analysis after verifying containment; shutdown is not a substitute for isolation. If effective containment cannot be established, the vulnerable configuration must remain stopped or be secured before restart. I will review the scoped authentication, endpoint and network evidence; classify observations as benign, attempted, suspicious/inconclusive or confirmed compromise only when corroborated; and complete the investigation record below. Initial access, discovery and collection are hypotheses to test rather than asserted attack stages.
 
 ## Planned telemetry and evidence
 
