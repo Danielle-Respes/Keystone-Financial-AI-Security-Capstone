@@ -19,7 +19,7 @@ I built a Windows 11 and MySQL lab for a fictional financial company in an instr
 | **Detection engineering** | Two scheduled Sentinel rules enabled; baseline queries validated |
 | **Forensic readiness** | Pre-breach package capture reported; UTC reference recorded |
 
-**[Phase 6 detection review complete](docs/phase-1-secops.md#phase-6-detection-review) · December 31, 2026**. I verified a Windows alert and identified a MySQL ransom demand. Phase 7 will examine what happened to the data.
+**[Phase 6 in progress · 1 of 2 alert reviews complete](docs/phase-1-secops.md#phase-6-detection-review) · December 31, 2026**. I verified a Windows alert and identified a MySQL ransom demand. I still need to verify which events the MySQL alert captured.
 
 [Technical evidence and sanitized queries](docs/phase-1-secops.md) · [Project tracker](PROJECT-TRACKER.md) · [STIG tracker](docs/phase-2-stig-tracker.md) · [AI evaluation plan](docs/phase-3-ai-assessment.md)
 
@@ -94,13 +94,16 @@ The first three cases predated my VM. Their titles gave me a reason to investiga
 | MySQL connections | 81 | 66 labeled successful, including four with no username or address, and 15 failures |
 | MySQL statements | 183 | Matched queries to connections using the device, time and connection ID |
 | Initial Windows logon export | 26 | 19 failures and seven success records, three without a source IP |
-| Remote interactive logons | 2 | One verified Azure Bastion session, recorded twice |\n| Windows follow-up at 11:13 AM EST | 7 | Two Administrator records for one network session and five other Windows events |
+| Remote interactive logons | 2 | One verified Azure Bastion session, recorded twice |
+| Windows follow-up at 11:13 AM EST | 7 | Two Administrator records for one network session and five other Windows events |
 
 The dashed lines show two estimates for the **same group of addresses**. For the primary IP, [IP-DB](https://ip-db.com/en/ip/36.255.97.142) reports San Jose and [IPGeolocation](https://ipgeolocation.io/browse/ip/36.255.97.142) reports Wiesbaden. These lookups can change over time. I can’t establish where the operators were or how many people were involved.
 
 </details>
 
-### Phase 6 · What the logs showed\n\n![MySQL ransom demand and separate Windows authentication events, including my authorized Bastion session](assets/phase-6-detection-timeline.svg)
+### Phase 6 · What the logs showed
+
+![MySQL ransom demand and separate Windows authentication events, including my authorized Bastion session](assets/phase-6-detection-timeline.svg)
 
 Within 53 seconds, one source submitted a ransom demand, requested synthetic financial records and attempted to drop four databases. The logs show the requests. I still need to verify their impact.
 
@@ -150,13 +153,13 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **[Phase 3 — Wire logging to Log Analytics](#course-phase-3--wire-logging-to-log-analytics)** | Azure Monitor Agent, Data Collection Rule, custom log table and ingestion validation | Completed Dec 30, 2026 |
 | **[Phase 4 — Write detections (while the box is still clean)](#course-phase-4--write-detections)** | Two Sentinel scheduled analytics rules and baseline validation | Completed Dec 30, 2026 |
 | **[Phase 5 — Controlled honeypot activation (Weaken & expose)](#course-phase-5--controlled-honeypot-activation-weaken--expose)** | Pre-breach evidence, lab configuration, UTC exposure reference and enabled detections | Course checklist completed Dec 30, 2026; containment verification pending |
-| **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | [Detection review completed Dec 31, 2026](docs/phase-1-secops.md#phase-6-detection-review) |
+| **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | [Windows alert reviewed · MySQL alert pending](docs/phase-1-secops.md#phase-6-detection-review) |
 | **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | Pending |
 | **Phase 8 — Contain the Breach (Isolation)** | Authorized endpoint isolation, evidence preservation and response validation | Pending |
 | **Phase 9 — Eradication and Recovery** | Document remediation, recovery and validation | Pending |
 | **Phase 10 — Reporting** | Evidence-supported technical report, executive summary and lessons learned | Pending |
 
-Course phases 0–6 are documented. The VM build, SQL setup, centralized logging, detection-query validation and Phase 5 course checklist are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels; the extent of compromise and MySQL alert delivery remain unverified.
+Course phases 0–5 are documented. The VM build, SQL setup, centralized logging, detection-query validation and Phase 5 course checklist are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels; the extent of compromise and MySQL alert delivery remain unverified.
 
 ## Capstone Workstreams
 
@@ -324,7 +327,7 @@ All activities are limited to authorized lab infrastructure designed for isolati
 
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
-**Next · Phase 7** — Assess database impact, endpoint activity and network evidence. MySQL alert delivery, effective containment and actual downtime still need verification.
+**Next in Phase 6** — Review the MySQL alert against the query log. Effective containment and actual downtime still need verification.
 
 </details>
 
