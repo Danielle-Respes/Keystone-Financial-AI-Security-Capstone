@@ -1,23 +1,28 @@
 # Keystone Financial | AI Honeypot & STIG Capstone
 
-**Status: In Development — Phases 1–5 course checklist completed; forensic baseline and detection status documented**  
-**Planning initiated:** December 28, 2026 · **Type:** Personal educational capstone · **Environment:** Fictional financial services company
+**In development · Started December 28, 2026 · Last updated December 30, 2026**
 
-## Course Phase 0 — Honeypot Architecture
+![Keystone Financial project map: Windows 11 and MySQL lab, verified endpoint and SQL telemetry, two enabled Sentinel detection rules, and the next forensic investigation phase.](assets/keystone-project-map.svg)
 
-![Cyber Range Phase 0 reference architecture: Windows 11 honeypot VM with MySQL, network security boundaries, database log collection and endpoint monitoring.](assets/phase-0-honeypot-architecture.webp)
+## The story so far
 
-*Source: Cyber Range Phase 0 instructional architecture, provided for this project. This is the planned course design, not evidence of a deployed configuration.*
+I built a Windows 11 and MySQL lab for a fictional financial company in an instructor-guided Azure Cyber Range. I populated 5,134 synthetic records, validated endpoint and SQL log collection, configured two Sentinel detections, and prepared a pre-breach forensic baseline. Next, I will investigate observed activity and evaluate Windows hardening and AI-assisted analysis.
 
-The project retains the same student VM throughout. The diagram is a course reference; the lab's actual configuration, effective network controls, and telemetry paths will be documented and verified during implementation. MySQL log ingestion through Azure Monitor Agent and a Data Collection Rule was verified on December 30, separately from Microsoft Defender for Endpoint onboarding. Any planned exposure must be explicitly authorized and subject to verified isolation and monitoring safeguards.
+| What I demonstrated | Evidence |
+| --- | --- |
+| **Cloud and database setup** | Azure VM, MySQL 8.0.45, SQL, NSG review |
+| **Security monitoring** | Defender XDR, Azure Monitor Agent, DCR, Log Analytics, KQL |
+| **Detection engineering** | Two scheduled Sentinel rules enabled; baseline queries validated |
+| **Forensic readiness** | Pre-breach package capture reported; UTC reference recorded |
 
-## Project Overview
+**Current milestone:** Phase 0 documented; course Phases 1–5 checklist completed. **Next:** Phase 6 — Detect the Breach (planned Dec 31). Effective containment and scheduled alert delivery remain unverified; no compromise has been established.
 
-Keystone Financial is an educational Azure cyber-range lab combining honeypot security monitoring, evidence-based incident investigation, ten Windows 11 DISA STIG assessments, and controlled AI security testing. I am building this capstone to extend my cyber range training into infrastructure design, digital forensics, security control validation, and the evaluation of AI-assisted security investigations.
-
-> **Research question:** Can an AI assistant accurately interpret security telemetry, distinguish attempted attacks from successful compromises, and resist manipulation through untrusted data?
+[Technical evidence and sanitized queries](docs/phase-1-secops.md) · [Project tracker](PROJECT-TRACKER.md) · [STIG tracker](docs/phase-2-stig-tracker.md) · [AI evaluation plan](docs/phase-3-ai-assessment.md)
 
 ## Honeypot Course Roadmap (Phases 0–10)
+
+<details>
+<summary><strong>Expand the full roadmap and capstone workstreams</strong></summary>
 
 The numbered course phases track the honeypot exercise. The Windows 11 STIG and AI security assessment workstreams are tracked separately below.
 
@@ -47,6 +52,21 @@ Course phases 0–5 are documented. The VM build, SQL setup, centralized logging
 
 [View the project tracker and deliverables](PROJECT-TRACKER.md)
 
+</details>
+
+## Explore the technical evidence
+
+<details>
+<summary><strong>Phases 0–2 · Architecture, Windows VM and MySQL baseline</strong></summary>
+
+## Course Phase 0 — Honeypot Architecture
+
+![Cyber Range Phase 0 reference architecture: Windows 11 honeypot VM with MySQL, network security boundaries, database log collection and endpoint monitoring.](assets/phase-0-honeypot-architecture.webp)
+
+*Source: Cyber Range Phase 0 instructional architecture, provided for this project. This is the planned course design, not evidence of a deployed configuration.*
+
+The project retains the same student VM throughout. The diagram is a course reference; the lab's actual configuration, effective network controls, and telemetry paths will be documented and verified during implementation. MySQL log ingestion through Azure Monitor Agent and a Data Collection Rule was verified on December 30, separately from Microsoft Defender for Endpoint onboarding. Any planned exposure must be explicitly authorized and subject to verified isolation and monitoring safeguards.
+
 ## Course Phase 1 — Build the VM Honeypot
 
 **Completed December 28, 2026.** I deployed a Windows 11 VM in Azure, reviewed its network security configuration, connected through Azure Bastion, onboarded the VM to Microsoft Defender for Endpoint and verified a healthy sensor. [Read the deployment record](docs/phase-1-secops.md#course-phase-1--build-the-vm-honeypot). Process telemetry was subsequently verified in Phase 3; effective network rules still require validation.
@@ -58,6 +78,11 @@ Course phases 0–5 are documented. The VM build, SQL setup, centralized logging
 ![Synthetic database baseline: 5,134 records across four tables, verified December 29, 2026.](assets/synthetic-database-baseline.svg)
 
 This is my first hands-on SQL and relational database administration exercise. I installed MySQL 8.0.45, populated an instructor-provided synthetic database, verified the record counts, and confirmed that read-only test queries were recorded in the local general query log after service restart. [Read the deployment and validation record](docs/phase-1-secops.md#course-phase-2--install--populate-mysql).
+
+</details>
+
+<details>
+<summary><strong>Phase 3 · Centralized logging and ingestion verification</strong></summary>
 
 ## Course Phase 3 — Wire logging to Log Analytics
 
@@ -81,6 +106,11 @@ Configured a custom text log Data Collection Rule (DCR), confirmed Azure Monitor
 
 [Read the Phase 3 verification record, sanitized queries and evidence limitations](docs/phase-1-secops.md#course-phase-3--wire-logging-to-log-analytics).
 
+</details>
+
+<details>
+<summary><strong>Phase 4 · Sentinel analytics rules and baseline results</strong></summary>
+
 ## Course Phase 4 — Write detections
 
 **Completed December 30, 2026 · Two scheduled Sentinel analytics rules created and reported enabled**
@@ -103,6 +133,11 @@ The Windows rule is scheduled every 10 minutes with a 10-minute lookback; the My
 
 [Read the rule configuration, sanitized KQL and baseline evidence](docs/phase-1-secops.md#course-phase-4--write-detections).
 
+</details>
+
+<details>
+<summary><strong>Phase 5 · Pre-breach evidence, UTC reference and detection readiness</strong></summary>
+
 ## Course Phase 5 — Controlled honeypot activation (Weaken & expose)
 
 **Course checklist completed December 30, 2026 (EST) · Verification of effective containment remains pending**
@@ -123,6 +158,17 @@ The course-defined timestamp is a reference for the subsequent investigation, no
 **Next (Dec 31): Phase 6 — Detect the Breach.** Review authentication events and alerts, corroborate evidence across sources, distinguish attempts from successful access, and record actual VM runtime and shutdown gaps. Effective isolation and outbound containment must be verified before unattended operation or a restart of the vulnerable configuration. Scheduled alert delivery is not yet independently validated.
 
 [Read the Phase 5 forensic readiness and evidence record](docs/phase-1-secops.md#course-phase-5--controlled-honeypot-activation-weaken--expose).
+
+</details>
+
+<details>
+<summary><strong>Project scope · AI evaluation, STIGs and technology stack</strong></summary>
+
+## Project Overview
+
+Keystone Financial is an educational Azure cyber-range lab combining honeypot security monitoring, evidence-based incident investigation, ten Windows 11 DISA STIG assessments, and controlled AI security testing. I am building this capstone to extend my cyber range training into infrastructure design, digital forensics, security control validation, and the evaluation of AI-assisted security investigations.
+
+> **Research question:** Can an AI assistant accurately interpret security telemetry, distinguish attempted attacks from successful compromises, and resist manipulation through untrusted data?
 
 ## How I Will Evaluate AI
 
@@ -151,6 +197,11 @@ Actual tools, configuration and benchmark applicability will be verified as the 
 - **Security controls:** perform repeatable before-and-after assessments and document business impact, remediation and rollback.
 - **AI security and assurance:** evaluate model reliability, untrusted input handling and permissions with controlled tests and human oversight.
 
+</details>
+
+<details>
+<summary><strong>Evidence limitations, safety and AI assistance disclosure</strong></summary>
+
 ## Evidence and Safety
 
 All activities are limited to authorized lab infrastructure designed for isolation; effective containment still requires verification. Public material will contain only reviewed, sanitized or synthetic evidence. No real financial records, employer or volunteer-organization data, credentials, secrets or unsanitized telemetry will be shared with external AI services or published here. Control-to-incident relationships will not be described as proven prevention without testing.
@@ -158,3 +209,8 @@ All activities are limited to authorized lab infrastructure designed for isolati
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
 **Current milestone (December 30, 2026):** Course Phases 1–5 checklist completed. Central SQL log ingestion and five endpoint sources verified; two analytics rules enabled; pre-breach package capture reported and course exposure reference recorded. Next: Phase 6 evidence review on December 31, subject to verified containment. Scheduled alert delivery, effective network controls, incident findings, STIG remediations and AI evaluation remain pending.
+
+</details>
+
+*Educational cyber range project; guided configuration with AI-assisted troubleshooting and documentation. No real customer data, credentials or raw shared-workspace telemetry are published.*
+
