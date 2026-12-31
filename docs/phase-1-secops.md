@@ -1,6 +1,6 @@
 # Phase 1 — Honeypot & Security Operations
 
-**Status:** In progress — Course Phase 1 (VM and MDE) completed December 28; Course Phase 2 (MySQL and local logging) completed December 29, 2026; Course Phases 3–5 (centralized log ingestion, detection queries and pre-breach preparation) course checklist completed December 30, 2026.  
+**Status:** In progress — Course Phase 1 (VM and MDE) completed December 28; Course Phase 2 (MySQL and local logging) completed December 29, 2026; Course Phases 3–5 (centralized log ingestion, detection queries and pre-breach preparation) course checklist completed December 30, 2026. Phase 6 detection review completed December 31.  
 **Environment:** Fictional financial services company; authorized lab designed for isolation, effective containment not independently verified.
 
 ## Milestones
@@ -200,7 +200,7 @@ MySQLAudit_CL
 - The MySQL rule classifies candidate successful connections by excluding failure records; it does not establish that a failed login preceded a successful one. It can return expected local activity and the parsed IpAddress field may contain a hostname such as localhost. The configured five-hour scheduled window bounds evaluation even though the query contains a seven-day time expression.
 - The query tests demonstrate expected results from available telemetry, not validation of a scheduled alert, incident, failed-authentication coverage or an external compromise.
 
-**Next at the time:** Phase 5 — pre-breach preparation and configuration checklist. The investigation record below remains pending until actual incident evidence is available.
+**Next at the time:** Phase 5 — pre-breach preparation and configuration checklist. The Phase 6 review follows below.
 
 ## Course Phase 5 — Controlled honeypot activation (Weaken & expose)
 
@@ -239,9 +239,22 @@ The instructor uses device telemetry as the lab's exposure-reference timestamp. 
 - Located the two existing detections in Defender's unified detection rules view rather than recreating rules when the original Analytics view returned no matches.
 - Established a pre-breach package for planned before/after evidence comparison. Raw packages, screenshots, live identifiers and access configuration are kept private.
 
-### Phase 6 plan — December 31, 2026
+## Phase 6 detection review
 
-The course schedules nightly VM shutdown at midnight Eastern time. I will record actual downtime and resume authorized analysis after verifying containment; shutdown is not a substitute for isolation. If effective containment cannot be established, the vulnerable configuration must remain stopped or be secured before restart. I will review the scoped authentication, endpoint and network evidence; classify observations as benign, attempted, suspicious/inconclusive or confirmed compromise only when corroborated; and complete the investigation record below. Initial access, discovery and collection are hypotheses to test rather than asserted attack stages.
+**Completed December 31, 2026 · Phase 7 impact analysis pending**
+
+![Separate timelines for the MySQL ransom demand and Windows authentication alerts](../assets/phase-6-detection-timeline.svg)
+
+I reviewed five Defender hunting exports and the alert and case details with AI assistance. My goal was to separate successful authentication from attempts and identify what the scheduled rules actually detected.
+
+| Evidence | Finding | Limit |
+| --- | --- | --- |
+| MySQL authentication and statements | I matched 155 of 165 SQL entries in the 53-second burst to one source by host, time and connection ID. The ransom message preceded requests for financial rows. | Ten entries remain unattributed. The statements alone cannot establish data transfer or deletion. |
+| Windows authentication | Three public IPs appeared in successful Administrator network logons. None matched the MySQL sources. | I found no evidence tying these logons to the ransom demand. |
+| Remote desktop check | I confirmed that I used Azure Bastion with my lab admin account after the restart. The two 4:01:29 AM EST records shared one logon ID and represent my single authorized session. | No other remote interactive session appeared in the available export. Coverage ends at collection time. |
+| Sentinel and Defender | The 11:13:21 AM EST network logon triggered a Windows alert at 11:27:22 AM and a case one second later. | The 14-minute, 1-second interval measures one alert. MySQL alert delivery remains unverified. |
+
+**Phase 7 handoff** · I’ll check database state, endpoint activity and available network flows for evidence of impact. I also need to verify MySQL alert delivery, outbound controls and actual VM uptime. The midnight shutdown was scheduled, but the logs include activity before my reported 4 AM restart. I haven’t established the downtime interval.
 
 ## Planned telemetry and evidence
 
@@ -254,18 +267,5 @@ The course schedules nightly VM shutdown at midnight Eastern time. I will record
 | Microsoft Sentinel / Log Analytics | Can timestamps, identities, hosts and event IDs corroborate activity? |
 
 Verify the actual collected tables and coverage before use; do not assume any source is enabled. Missing data is a detection gap, not proof that activity did not occur.
-
-## Investigation record template
-
-| Field | Record |
-| --- | --- |
-| Case ID / UTC window | Pending |
-| Observation / source | Pending |
-| Initial hypothesis and alternatives | Pending |
-| Corroborating or contradicting evidence | Pending |
-| Classification | Benign / attempted / suspicious-inconclusive / confirmed simulated compromise |
-| Confidence and limitations | Pending |
-| Detection gaps / remediation | Pending |
-| Analyst assistance / time | Pending |
 
 All network and identity activity must stay within authorized scope. Begin with controlled synthetic activity; any proposed external exposure requires a separate safety and authorization review. Never publish real credentials, public-facing management details, raw telemetry, or non-lab information.
