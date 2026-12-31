@@ -172,7 +172,9 @@ I collected the post-breach investigation package and have both pre- and post-br
 
 ![MySQL Workbench displays ransom demand rows. Payment and contact details are redacted.](assets/mysql-post-breach-schema.webp)
 
-The query returned ransom demand rows from the table. Their claims of a backup remain unverified, as does the fate of the financial records. Isolation and its timestamp remain pending.
+The ransom note demanded **0.0166 BTC — approximately $829.02 USD**, using the [December 31, 2026 BTC–USD opening rate](https://finance.yahoo.com/quote/BTC-USD/history/) of $49,941.16 per BTC. The conversion is an estimate. No payment is documented.
+
+The claimed backup and the fate of the financial records remain unverified. Isolation and its timestamp remain pending.
 
 ## Honeypot Course Roadmap (Phases 0–10)
 
