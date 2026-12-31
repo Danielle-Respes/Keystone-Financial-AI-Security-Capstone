@@ -174,6 +174,19 @@ I collected the post-breach investigation package and have both pre- and post-br
 
 The ransom note demanded **0.0166 BTC — approximately $829.02 USD**, using the [December 31, 2026 BTC–USD opening rate](https://finance.yahoo.com/quote/BTC-USD/history/) of $49,941.16 per BTC. The conversion is an estimate. No payment is documented.
 
+<details>
+<summary><strong>Webpage evidence · SmartScreen warning and ransom instructions</strong></summary>
+
+![Microsoft Defender SmartScreen reported an unsafe site. Domain details are redacted.](assets/smartscreen-warning.webp)
+
+Microsoft Defender SmartScreen blocked navigation to a reported unsafe site. The warning does not establish that malware executed.
+
+![NoPaste page with ransom instructions. Contact and link lines are redacted.](assets/ransom-instructions.webp)
+
+The separately captured NoPaste page demanded Bitcoin, requested a data ID and promised a download link after payment. It also threatened disclosure. These are claims made in the instructions. The page does not verify that the attacker copied the database or could restore it. No payment is documented. Live links and contact details are omitted.
+
+</details>
+
 The claimed backup and the fate of the financial records remain unverified.
 
 ### Phase 8 — Device isolation
