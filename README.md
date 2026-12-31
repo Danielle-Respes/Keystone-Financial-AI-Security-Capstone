@@ -191,7 +191,7 @@ The claimed backup and the fate of the financial records remain unverified.
 
 ### Phase 8 — Device isolation
 
-**Isolation submitted December 31, 2026 at 4:45:01 PM EST** (`2026-12-31T21:45:01Z`). Defender recorded the comment `post-breach isolation`. The device was reported isolated at approximately 4:40 PM EST; the action history shows the submission timestamp above. The exact enforcement time and completed action status have not been independently verified.
+**Recorded isolation reference — December 31, 2026 at 4:51:31 PM EST** (`2026-12-31T21:51:31Z`). I ran `print now()` in Advanced Hunting to record the time after isolation. Defender action history separately shows submission at **4:45:01 PM EST** (`2026-12-31T21:45:01Z`) with the comment `post-breach isolation`. The query clock is a reference time. The exact enforcement time requires the action completion record.
 
 ## Honeypot Course Roadmap (Phases 0–10)
 
@@ -210,7 +210,7 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **[Phase 5 — Controlled honeypot activation (Weaken & expose)](#course-phase-5--controlled-honeypot-activation-weaken--expose)** | Pre-breach evidence, lab configuration, UTC exposure reference and enabled detections | Course checklist completed Dec 30, 2026; containment verification pending |
 | **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | [Both alerts reviewed Dec 31, 2026](docs/phase-1-secops.md#phase-6-detection-review) |
 | **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | [Evidence review in progress](Keystone-Phase-7-Evidence/) |
-| **Phase 8 — Contain the Breach (Isolation)** | Post-breach package collected; Defender isolation submitted | Submitted Dec 31, 2026, 4:45:01 PM EST; enforcement verification pending |
+| **Phase 8 — Contain the Breach (Isolation)** | Post-breach package collected; Defender isolation submitted | Submitted Dec 31, 4:45:01 PM EST; clock recorded 4:51:31 PM EST; enforcement timestamp unverified |
 | **Phase 9 — Eradication and Recovery** | Document remediation, recovery and validation | Pending |
 | **Phase 10 — Reporting** | Evidence-supported technical report, executive summary and lessons learned | Pending |
 
