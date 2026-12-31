@@ -162,7 +162,7 @@ My honeypot recorded a **MySQL ransom attempt and an external Administrator RDP 
 | Detection | Both rules alerted. The first MySQL alert example appeared 3 h 24 min after its login. [Alert timing](Keystone-Phase-7-Evidence/queries/06-alert-delay.kql) |
 | Process context | 926 process events included SYSTEM activity consistent with security collection and configuration checks. [Process query](Keystone-Phase-7-Evidence/queries/04A-all-processes.kql) |
 
-The investigation used instructor guidance, Microsoft Learn and AI-assisted analysis. The next step is to preserve the post-breach package and isolate the VM.
+The investigation used instructor guidance, Microsoft Learn and AI-assisted analysis. The post-breach package was subsequently collected and isolation submitted in Phase 8.
 
 </details>
 
@@ -174,7 +174,11 @@ I collected the post-breach investigation package and have both pre- and post-br
 
 The ransom note demanded **0.0166 BTC — approximately $829.02 USD**, using the [December 31, 2026 BTC–USD opening rate](https://finance.yahoo.com/quote/BTC-USD/history/) of $49,941.16 per BTC. The conversion is an estimate. No payment is documented.
 
-The claimed backup and the fate of the financial records remain unverified. Isolation and its timestamp remain pending.
+The claimed backup and the fate of the financial records remain unverified.
+
+### Phase 8 — Device isolation
+
+**Isolation submitted December 31, 2026 at 4:45:01 PM EST** (`2026-12-31T21:45:01Z`). Defender recorded the comment `post-breach isolation`. The device was reported isolated at approximately 4:40 PM EST; the action history shows the submission timestamp above. The exact enforcement time and completed action status have not been independently verified.
 
 ## Honeypot Course Roadmap (Phases 0–10)
 
@@ -193,7 +197,7 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **[Phase 5 — Controlled honeypot activation (Weaken & expose)](#course-phase-5--controlled-honeypot-activation-weaken--expose)** | Pre-breach evidence, lab configuration, UTC exposure reference and enabled detections | Course checklist completed Dec 30, 2026; containment verification pending |
 | **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | [Both alerts reviewed Dec 31, 2026](docs/phase-1-secops.md#phase-6-detection-review) |
 | **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | [Evidence review in progress](Keystone-Phase-7-Evidence/) |
-| **Phase 8 — Contain the Breach (Isolation)** | Authorized endpoint isolation, evidence preservation and response validation | Pending |
+| **Phase 8 — Contain the Breach (Isolation)** | Post-breach package collected; Defender isolation submitted | Submitted Dec 31, 2026, 4:45:01 PM EST; enforcement verification pending |
 | **Phase 9 — Eradication and Recovery** | Document remediation, recovery and validation | Pending |
 | **Phase 10 — Reporting** | Evidence-supported technical report, executive summary and lessons learned | Pending |
 
