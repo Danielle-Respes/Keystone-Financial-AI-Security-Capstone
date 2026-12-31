@@ -19,7 +19,7 @@ I built a Windows 11 and MySQL lab for a fictional financial company in an instr
 | **Detection engineering** | Two scheduled Sentinel rules enabled; baseline queries validated |
 | **Forensic readiness** | Pre-breach package capture reported; UTC reference recorded |
 
-**Current milestone:** Phase 0 documented; course Phases 1–5 checklist completed. **Phase 6 is underway** as of December 31. The logs show a ransom demand. Data loss, containment and alert delivery remain unverified.
+**Current milestone:** Phase 0 documented; course Phases 1–5 checklist completed. **Phase 6 is underway** as of December 31. The logs show a ransom demand. Data loss, containment and MySQL alert delivery remain unverified.
 
 [Technical evidence and sanitized queries](docs/phase-1-secops.md) · [Project tracker](PROJECT-TRACKER.md) · [STIG tracker](docs/phase-2-stig-tracker.md) · [AI evaluation plan](docs/phase-3-ai-assessment.md)
 
@@ -97,6 +97,12 @@ I used AI assistance to compare the Defender exports by host, timestamp and MySQ
 
 **What limited the attacker?** The financial records were synthetic. I’m checking whether any controls blocked the requests and whether data left the VM. The Windows network logons remain a separate investigation.
 
+### Would an AI agent have overlooked this case?
+
+My case list was empty until I removed a priority filter that started at 15. My case scored **1**. The alert severity was **medium**, the device risk was **high**, and the device exposure was **medium**. I wondered which of those signals an AI agent would pay attention to.
+
+I verified that my Windows Sentinel rule generated an alert for a successful Administrator network logon. I’ll [test the same evidence with and without the priority score](docs/phase-3-ai-assessment.md#a09--does-the-priority-score-change-the-decision) to see whether the agent changes its recommendation. **Planned · no tests run.**
+
 ## Honeypot Course Roadmap (Phases 0–10)
 
 <details>
@@ -118,7 +124,7 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **Phase 9 — Eradication and Recovery** | Document remediation, recovery and validation | Pending |
 | **Phase 10 — Reporting** | Evidence-supported technical report, executive summary and lessons learned | Pending |
 
-Course phases 0–5 are documented. The VM build, SQL setup, centralized logging, detection-query validation and Phase 5 course checklist are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels; compromise and scheduled alert delivery remain unverified.
+Course phases 0–5 are documented. The VM build, SQL setup, centralized logging, detection-query validation and Phase 5 course checklist are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels; the extent of compromise and MySQL alert delivery remain unverified.
 
 ## Capstone Workstreams
 
@@ -207,7 +213,7 @@ I configured separate Windows and MySQL authentication detections, mapped alert 
 
 The Windows rule is scheduled every 10 minutes with a 10-minute lookback; the MySQL rule is scheduled every 5 hours with a 5-hour lookback. Both use medium severity and a threshold of more than zero results. I corrected a device-name placeholder that initially prevented the MySQL query from matching my VM.
 
-**Evidence limits:** The database records are query-test results, not confirmed generated incidents or external compromises. The database query labels candidate successful connections; it does not establish a failed-then-successful sequence or guarantee the origin is an IP address. Scheduled alert delivery and responses remain unverified.
+**Evidence limits:** The database records are query-test results, not confirmed generated incidents or external compromises. The database query labels candidate successful connections; it does not establish a failed-then-successful sequence or guarantee the origin is an IP address. MySQL alert delivery and automated responses remain unverified.
 
 [Read the rule configuration, sanitized KQL and baseline evidence](docs/phase-1-secops.md#course-phase-4--write-detections).
 
@@ -233,7 +239,7 @@ I followed the instructor's lab configuration exercise, captured a pre-breach De
 
 The course-defined timestamp is a reference for the subsequent investigation, not proof of the exact moment the network configuration changed. I reviewed exported Azure Activity Log entries but did not find a matching network-rule write. I also learned to navigate the newer Defender unified rules page and distinguish my detections from other students' rules in the shared workspace.
 
-**In progress (Dec 31) — Phase 6** Review authentication events and alerts, corroborate evidence across sources, distinguish attempts from successful access, and record actual VM runtime and shutdown gaps. Effective isolation and outbound containment must be verified before unattended operation or a restart of the vulnerable configuration. Scheduled alert delivery is not yet independently validated.
+**In progress (Dec 31) — Phase 6** Review authentication events and alerts, corroborate evidence across sources, distinguish attempts from successful access, and record actual VM runtime and shutdown gaps. Effective isolation and outbound containment must be verified before unattended operation or a restart of the vulnerable configuration. Windows alert generation is verified. MySQL alert delivery remains unverified.
 
 [Read the Phase 5 forensic readiness and evidence record](docs/phase-1-secops.md#course-phase-5--controlled-honeypot-activation-weaken--expose).
 
@@ -286,7 +292,7 @@ All activities are limited to authorized lab infrastructure designed for isolati
 
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
-**Current milestone (December 30, 2026):** Course Phases 1–5 checklist completed. Central SQL log ingestion and five endpoint sources verified; two analytics rules enabled; pre-breach package capture reported and course exposure reference recorded. Next: Phase 6 evidence review on December 31, subject to verified containment. Scheduled alert delivery, effective network controls, incident findings, STIG remediations and AI evaluation remain pending.
+**Baseline (December 30, 2026):** Course Phases 1–5 checklist completed. Central SQL log ingestion and five endpoint sources verified; two analytics rules enabled; pre-breach package capture reported and course exposure reference recorded. Next: Phase 6 evidence review on December 31, subject to verified containment. Scheduled alert delivery, effective network controls, incident findings, STIG remediations and AI evaluation remain pending.
 
 </details>
 
