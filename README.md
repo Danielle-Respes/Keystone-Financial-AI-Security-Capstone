@@ -69,7 +69,20 @@ I narrowed my Defender search to three minutes around **11:13:21 AM EST on Decem
 
 **Why I counted one session** · The [logon ID](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicelogonevents-table) matched on the same device at the same second. The second record supplied the missing source address. Defender mapped it to Jeonju, South Korea (Korea Telecom, AS4766). That estimate describes the IP. I couldn’t establish the operator’s location or confirm an RDP desktop session.
 
-**Why I checked the dates** · The IP page showed cases created December 17, 24 and 26. I deployed the VM on December 28. Those cases predated my build, so I excluded them from my findings about this VM.
+**How could this IP have cases older than my VM?** I opened [Defender’s IP entity page](https://learn.microsoft.com/en-us/defender-xdr/entity-page-ip) and compared its case dates with my build timeline. The page shows activity associated with an address across the organization. I kept that history separate from events on my own device.
+
+| December 2026 (EST) | What I found | Evidence source |
+| --- | --- | --- |
+| Dec 17 | Multi-stage incident involving initial access and credential access across multiple endpoints | IP page · case created |
+| Dec 24 | Hands-on-keyboard attack involving a compromised account | IP page · case created |
+| Dec 26 | Compromised device incident | IP page · case created |
+| **Dec 28** | **I deployed the Windows 11 VM** | Lab build record |
+| Dec 30 | Honeypot exposure and first observed external MySQL attempt | Lab timeline and MySQL log |
+| Dec 31 | Successful Administrator network authentication from `220.124.99.98` at 11:13:21 AM | Defender logon events |
+
+The first three cases predated my VM. Their titles gave me a reason to investigate further, but they don’t establish that the same person operated the IP or that those incidents affected my lab.
+
+**Did the connection lead to a remote desktop?** I found no matching process events from 11:13 to 11:30 AM EST on December 31. The Administrator event showed a network logon. The interactive records two seconds later belonged to other accounts. RDP access remains unconfirmed. I would check for a successful [remote interactive logon](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicelogonevents-table) and verify process logging coverage before drawing a stronger conclusion.
 
 </details>
 
