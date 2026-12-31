@@ -144,6 +144,8 @@ I verified that my Windows Sentinel rule generated an alert for a successful Adm
 
 ## Phase 7 — Investigation conclusion
 
+![MySQL ransom attempt and separate Windows RDP sign-in with unresolved impact](assets/phase-7-conclusion.svg)
+
 My honeypot recorded a **MySQL ransom attempt and an external Administrator RDP sign-in**. I correlated authentication, SQL, endpoint and network logs with AI assistance. Both Sentinel rules generated alerts.
 
 **Impact remains unverified.** The logs show commands to read and delete data. They don't prove data theft or successful deletion. OneDrive and scheduled task changes are consistent with setup activity, but malicious persistence has not been confirmed.
