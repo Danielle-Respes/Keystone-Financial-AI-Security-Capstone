@@ -1,0 +1,7 @@
+let MyDevice = "kfin-db-prd01";
+DeviceProcessEvents
+| where TimeGenerated >= datetime(2026-12-31T10:40:53Z)
+| where DeviceName =~ MyDevice
+| project TimeGenerated, AccountName, FileName, FolderPath, ProcessCommandLine,
+    InitiatingProcessFileName, InitiatingProcessCommandLine, LogonId
+| order by TimeGenerated desc
