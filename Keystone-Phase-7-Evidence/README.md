@@ -26,6 +26,19 @@ The alert was medium severity. The device risk was high. The screenshot establis
 
 </details>
 
+### Same IP, two sessions
+
+> I almost counted these as duplicates. Same IP, same account, just three seconds apart. Then I checked the logon IDs.
+
+| Dec 31, EST | Source IP | Administrator logon ID | What I counted |
+| --- | --- | --- | --- |
+| 7:30:46 AM | 194.180.49.141 | 11169995 | Two rows, one network session. One row had a blank IP. |
+| 7:30:49 AM | 194.180.49.141 | 11174122 | A second network session |
+
+In my refreshed Windows export, nine successful records mapped to five distinct logon IDs. I learned to compare the device, time and [logon ID](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicelogonevents-table) before counting sessions. A new ID alone tells me nothing about a reboot or how many people were involved.
+
+I also learned to check the source of a location estimate. For a different IP, `80.94.95.83`, Defender showed London, England, while [IPWHOIS](https://ipwhois.net/ipv4/80.94.95.83) showed Zürich, Switzerland. I kept both estimates on the map and counted the address once.
+
 ## 2 · The ransom demand came first
 
 ![Defender timeline showing a peak of 52 events in the 11 PM bucket on December 30](screenshots/mysql-timeline.webp)
@@ -59,6 +72,7 @@ These are Phase 6 observations I’m using to start Phase 7. The links open **ad
 | [01 · MySQL logins](queries/01-mysql-auth.kql) | Export 11 · 81 rows | 15 denials, 62 named candidates and four blank connections needing review |
 | [02 · SQL statements](queries/02-mysql-statements.kql) | Export 12 · 183 rows | Statement order and connection IDs |
 | [03 · Windows logons](queries/03-windows-logons.kql) | Export 13 · 26 rows | 19 failures and seven success records, including three blank IP fields |
+| [03A · Successful logons](queries/03-windows-logons.kql) | Refreshed export · 9 rows | Success filter enabled. Five logon IDs across three public IPs. |
 | [04 · Session check](queries/04-session-check.kql) | Export 14 · 7 rows | Two Administrator records matched one session |
 | [05 · Remote interactive](queries/05-remote-interactive.kql) | Export 15 · 2 rows | One authorized session |
 | [06 · Alert timing](queries/06-alert-delay.kql) | Export 16 · 65 rows | 65 distinct MySQL alert IDs across two batches |
