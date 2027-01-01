@@ -217,7 +217,7 @@ The claimed backup and the fate of the financial records remain unverified.
 | Database recovery | Ran `DROP SCHEMA recover_your_data;`, opened the original Phase 2 SQL script in Workbench and ran it to repopulate the four tables. |
 | Malware check | Ran a full scan in Windows Security under Virus & threat protection. Defender reported no threats. |
 
-My account cleanup notes identify the deleted user by name. I didn’t verify its Windows security identifier (SID), so the built-in Administrator account’s status remains unconfirmed.
+The Defender packages clarified which account I removed. The RDP account named `administrator` had a SID ending in `1000`. My management account held the built-in Administrator SID ending in `500`. Both snapshots predate cleanup.
 
 </details>
 
@@ -237,11 +237,11 @@ My account cleanup notes identify the deleted user by name. I didn’t verify it
 
 ### Phase 10 — Incident report
 
-**[Read my five-page report](docs/Keystone-Incident-Report.pdf)** · [Reproduce the investigation in KQL](docs/Keystone-Hunts.kql)
+**[Read my seven-page incident and DFIR report](docs/Keystone-Incident-Report.pdf)** · [Reproduce the investigation in KQL](docs/Keystone-Hunts.kql)
 
 The first ransom note claimed a backup two seconds before the first recorded financial query. I verified the note in Workbench. I could not verify data theft or link the later Administrator RDP session to the same person.
 
-The report covers selected exports. Full-window validation and comparison of the two private Defender packages remain open.
+**The two logon IDs were linked.** Windows event 4624 confirmed the pair. The post-breach log also showed 27,430 network logon failures and 19 Administrator lockouts in just over three hours. Only 195 failures explicitly indicated a wrong password. [See the forensic comparison on pages 6–7](docs/Keystone-Incident-Report.pdf#page=6). Full-window validation remains open.
 
 ## Honeypot Course Roadmap (Phases 0–10)
 
@@ -262,7 +262,7 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | [Evidence review in progress](Keystone-Phase-7-Evidence/) |
 | **Phase 8 — Contain the Breach (Isolation)** | Post-breach package collected; Defender isolation submitted | Submitted Dec 31, 4:45:01 PM EST; clock recorded 4:51:31 PM EST; enforcement timestamp unverified |
 | **Phase 9 — Eradication and Recovery** | Reverse lab changes and verify recovery | In progress · Jan 1, 2027 |
-| **Phase 10 — Reporting** | Incident report and KQL published | Package comparison pending |
+| **Phase 10 — Reporting** | Incident report and KQL published | Defender packages compared · Jan 1, 2027 |
 
 Course phases 0–6 are documented. The VM build, SQL setup, centralized logging, detection-query validation and Phase 5 course checklist are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels; the extent of compromise remains unverified.
 

@@ -76,7 +76,7 @@ The first MySQL alert record measured **3 h 24 min 12 s** from activity to alert
 
 All 89 events in the two-ID process export are accounted for. **Only 63 carried the RDP flag.** The high-integrity `ctfmon.exe` event still had a limited token. Checking both fields kept me from treating integrity level as a shortcut for token type.
 
-**What remains open** · The full and limited tokens fit the hypothesis. To establish a pair, I’d look for one ID in the other’s Linked Logon ID field in Windows Security event 4624. These results alone cannot identify the operator, establish privilege escalation or prove a file transfer.
+**Phase 10 follow-up · Pair confirmed.** In the post-breach Security log, Event 4624 records 73320 and 73322 each identify the other logon ID in `TargetLinkedLogonId`. Both occurred at 18:38:03 UTC on December 31. This supports one RDP sign-in with paired logon contexts. The operator remains unknown. [See pages 6–7](../docs/Keystone-Incident-Report.pdf#page=6).
 
 ## Scheduled task review
 
