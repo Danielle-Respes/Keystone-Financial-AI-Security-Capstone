@@ -237,7 +237,7 @@ The Defender packages clarified which account I removed. The RDP account named `
 
 ### Phase 10 — Incident report
 
-**[Read my eight-page incident and DFIR report](docs/Keystone-Incident-Report.pdf)** · [Reproduce the investigation in KQL](docs/Keystone-Hunts.kql)
+**[Read my nine-page incident and DFIR report](docs/Keystone-Incident-Report.pdf)** · [Reproduce the investigation in KQL](docs/Keystone-Hunts.kql)
 
 [![My hypothesis confirmed. Windows Event 4624 paired logon IDs 30680455 and 30680540. The ransom note preceded the first recorded financial SELECT by two seconds. Of 27,430 failed network logons, 195 indicated a wrong password. I found 19 Administrator lockouts.](assets/phase-10-linked-logons.svg)](docs/Keystone-Incident-Report.pdf#page=6)
 
@@ -257,6 +257,14 @@ The Defender packages clarified which account I removed. The RDP account named `
 I used a static snapshot of my Windows authentication export. This map excludes MySQL and unresolved locations. IP locations vary by provider. The custom lines above show which VM received the events. [See the counts and evidence limits on page 8](docs/Keystone-Incident-Report.pdf#page=8).
 
 </details>
+
+### MySQL authentication map
+
+**One IP accounted for 52 of 77 connection records with a source address.** I matched connection 40 to the ransom demand. Two providers disagreed on the city, so I kept both estimates and counted the address once.
+
+![Custom MySQL map with nine source IPs and the two estimated locations of 36.255.97.142. Four empty source rows were excluded.](assets/mysql-authentication-map.png)
+
+[Copy the Sentinel workbook query](docs/Keystone-MySQL-Map.kql) · [See the evidence on page 9](docs/Keystone-Incident-Report.pdf#page=9)
 
 ## Honeypot Course Roadmap (Phases 0–10)
 
