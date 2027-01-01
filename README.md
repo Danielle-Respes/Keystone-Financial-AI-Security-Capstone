@@ -195,10 +195,24 @@ The claimed backup and the fate of the financial records remain unverified.
 
 ### Phase 9 — Eradication and recovery
 
-**January 1, 2027 · In progress**  
-I used my Phase 5 notes to reverse the changes on the same lab VM. I removed the allow-all inbound rule, restarted the VM, released Defender isolation and reconnected through Azure Bastion.
+**January 1, 2027 · 5,248 synthetic rows loaded across four tables.** I reran the original SQL script after removing the ransom schema. The script generated fresh lab data, so I could verify the table counts but couldn’t confirm recovery of the original records.
 
-I removed Guest from Remote Desktop Users and Users, then disabled it. I kept the remote MySQL account (`'root'@'%'`) and changed its password. I removed `bind-address=0.0.0.0` from `my.ini`. Local-only listening and recovery still need verification.
+<details>
+<summary><strong>Compare row counts and review the cleanup</strong></summary>
+
+| Table | [Phase 2 baseline](docs/phase-1-secops.md#course-phase-2--install--populate-mysql) | Phase 9 | Change |
+| --- | ---: | ---: | ---: |
+| Customers | 1,000 | 1,000 | 0 |
+| Orders | 1,900 | 1,952 | +52 |
+| Payments | 1,900 | 1,952 | +52 |
+| Credentials | 334 | 344 | +10 |
+| **Total** | **5,134** | **5,248** | **+114** |
+
+I used my Phase 5 notes to reverse changes on the same VM. I removed the allow-all inbound rule, restarted the VM, released isolation and reconnected through Bastion. I removed Guest from two groups, disabled it and enabled all three Windows Firewall profiles. A full Defender scan reported no threats.
+
+I retained the remote MySQL root account and changed its password. After I removed the wildcard setting, MySQL still reported `0.0.0.0`. Local-only access remains unverified.
+
+</details>
 
 ## Honeypot Course Roadmap (Phases 0–10)
 
@@ -391,7 +405,7 @@ All activities are limited to authorized lab infrastructure designed for isolati
 
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
-**Phase 9 in progress** — Recovery validation is pending.
+**Phase 9 in progress** — Database repopulated. MySQL network verification remains open.
 
 </details>
 
