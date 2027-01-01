@@ -239,9 +239,9 @@ The Defender packages clarified which account I removed. The RDP account named `
 
 **[Read my seven-page incident and DFIR report](docs/Keystone-Incident-Report.pdf)** · [Reproduce the investigation in KQL](docs/Keystone-Hunts.kql)
 
-The first ransom note claimed a backup two seconds before the first recorded financial query. I verified the note in Workbench. I could not verify data theft or link the later Administrator RDP session to the same person.
+[![My hypothesis confirmed. Windows Event 4624 paired logon IDs 30680455 and 30680540. The ransom note preceded the first recorded financial SELECT by two seconds. Of 27,430 failed network logons, 195 indicated a wrong password. I found 19 Administrator lockouts.](assets/phase-10-linked-logons.svg)](docs/Keystone-Incident-Report.pdf#page=6)
 
-**The two logon IDs were linked.** Windows event 4624 confirmed the pair. The post-breach log also showed 27,430 network logon failures and 19 Administrator lockouts in just over three hours. Only 195 failures explicitly indicated a wrong password. [See the forensic comparison on pages 6–7](docs/Keystone-Incident-Report.pdf#page=6). Full-window validation remains open.
+[See the forensic comparison on pages 6–7](docs/Keystone-Incident-Report.pdf#page=6) · Full-window validation remains open.
 
 ## Honeypot Course Roadmap (Phases 0–10)
 

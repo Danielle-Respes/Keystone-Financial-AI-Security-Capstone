@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" font-family="Arial, sans-serif">
+<title>Two logon IDs, one linked pair</title><desc>Windows Security records 73320 and 73322 point to each other. The MySQL backup claim remains unverified.</desc>
+<rect x="0" y="0" width="1200" height="780" fill="#0F263E" rx="24"/>
+<rect x="24" y="24" width="1152" height="113" fill="#E2F8EA" rx="15"/>
+<text x="51" y="60" fill="#176647" font-size="19" font-weight="700" text-anchor="start" letter-spacing="2">MY HYPOTHESIS</text>
+<text x="50" y="106" fill="#133F34" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">I thought both logon IDs came from one RDP sign-in.</text>
+<text x="44" y="182" fill="#B4CCE1" font-size="19" font-weight="700" text-anchor="start" letter-spacing="1">WINDOWS SECURITY   /   EVENT 4624</text>
+<text x="1156" y="182" fill="#B4CCE1" font-size="19" font-weight="700" text-anchor="end" letter-spacing="1">DEC 31, 2026    /    1:38:03 PM EST</text>
+<rect x="42" y="205" width="446" height="187" fill="#1B3955" rx="15"/>
+<text x="66" y="241" fill="#D0E2F0" font-size="18" font-weight="700" text-anchor="start" letter-spacing="1">RECORD  73320</text>
+<text x="66" y="300" fill="#F4FAFF" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">Logon ID</text>
+<text x="460" y="300" fill="#66E2CA" font-size="35" font-weight="700" text-anchor="end" letter-spacing="1">30680455</text>
+<text x="66" y="359" fill="#F4FAFF" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">Linked ID</text>
+<text x="460" y="359" fill="#FFC771" font-size="35" font-weight="700" text-anchor="end" letter-spacing="1">30680540</text>
+<rect x="712" y="205" width="446" height="187" fill="#1B3955" rx="15"/>
+<text x="736" y="241" fill="#D0E2F0" font-size="18" font-weight="700" text-anchor="start" letter-spacing="1">RECORD  73322</text>
+<text x="736" y="300" fill="#F4FAFF" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">Logon ID</text>
+<text x="1130" y="300" fill="#FFC771" font-size="35" font-weight="700" text-anchor="end" letter-spacing="1">30680540</text>
+<text x="736" y="359" fill="#F4FAFF" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0">Linked ID</text>
+<text x="1130" y="359" fill="#66E2CA" font-size="35" font-weight="700" text-anchor="end" letter-spacing="1">30680455</text>
+<path d="M488 288 C585 288 615 347 700 347" stroke="#0F263E" fill="none" stroke-width="16"/>
+<path d="M488 288 C585 288 615 347 700 347" stroke="#66E2CA" fill="none" stroke-width="6"/>
+<path d="M694 336 l18 11 -18 11z" fill="#66E2CA"/>
+<path d="M488 347 C585 347 615 288 700 288" stroke="#0F263E" fill="none" stroke-width="16"/>
+<path d="M488 347 C585 347 615 288 700 288" stroke="#FFC771" fill="none" stroke-width="6"/>
+<path d="M694 277 l18 11 -18 11z" fill="#FFC771"/>
+<rect x="42" y="414" width="202" height="43" fill="#66E2CA" rx="22"/>
+<text x="143" y="443" fill="#103A3E" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="1">CONFIRMED</text>
+<text x="265" y="444" fill="#FFFFFF" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0">Each record names the other logon ID as its partner.</text>
+<rect x="24" y="486" width="562" height="270" fill="#FFFAEF" rx="15"/>
+<rect x="604" y="486" width="572" height="270" fill="#EFF5FC" rx="15"/>
+<text x="48" y="523" fill="#905000" font-size="18" font-weight="700" text-anchor="start" letter-spacing="1">MYSQL   /   DEC 30, EST</text>
+<text x="48" y="565" fill="#182F46" font-size="29" font-weight="700" text-anchor="start" letter-spacing="0">Two seconds made me pause.</text>
+<text x="48" y="608" fill="#805000" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0">11:30:05 PM</text>
+<text x="196" y="608" fill="#142F46" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0">Note claimed a backup</text>
+<text x="48" y="651" fill="#805000" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0">11:30:07 PM</text>
+<text x="196" y="651" fill="#142F46" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0">First recorded financial SELECT</text>
+<text x="48" y="702" fill="#142F46" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">I verified the note in Workbench. I couldn’t</text>
+<text x="48" y="732" fill="#142F46" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">verify data theft or tie it to the RDP user.</text>
+<text x="630" y="523" fill="#305B85" font-size="18" font-weight="700" text-anchor="start" letter-spacing="1">WINDOWS   /   3 H 12 MIN 33 S</text>
+<text x="630" y="565" fill="#182F46" font-size="29" font-weight="700" text-anchor="start" letter-spacing="0">27,430 failed network logons</text>
+<rect x="630" y="584" width="402" height="16" fill="#147B79" rx="0"/>
+<rect x="1032" y="584" width="113" height="16" fill="#B27219" rx="0"/>
+<rect x="1145" y="584" width="4" height="16" fill="#A83D41" rx="0"/>
+<rect x="630" y="617" width="12" height="12" fill="#147B79" rx="3"/>
+<text x="731" y="632" fill="#147B79" font-size="22" font-weight="700" text-anchor="end" letter-spacing="0">21,259</text>
+<text x="750" y="632" fill="#142F46" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">Logon type denied</text>
+<rect x="630" y="650" width="12" height="12" fill="#9B6011" rx="3"/>
+<text x="731" y="665" fill="#9B6011" font-size="22" font-weight="700" text-anchor="end" letter-spacing="0">5,976</text>
+<text x="750" y="665" fill="#142F46" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">Account already locked</text>
+<rect x="630" y="683" width="12" height="12" fill="#A83D41" rx="3"/>
+<text x="731" y="698" fill="#A83D41" font-size="22" font-weight="700" text-anchor="end" letter-spacing="0">195</text>
+<text x="750" y="698" fill="#142F46" font-size="22" font-weight="400" text-anchor="start" letter-spacing="0">Wrong password</text>
+<text x="630" y="735" fill="#305B85" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0">19 Administrator lockout events</text>
+</svg>
