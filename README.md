@@ -198,7 +198,7 @@ The claimed backup and the fate of the financial records remain unverified.
 **January 1, 2027 · In progress**  
 I used my Phase 5 notes to reverse the changes on the same lab VM. I removed the allow-all inbound rule, restarted the VM, released Defender isolation and reconnected through Azure Bastion.
 
-I removed Guest from Remote Desktop Users and Users, then disabled it. I also removed the MySQL wildcard binding. I still need to verify local-only listening, rotate the retained remote root password and validate recovery.
+I removed Guest from Remote Desktop Users and Users, then disabled it. I kept the remote MySQL account (`'root'@'%'`) and changed its password. I removed `bind-address=0.0.0.0` from `my.ini`. Local-only listening and recovery still need verification.
 
 ## Honeypot Course Roadmap (Phases 0–10)
 
