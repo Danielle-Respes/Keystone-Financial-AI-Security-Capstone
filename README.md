@@ -198,7 +198,29 @@ The claimed backup and the fate of the financial records remain unverified.
 **January 1, 2027 · 5,248 synthetic rows loaded across four tables.** I reran the original SQL script after removing the ransom schema. The script generated fresh lab data, so I could verify the table counts but couldn’t confirm recovery of the original records.
 
 <details>
-<summary><strong>Compare row counts and review the cleanup</strong></summary>
+<summary><strong>How I hardened the VM and recovered the database</strong></summary>
+
+> [!TIP]
+> **Why I kept the VM**  
+> I documented each change I made to weaken the VM in Phase 5. That gave me a checklist I could use to reverse those changes and practice verifying each fix on the same lab VM.
+
+| Area | What I did |
+| --- | --- |
+| Azure network | Deleted `Danger-Allow-All` from the VM’s network security group and restarted the VM. |
+| Management access | Released the VM from Defender isolation and signed back in through Azure Bastion. |
+| Windows accounts | In Computer Management, I deleted the local user named `Administrator`. I removed Guest from **Remote Desktop Users** and **Users**, then disabled Guest. |
+| Windows Firewall | Turned on the Domain, Private and Public profiles. |
+| MySQL access | Checked the two root accounts in Workbench. I kept `'root'@'%'` and changed its password with `ALTER USER`. |
+| MySQL configuration | Removed `bind-address=0.0.0.0` from `my.ini`. Running `SHOW VARIABLES LIKE 'bind_address';` still returned `0.0.0.0`. **Local-only listening remains unverified.** |
+| Database recovery | Ran `DROP SCHEMA recover_your_data;`, opened the original Phase 2 SQL script in Workbench and ran it to repopulate the four tables. |
+| Malware check | Ran a full scan in Windows Security under Virus & threat protection. Defender reported no threats. |
+
+My account cleanup notes identify the deleted user by name. I didn’t verify its Windows security identifier (SID), so the built-in Administrator account’s status remains unconfirmed.
+
+</details>
+
+<details>
+<summary><strong>Compare the original and regenerated row counts</strong></summary>
 
 | Table | [Phase 2 baseline](docs/phase-1-secops.md#course-phase-2--install--populate-mysql) | Phase 9 | Change |
 | --- | ---: | ---: | ---: |
@@ -208,9 +230,6 @@ The claimed backup and the fate of the financial records remain unverified.
 | Credentials | 334 | 344 | +10 |
 | **Total** | **5,134** | **5,248** | **+114** |
 
-I used my Phase 5 notes to reverse changes on the same VM. I removed the allow-all inbound rule, restarted the VM, released isolation and reconnected through Bastion. I removed Guest from two groups, disabled it and enabled all three Windows Firewall profiles. A full Defender scan reported no threats.
-
-I retained the remote MySQL root account and changed its password. After I removed the wildcard setting, MySQL still reported `0.0.0.0`. Local-only access remains unverified.
 
 </details>
 
