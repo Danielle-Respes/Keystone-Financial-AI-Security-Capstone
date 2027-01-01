@@ -1,4 +1,4 @@
-# Keystone Financial | AI Honeypot & STIG Capstone
+# Keystone Financial | Cyber Defense, Digital Forensics & AI Security
 
 **In development · Started December 28, 2026 · Last updated January 1, 2027**
 
