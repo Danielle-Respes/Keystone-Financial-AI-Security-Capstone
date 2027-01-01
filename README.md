@@ -1,6 +1,6 @@
 # Keystone Financial | AI Honeypot & STIG Capstone
 
-**In development · Started December 28, 2026 · Last updated December 31, 2026**
+**In development · Started December 28, 2026 · Last updated January 1, 2027**
 
 ### What I built
 
@@ -193,6 +193,13 @@ The claimed backup and the fate of the financial records remain unverified.
 
 **Recorded isolation reference — December 31, 2026 at 4:51:31 PM EST** (`2026-12-31T21:51:31Z`). I ran `print now()` in Advanced Hunting to record the time after isolation. Defender action history separately shows submission at **4:45:01 PM EST** (`2026-12-31T21:45:01Z`) with the comment `post-breach isolation`. The query clock is a reference time. The exact enforcement time requires the action completion record.
 
+### Phase 9 — Eradication and recovery
+
+**January 1, 2027 · In progress**  
+I used my Phase 5 notes to reverse the changes on the same lab VM. I removed the allow-all inbound rule, restarted the VM, released Defender isolation and reconnected through Azure Bastion.
+
+I removed Guest from Remote Desktop Users and Users, then disabled it. I also removed the MySQL wildcard binding. I still need to verify local-only listening, rotate the retained remote root password and validate recovery.
+
 ## Honeypot Course Roadmap (Phases 0–10)
 
 <details>
@@ -211,7 +218,7 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **Phase 6 — Detect the Breach** | Review observed authentication events and alerts; distinguish attempts from successful access | [Both alerts reviewed Dec 31, 2026](docs/phase-1-secops.md#phase-6-detection-review) |
 | **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | [Evidence review in progress](Keystone-Phase-7-Evidence/) |
 | **Phase 8 — Contain the Breach (Isolation)** | Post-breach package collected; Defender isolation submitted | Submitted Dec 31, 4:45:01 PM EST; clock recorded 4:51:31 PM EST; enforcement timestamp unverified |
-| **Phase 9 — Eradication and Recovery** | Document remediation, recovery and validation | Pending |
+| **Phase 9 — Eradication and Recovery** | Reverse lab changes and verify recovery | In progress · Jan 1, 2027 |
 | **Phase 10 — Reporting** | Evidence-supported technical report, executive summary and lessons learned | Pending |
 
 Course phases 0–6 are documented. The VM build, SQL setup, centralized logging, detection-query validation and Phase 5 course checklist are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels; the extent of compromise remains unverified.
@@ -384,7 +391,7 @@ All activities are limited to authorized lab infrastructure designed for isolati
 
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
-**In progress · Phase 7** — Assess database impact, endpoint activity and network evidence. Effective containment and actual downtime still need verification.
+**Phase 9 in progress** — Recovery validation is pending.
 
 </details>
 
