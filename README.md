@@ -237,11 +237,26 @@ The Defender packages clarified which account I removed. The RDP account named `
 
 ### Phase 10 — Incident report
 
-**[Read my seven-page incident and DFIR report](docs/Keystone-Incident-Report.pdf)** · [Reproduce the investigation in KQL](docs/Keystone-Hunts.kql)
+**[Read my eight-page incident and DFIR report](docs/Keystone-Incident-Report.pdf)** · [Reproduce the investigation in KQL](docs/Keystone-Hunts.kql)
 
 [![My hypothesis confirmed. Windows Event 4624 paired logon IDs 30680455 and 30680540. The ransom note preceded the first recorded financial SELECT by two seconds. Of 27,430 failed network logons, 195 indicated a wrong password. I found 19 Administrator lockouts.](assets/phase-10-linked-logons.svg)](docs/Keystone-Incident-Report.pdf#page=6)
 
 [See the forensic comparison on pages 6–7](docs/Keystone-Incident-Report.pdf#page=6) · Full-window validation remains open.
+
+### Windows authentication map
+
+**Romania had the most events. The confirmed RDP sign-in came from an IP mapped to Estonia.** I checked the logon types and linked Windows records to see which connection reached the desktop.
+
+![Eight public IPs mapped to the Windows VM. Of 113 events, 104 failed and nine succeeded. The two RDP records belong to one linked sign-in.](assets/windows-authentication-map.png)
+
+<details>
+<summary><strong>See my original Sentinel workbook in Defender</strong></summary>
+
+![Sentinel workbook showing eight mapped Windows sources and their event counts](assets/windows-sentinel-workbook.webp)
+
+I used a static snapshot of my Windows authentication export. This map excludes MySQL and unresolved locations. IP locations vary by provider. The custom lines above show which VM received the events. [See the counts and evidence limits on page 8](docs/Keystone-Incident-Report.pdf#page=8).
+
+</details>
 
 ## Honeypot Course Roadmap (Phases 0–10)
 

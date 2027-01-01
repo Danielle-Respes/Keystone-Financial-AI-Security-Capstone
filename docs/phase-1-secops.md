@@ -12,7 +12,7 @@
 - [ ] Configure monitoring and verify log delivery, time synchronization, retention and visibility.
 - [x] Establish a limited normal-activity baseline with controlled SQL activity and authentication query tests.
 - [ ] Investigate authentication, process and network events; correlate available sources.
-- [ ] Create Sentinel workbooks and evidence-supported timeline.
+- [x] Windows authentication workbook snapshot and investigation timeline · Jan 1, 2027
 - [ ] Identify detection gaps, distinguish attempted activity from confirmed compromise and prioritize remediation.
 - [ ] Review and sanitize the report before publishing.
 

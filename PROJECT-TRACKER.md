@@ -38,7 +38,7 @@ Phase 0 tracks the course reference map, not verified deployed architecture. The
 - [x] Pre-breach investigation package capture reported complete; contents not reviewed
 - [x] Course-defined exposure reference (UTC): `2026-12-31T01:38:22.3426143Z`; exact NSG modification time unverified
 - [ ] Verify effective containment and document actual VM runtime/downtime before continuing
-- [ ] Sentinel workbook and investigation timeline
+- [x] Windows authentication workbook snapshot and investigation timeline · Jan 1, 2027
 - [ ] Detection gaps and remediation priorities
 - [ ] Ten individual STIG remediation records with before/after evidence and rollback procedures
 - [ ] Human-versus-AI evaluation dataset and results (sanitized or synthetic only)
