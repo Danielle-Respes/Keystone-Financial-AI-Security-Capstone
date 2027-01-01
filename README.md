@@ -8,6 +8,8 @@
 
 I started with the [original Cyber Range architecture diagram](assets/phase-0-honeypot-architecture.webp). The diagram above shows the configuration I deployed and tested. [Compare the course design and my setup](#explore-the-technical-evidence).
 
+**[Read the incident report · PDF](docs/Keystone-Incident-Report.pdf)** · [Seven KQL hunts](docs/Keystone-Hunts.kql)
+
 ## The story so far
 
 I built a Windows 11 and MySQL lab for a fictional financial company in an instructor-guided Azure Cyber Range. I populated 5,134 synthetic records, validated endpoint and SQL log collection, configured two Sentinel detections, and prepared a pre-breach forensic baseline. I traced a ransom demand through the MySQL logs and verified both authentication alerts.
@@ -233,6 +235,14 @@ My account cleanup notes identify the deleted user by name. I didn’t verify it
 
 </details>
 
+### Phase 10 — Incident report
+
+**[Read my five-page report](docs/Keystone-Incident-Report.pdf)** · [Reproduce the investigation in KQL](docs/Keystone-Hunts.kql)
+
+The first ransom note claimed a backup two seconds before the first recorded financial query. I verified the note in Workbench. I could not verify data theft or link the later Administrator RDP session to the same person.
+
+The report covers selected exports. Full-window validation and comparison of the two private Defender packages remain open.
+
 ## Honeypot Course Roadmap (Phases 0–10)
 
 <details>
@@ -252,7 +262,7 @@ The numbered course phases track the honeypot exercise. The Windows 11 STIG and 
 | **Phase 7 — Analyze the Breach** | Correlate database, endpoint and network evidence; build a timeline | [Evidence review in progress](Keystone-Phase-7-Evidence/) |
 | **Phase 8 — Contain the Breach (Isolation)** | Post-breach package collected; Defender isolation submitted | Submitted Dec 31, 4:45:01 PM EST; clock recorded 4:51:31 PM EST; enforcement timestamp unverified |
 | **Phase 9 — Eradication and Recovery** | Reverse lab changes and verify recovery | In progress · Jan 1, 2027 |
-| **Phase 10 — Reporting** | Evidence-supported technical report, executive summary and lessons learned | Pending |
+| **Phase 10 — Reporting** | Incident report and KQL published | Package comparison pending |
 
 Course phases 0–6 are documented. The VM build, SQL setup, centralized logging, detection-query validation and Phase 5 course checklist are complete. Effective network controls and full monitoring coverage still require verification. Later phase titles are working labels; the extent of compromise remains unverified.
 

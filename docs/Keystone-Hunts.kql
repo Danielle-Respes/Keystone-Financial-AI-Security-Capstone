@@ -1,0 +1,71 @@
+// Suggested reruns in Sentinel Logs. Select one full block at a time. Keep raw outputs private.
+
+// MySQLAudit_CL / Connect
+let StartTime = datetime(2026-12-31T01:38:22.3426143Z);
+let EndTime = datetime(2026-12-31T21:51:31Z);
+let VM = "kfin-db-prd01";
+MySQLAudit_CL
+| where TimeGenerated between (StartTime .. EndTime)
+| where tostring(split(_ResourceId, "/")[-1]) =~ VM
+| where RawData has "Connect"
+| project TimeGenerated, RawData | order by TimeGenerated asc
+
+// MySQLAudit_CL / Query
+let StartTime = datetime(2026-12-31T01:38:22.3426143Z);
+let EndTime = datetime(2026-12-31T21:51:31Z);
+let VM = "kfin-db-prd01";
+MySQLAudit_CL
+| where TimeGenerated between (StartTime .. EndTime)
+| where tostring(split(_ResourceId, "/")[-1]) =~ VM
+| where RawData has "Query"
+| project TimeGenerated, RawData | order by TimeGenerated asc
+
+// DeviceLogonEvents
+let StartTime = datetime(2026-12-31T01:38:22.3426143Z);
+let EndTime = datetime(2026-12-31T21:51:31Z);
+let VM = "kfin-db-prd01";
+DeviceLogonEvents
+| where TimeGenerated between (StartTime .. EndTime)
+| where tostring(split(DeviceName, ".")[0]) =~ VM
+| project TimeGenerated, DeviceName, AccountName, ActionType, LogonType, RemoteIP, LogonId
+| order by TimeGenerated asc
+
+// DeviceProcessEvents
+let StartTime = datetime(2026-12-31T01:38:22.3426143Z);
+let EndTime = datetime(2026-12-31T21:51:31Z);
+let VM = "kfin-db-prd01";
+DeviceProcessEvents
+| where TimeGenerated between (StartTime .. EndTime)
+| where tostring(split(DeviceName, ".")[0]) =~ VM
+| project TimeGenerated, DeviceName, AccountName, LogonId, FileName, FolderPath, ProcessCommandLine, InitiatingProcessCommandLine
+| order by TimeGenerated asc
+
+// DeviceFileEvents
+let StartTime = datetime(2026-12-31T01:38:22.3426143Z);
+let EndTime = datetime(2026-12-31T21:51:31Z);
+let VM = "kfin-db-prd01";
+DeviceFileEvents
+| where TimeGenerated between (StartTime .. EndTime)
+| where tostring(split(DeviceName, ".")[0]) =~ VM
+| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName
+| order by TimeGenerated asc
+
+// DeviceRegistryEvents
+let StartTime = datetime(2026-12-31T01:38:22.3426143Z);
+let EndTime = datetime(2026-12-31T21:51:31Z);
+let VM = "kfin-db-prd01";
+DeviceRegistryEvents
+| where TimeGenerated between (StartTime .. EndTime)
+| where tostring(split(DeviceName, ".")[0]) =~ VM
+| project TimeGenerated, DeviceName, ActionType, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName
+| order by TimeGenerated asc
+
+// DeviceNetworkEvents
+let StartTime = datetime(2026-12-31T01:38:22.3426143Z);
+let EndTime = datetime(2026-12-31T21:51:31Z);
+let VM = "kfin-db-prd01";
+DeviceNetworkEvents
+| where TimeGenerated between (StartTime .. EndTime)
+| where tostring(split(DeviceName, ".")[0]) =~ VM
+| project TimeGenerated, DeviceName, ActionType, RemoteIP, RemotePort, LocalPort, InitiatingProcessFileName
+| order by TimeGenerated asc
