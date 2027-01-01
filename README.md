@@ -211,7 +211,7 @@ The claimed backup and the fate of the financial records remain unverified.
 | Windows accounts | In Computer Management, I deleted the local user named `Administrator`. I removed Guest from **Remote Desktop Users** and **Users**, then disabled Guest. |
 | Windows Firewall | Turned on the Domain, Private and Public profiles. |
 | MySQL access | Checked the two root accounts in Workbench. I kept `'root'@'%'` and changed its password with `ALTER USER`. |
-| MySQL configuration | Removed `bind-address=0.0.0.0` from `my.ini`. Running `SHOW VARIABLES LIKE 'bind_address';` still returned `0.0.0.0`. **Local-only listening remains unverified.** |
+| MySQL configuration | I reopened `my.ini` and verified that I had removed `bind-address=0.0.0.0`. My last Workbench check still showed `0.0.0.0` on the running server. I need to confirm the active listener after restart. [MySQL 8.0 binding defaults](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_bind_address) |
 | Database recovery | Ran `DROP SCHEMA recover_your_data;`, opened the original Phase 2 SQL script in Workbench and ran it to repopulate the four tables. |
 | Malware check | Ran a full scan in Windows Security under Virus & threat protection. Defender reported no threats. |
 
@@ -424,7 +424,7 @@ All activities are limited to authorized lab infrastructure designed for isolati
 
 **Learning disclosure:** This is an educational project. AI is used for coaching, query/script guidance and documentation; my own investigations and the AI evaluation results will be distinguished in the evidence records.
 
-**Phase 9 in progress** — Database repopulated. MySQL network verification remains open.
+**Phase 9 in progress** — Database repopulated. MySQL file change verified. Local-only listening still needs confirmation.
 
 </details>
 
