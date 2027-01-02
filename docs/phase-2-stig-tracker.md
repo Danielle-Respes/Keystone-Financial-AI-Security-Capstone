@@ -4,9 +4,7 @@
 
 I investigated a registry access error and verified that Tenable completed an authenticated scan of my Windows 11 lab VM. **149 of 257 controls failed.** I selected ten failed controls for manual testing and PowerShell remediation.
 
-| Controls assessed | Failed | Passed | Warnings | Errors |
-| ---: | ---: | ---: | ---: | ---: |
-| **257** | **149** | **97** | **10** | **1** |
+![Windows 11 STIG baseline across 257 controls. 149 failed, 97 passed, 10 warnings and 1 error.](../assets/windows-11-stig-results.svg)
 
 **0 of 10 fixes verified.** Three high-severity findings in my shortlist involve AutoPlay and AutoRun. The remaining seven cover logging, account policies and remote management.
 
