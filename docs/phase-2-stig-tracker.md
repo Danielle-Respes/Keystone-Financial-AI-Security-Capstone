@@ -1,3 +1,5 @@
+[← Keystone Financial · All projects](../README.md)
+
 # Windows 11 hardening | DISA STIG V2R11
 
 **Keystone Financial** · Guided Cyber Range lab · Azure · Tenable · January 1, 2027
@@ -34,7 +36,7 @@ Each ID links to its check procedure. A dash means the test is pending.
 
 ## 2. VM creation and lab setup
 
-I rebuilt the Windows 11 lab VM separately from the honeypot, signed in through Azure Bastion and updated the scan target. I used the internal scanner and a private address. Windows Firewall was disabled during the lab run. Restoring it and confirming scanner access remain open tasks.
+I rebuilt the dedicated Windows 11 assessment VM, signed in through Azure Bastion and updated the scan target. I used the internal scanner and a private address. Windows Firewall was disabled during the lab run. Restoring it and confirming scanner access remain open tasks.
 
 <details>
 <summary><strong>Scan configuration and the initial target error</strong></summary>
@@ -114,10 +116,11 @@ Difficulty estimates the work involved. The CAT rating in the first table descri
 9. Business impact and trade-offs
 10. What I learned (own reasoning and assistance disclosed)
 
-### Link to Phase 1
-
-Compare each control with observed honeypot activity and label the relationship as preventive, detective or impact-limiting where supported. A plausible relationship is not proof of prevention; only make a tested claim when comparable baseline and post-change results support it.
+### Verification and recovery
 
 Capture the baseline and safe recovery method before changing the assessment VM. Do not make hardening changes to production or shared machines. Review scripts, use least privilege where practical and preserve administrative recovery access.
 
 </details>
+
+
+[← Keystone Financial · All projects](../README.md)
