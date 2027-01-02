@@ -23,9 +23,13 @@ I configured the V2R11 audit in Tenable. These ten candidates are a starting poi
 
 Each ID links to the full requirement and check procedure. A dash means no action has been documented.
 
-## 2. Lab scope
+## 2. VM creation and lab setup
 
 I’m using a separate Windows 11 Pro VM for this assessment. I’ll check each requirement against the VM’s edition, domain status and role before changing any settings.
+
+**January 1, 2027 · Scan troubleshooting** — After creating the VM, I signed in, disabled Windows Firewall and restarted the Tenable compliance scan. At the time of this entry, the scan was still running. I haven’t confirmed whether the firewall affected the first attempt.
+
+**Baseline follow-up** — Re-enable Windows Firewall, verify scanner access and repeat the scan with the firewall enabled. Keep the troubleshooting results separate from the baseline used to measure remediation.
 
 ## 3. Tenable baseline
 
