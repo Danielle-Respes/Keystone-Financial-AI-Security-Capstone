@@ -1,58 +1,95 @@
-# Windows 11 hardening | Microsoft Windows 11 STIG V2R11
+# Windows 11 hardening | DISA STIG V2R11
 
-**0 of 10 remediations verified** · Azure lab · Tenable Policy Compliance Auditing · PowerShell
+**Keystone Financial** · Guided Cyber Range lab · Azure · Tenable · January 1, 2027
 
-## 1. Candidate controls
+I investigated a registry access error and verified that Tenable completed an authenticated scan of my Windows 11 lab VM. **149 of 257 controls failed.** I selected ten failed controls for manual testing and PowerShell remediation.
 
-I configured the V2R11 audit in Tenable. These ten candidates are a starting point. I’ll select the final controls from applicable failures in the authenticated baseline scan.
+| Controls assessed | Failed | Passed | Warnings | Errors |
+| ---: | ---: | ---: | ---: | ---: |
+| **257** | **149** | **97** | **10** | **1** |
 
-[View the full V2R11 benchmark](https://stigaview.com/products/win11/v2r11/onepage/) · [Tenable audit](https://www.tenable.com/audits/DISA_STIG_Microsoft_Windows_11_v2r11)
+**0 of 10 fixes verified.** Three high-severity findings in my shortlist involve AutoPlay and AutoRun. The remaining seven cover logging, account policies and remote management.
 
-| STIG ID | Control summary | Severity | Baseline | Fix | Retest |
-| --- | --- | --- | --- | --- | --- |
-| [WN11-CC-000066](https://stigaview.com/products/win11/v2r11/WN11-CC-000066/) | Include command lines in process creation events | CAT II | Pending | — | — |
-| [WN11-CC-000180](https://stigaview.com/products/win11/v2r11/WN11-CC-000180/) | Turn off AutoPlay for non-volume devices | CAT I | Pending | — | — |
-| [WN11-CC-000185](https://stigaview.com/products/win11/v2r11/WN11-CC-000185/) | Block automatic execution of AutoRun commands | CAT I | Pending | — | — |
-| [WN11-CC-000190](https://stigaview.com/products/win11/v2r11/WN11-CC-000190/) | Turn off AutoPlay on all drives | CAT I | Pending | — | — |
-| [WN11-AU-000050](https://stigaview.com/products/win11/v2r11/WN11-AU-000050/) | Audit successful process creation | CAT II | Pending | — | — |
-| [WN11-AU-000035](https://stigaview.com/products/win11/v2r11/WN11-AU-000035/) | Audit failed user account management operations | CAT II | Pending | — | — |
-| [WN11-AC-000020](https://stigaview.com/products/win11/v2r11/WN11-AC-000020/) | Remember the last 24 passwords | CAT II | Pending | — | — |
-| [WN11-AC-000030](https://stigaview.com/products/win11/v2r11/WN11-AC-000030/) | Set a minimum password age of at least one day | CAT II | Pending | — | — |
-| [WN11-CC-000326](https://stigaview.com/products/win11/v2r11/WN11-CC-000326/) | Enable PowerShell script block logging | CAT II | Pending | — | — |
-| [WN11-CC-000335](https://stigaview.com/products/win11/v2r11/WN11-CC-000335/) | Block unencrypted traffic from the WinRM client | CAT II | Pending | — | — |
+## 1. Ten controls to remediate
 
-Each ID links to the full requirement and check procedure. A dash means no action has been documented.
+Each ID links to its check procedure. A dash means the test is pending.
+
+| STIG ID | Control summary | Severity | Baseline | Manual | Undo | Script |
+| --- | --- | --- | --- | --- | --- | --- |
+| [WN11-CC-000066](https://stigaview.com/products/win11/v2r11/WN11-CC-000066/) | Include command lines in process creation events | CAT II | **Fail** | — | — | — |
+| [WN11-CC-000180](https://stigaview.com/products/win11/v2r11/WN11-CC-000180/) | Turn off AutoPlay for non-volume devices | CAT I | **Fail** | — | — | — |
+| [WN11-CC-000185](https://stigaview.com/products/win11/v2r11/WN11-CC-000185/) | Block automatic execution of AutoRun commands | CAT I | **Fail** | — | — | — |
+| [WN11-CC-000190](https://stigaview.com/products/win11/v2r11/WN11-CC-000190/) | Turn off AutoPlay on all drives | CAT I | **Fail** | — | — | — |
+| [WN11-AU-000050](https://stigaview.com/products/win11/v2r11/WN11-AU-000050/) | Audit successful process creation | CAT II | **Fail** | — | — | — |
+| [WN11-AU-000035](https://stigaview.com/products/win11/v2r11/WN11-AU-000035/) | Audit failed user account management operations | CAT II | **Fail** | — | — | — |
+| [WN11-AC-000020](https://stigaview.com/products/win11/v2r11/WN11-AC-000020/) | Remember the last 24 passwords | CAT II | **Fail** | — | — | — |
+| [WN11-AC-000030](https://stigaview.com/products/win11/v2r11/WN11-AC-000030/) | Set a minimum password age of at least one day | CAT II | **Fail** | — | — | — |
+| [WN11-CC-000326](https://stigaview.com/products/win11/v2r11/WN11-CC-000326/) | Enable PowerShell script block logging | CAT II | **Fail** | — | — | — |
+| [WN11-CC-000335](https://stigaview.com/products/win11/v2r11/WN11-CC-000335/) | Block unencrypted traffic from the WinRM client | CAT II | **Fail** | — | — | — |
+
+<details>
+<summary><strong>Instructor example · Application event log size</strong></summary>
+
+[WN11-AU-000500](https://stigaview.com/products/win11/v2r11/WN11-AU-000500/) also failed. Tenable returned `NULL` for the policy value. The requirement is at least 32,768 KB. This instructor example is separate from the ten controls above.
+
+</details>
 
 ## 2. VM creation and lab setup
 
-I’m using a separate Windows 11 Pro VM for this assessment. I’ll check each requirement against the VM’s edition, domain status and role before changing any settings.
-
-**January 1, 2027 · Scan troubleshooting** — After creating the VM, I signed in, disabled Windows Firewall and restarted the Tenable compliance scan. At the time of this entry, the scan was still running. I haven’t confirmed whether the firewall affected the first attempt.
-
-**Baseline follow-up** — Re-enable Windows Firewall, verify scanner access and repeat the scan with the firewall enabled. Keep the troubleshooting results separate from the baseline used to measure remediation.
-
-## 3. Tenable baseline
+I rebuilt the Windows 11 lab VM separately from the honeypot, signed in through Azure Bastion and updated the scan target. I used the internal scanner and a private address. Windows Firewall was disabled during the lab run. Restoring it and confirming scanner access remain open tasks.
 
 <details>
-<summary><strong>How I configured the audit and investigated the invalid target error</strong></summary>
+<summary><strong>Scan configuration and the initial target error</strong></summary>
 
-I selected **Policy Compliance Auditing** and added **DISA Microsoft Windows 11 STIG v2r11**. When I tried to save, Tenable reported `Invalid 'targets' field`. The audit was listed, but I still needed to check the scan target.
+My first setup used Policy Compliance Auditing. After an `Invalid 'targets' field` message, I checked the VM’s private address and entered it under Basic → General → Targets. For the baseline I followed the instructor’s Advanced Network Scan workflow.
 
-| Scan setting | What to check |
+| Setting | Baseline configuration |
 | --- | --- |
-| Settings → Basic → General → Scanner | Select an internal scanner with access to the lab network. |
-| Settings → Basic → General → Targets | Enter only the assessment VM’s private IPv4 address from Azure Overview. |
-| User Permissions | Leave Default at No Access for this individual scan. This controls scan sharing. |
-| Credentials → Windows | Use the VM’s local administrator credentials for the authenticated checks. |
-| Compliance | Confirm that the Windows 11 V2R11 audit appears once. |
+| Discovery | Ping and fast network discovery enabled |
+| Authentication | Windows administrator credentials over SMB |
+| Compliance | [DISA Windows 11 V2R11](https://www.tenable.com/audits/DISA_STIG_Microsoft_Windows_11_v2r11) |
+| Evidence | Nessus Scan Information (19506) and Windows Compliance Checks (21156) |
 
-**Pending validation** · Save and launch the scan, confirm successful Windows authentication and review the audit results. Preserve a dated baseline before making changes. An empty result does not establish compliance.
+</details>
+
+## 3. How I verified the baseline
+
+<details>
+<summary><strong>Why a completed scan returned no usable STIG results</strong></summary>
+
+The first export showed that the scanner reached the VM. Plugin 19506 reported no credentialed checks. Plugin 21156 returned `REG_ERROR_HKLM_CONNECT` while reading the Windows build number. That explained why Tenable couldn’t establish whether the Windows 11 audit applied.
+
+| Evidence | Earlier scan | Baseline |
+| --- | --- | --- |
+| Duration | 1 min 6 sec | 29 min 36 sec |
+| Credentialed checks | No | Yes, via SMB |
+| Windows 11 applicability | Registry warning | Passed |
+| Individual STIG results | 0 | 257 |
+
+I reviewed Remote Registry access with AI assistance. The successful export confirmed Windows build 26200 and showed that Tenable stopped Remote Registry after scanning. I couldn’t isolate which change restored access.
+
+**What I learned** — I now check authentication and audit applicability before interpreting a zero on the vulnerability dashboard.
+
+</details>
+
+<details>
+<summary><strong>How I counted the results and handled the error</strong></summary>
+
+The CSV contained 261 rows. Three reported scanner diagnostics and one confirmed that the audit applied to Windows 11. Excluding those four left 257 unique STIG IDs.
+
+The ten warnings need review. [WN11-00-000065](https://stigaview.com/products/win11/v2r11/WN11-00-000065/) returned an error because the scanner lacked user information to assess inactive accounts. I counted it separately from failures.
 
 </details>
 
 ## 4. Our remediation methodology
 
-### How we’ll select our 10 STIGs
+| Baseline | Manual change and restart | Restore original setting | PowerShell implementation |
+| --- | --- | --- | --- |
+| **Fail** | Rescan for **Pass** | Rescan for **Fail** | Rescan for **Pass** |
+
+I’ll record the original setting before each change, use the same audit version for each rescan and preserve all four results. After verification, I’ll publish the documented script using the [internship template](https://github.com/joshmadakor1/lognpacific-public/blob/main/cyber-range/vulnerability-remediations/__template_remediation-STIG-ID-WN11-AU-000500.ps1) and add its link to my experience tracker.
+
+### How I grouped the ten controls
 
 | Difficulty | Quantity | Focus |
 | --- | ---: | --- |
@@ -64,11 +101,6 @@ I selected **Policy Compliance Auditing** and added **DISA Microsoft Windows 11 
 | **Total** | **10** | |
 
 Difficulty estimates the work involved. The CAT rating in the first table describes the severity assigned by DISA.
-
-1. **Select** applicable failures and confirm the internship’s required benchmark and PowerShell template. Replace any candidate that already passes or does not apply.
-2. **Record** the original setting, timestamp, expected result and rollback steps.
-3. **Remediate** one control at a time with PowerShell and check for unintended effects.
-4. **Verify** using the same audit version or the published check procedure. Count a fix only when the evidence shows a change from failed to passed.
 
 <details>
 <summary><strong>Evidence and rollback checklist for each control</strong></summary>
