@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="190" viewBox="0 0 1100 190" role="img" aria-label="Honeypot &amp; Digital Forensics">
+<rect width="1100" height="190" rx="22" fill="#132942"/>
+<g transform="translate(100 95)"><g fill="none" stroke="#65dbe9" stroke-width="2"><circle r="55"/><ellipse rx="24" ry="55"/><path d="M-55 0H55M-48-26H48M-48 26H48"/><path d="M-56 25Q-18-78 50-19" stroke="#ffb47f" stroke-width="4"/></g><g fill="#ffb47f"><circle cx="-56" cy="25" r="6"/><circle cx="50" cy="-19" r="6"/></g></g>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#ffffff">
+<text x="198" y="49" fill="#65dbe9" font-size="18" font-weight="bold" letter-spacing="2">INCIDENT REPORT PUBLISHED</text>
+<text x="196" y="102" font-size="42" font-weight="bold">Honeypot &amp; Digital Forensics</text>
+<text x="198" y="148" font-size="23">Trace a MySQL ransom demand through database and Windows logs.</text></g>
+<g transform="translate(1030 95)" stroke="#65dbe9" fill="none"><circle r="32" stroke-width="2"/><path d="M-14 0H13 M2-11L13 0 2 11" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
