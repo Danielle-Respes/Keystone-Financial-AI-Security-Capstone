@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="412" viewBox="0 0 1080 412" role="img" aria-labelledby="title desc">
+<title id="title">Windows 11 compliance baseline</title><desc id="desc">257 STIG controls assessed. 149 failed, 97 passed, 10 warnings, 1 error.</desc>
+<rect x="1" y="1" width="1078" height="410" rx="27" fill="#faf9ff" stroke="#dfdcfa" stroke-width="2"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#302960">
+<circle cx="202" cy="206" r="172" fill="white" stroke="#e5e1fc" stroke-width="2"/>
+<circle cx="202" cy="206" r="161" fill="none" stroke="#bcb5eb" stroke-width="6" stroke-dasharray="2 12.05"/>
+<path d="M202.0000 73.0000 A133 133 0 1 1 138.0978 322.6427" stroke="#f57665" stroke-width="35" fill="none"/>
+<g transform="translate(412 84)">
+<rect width="300" height="132" rx="19" fill="#ffede8"/>
+<circle cx="37" cy="36" r="16" fill="#ac342a"/><path d="M -6 -6 L 6 6 M 6 -6 L -6 6" transform="translate(37 36)" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="44" font-size="24" font-weight="bold" fill="#ac342a">Failed</text>
+<text x="22" y="108" font-size="56" font-weight="bold">149</text><text x="276" y="106" font-size="27" text-anchor="end" fill="#ac342a">58.0%</text></g>
+<path d="M138.0978 322.6427 A133 133 0 0 1 166.6619 77.7806" stroke="#5954d6" stroke-width="35" fill="none"/>
+<g transform="translate(730 84)">
+<rect width="300" height="132" rx="19" fill="#ececff"/>
+<circle cx="37" cy="36" r="16" fill="#4139ae"/><path d="M-8 0 -3 5 8-6" transform="translate(37 36)" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="44" font-size="24" font-weight="bold" fill="#4139ae">Passed</text>
+<text x="22" y="108" font-size="56" font-weight="bold">97</text><text x="276" y="106" font-size="27" text-anchor="end" fill="#4139ae">37.7%</text></g>
+<path d="M166.6619 77.7806 A133 133 0 0 1 198.7487 73.0397" stroke="#f3b536" stroke-width="35" fill="none"/>
+<g transform="translate(412 232)">
+<rect width="300" height="132" rx="19" fill="#fff3d7"/>
+<circle cx="37" cy="36" r="16" fill="#8a5307"/><path d="M0-7V1M0 7v.1" transform="translate(37 36)" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="44" font-size="24" font-weight="bold" fill="#8a5307">Warnings</text>
+<text x="22" y="108" font-size="56" font-weight="bold">10</text><text x="276" y="106" font-size="27" text-anchor="end" fill="#8a5307">3.9%</text></g>
+<path d="M198.7487 73.0397 A133 133 0 0 1 202.0000 73.0000" stroke="#ac77e5" stroke-width="35" fill="none"/>
+<g transform="translate(730 232)">
+<rect width="300" height="132" rx="19" fill="#f5ebff"/>
+<circle cx="37" cy="36" r="16" fill="#773aae"/><path d="M-7 0H7" transform="translate(37 36)" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="44" font-size="24" font-weight="bold" fill="#773aae">Error</text>
+<text x="22" y="108" font-size="56" font-weight="bold">1</text><text x="276" y="106" font-size="27" text-anchor="end" fill="#773aae">0.4%</text></g>
+<text x="202" y="215" text-anchor="middle" font-size="78" font-weight="bold">257</text>
+<text x="202" y="251" text-anchor="middle" font-size="22" letter-spacing="2">CONTROLS</text>
+<text x="412" y="59" font-size="34" font-weight="bold">Compliance baseline</text>
+<text x="1030" y="57" font-size="20" text-anchor="end" font-weight="bold" fill="#6456bb">STIG V2R11</text>
+<path id="spark" d="M58 37Q61 57 78 58Q61 61 58 79Q55 61 38 58Q55 55 58 37" fill="#ac77e5"/>
+<path d="M349 334Q352 352 369 354Q352 356 349 374Q346 356 329 354Q346 352 349 334" fill="#f3b536"/>
+<circle cx="83" cy="34" r="5" fill="#f57665"/><circle cx="322" cy="378" r="5" fill="#5954d6"/>
+</g></svg>
