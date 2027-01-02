@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="190" viewBox="0 0 1100 190" role="img" aria-label="AI Security Assessment">
+<rect width="1100" height="190" rx="22" fill="#fff2df"/>
+<g transform="translate(100 95)"><g stroke="#ac4f23" fill="none" stroke-width="4"><path d="M-36-32L36 0 -36 32M-36 0H36"/><g fill="#ffbf65"><circle cx="-36" cy="-32" r="10"/><circle cx="-36" cy="32" r="10"/><circle cx="-36" r="10"/></g><path d="M37-27Q40-3 63 0Q40 3 37 27Q34 3 11 0Q34-3 37-27Z" fill="#e8834d"/></g></g>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#56301f">
+<text x="198" y="49" fill="#a34619" font-size="18" font-weight="bold" letter-spacing="2">EVALUATION PLANNED</text>
+<text x="196" y="102" font-size="42" font-weight="bold">AI Security Assessment</text>
+<text x="198" y="148" font-size="23">See how I plan to test an AI assistant’s incident triage decisions.</text></g>
+<g transform="translate(1030 95)" stroke="#a34619" fill="none"><circle r="32" stroke-width="2"/><path d="M-14 0H13 M2-11L13 0 2 11" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
