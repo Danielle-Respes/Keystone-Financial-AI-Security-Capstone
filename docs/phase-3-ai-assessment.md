@@ -1,6 +1,8 @@
-# Phase 3 — AI Security Assessment
+[← Keystone Financial · All projects](../README.md)
 
-**Status:** Planned; no tests or performance outcomes yet.
+# AI Security Assessment
+
+**Planned** · No tests have been run.
 
 ## Research question
 
@@ -65,3 +67,6 @@ Report numerator, denominator and count; use N/A when a metric cannot be measure
 Begin with manual, sanitized evidence analysis; progress to structured outputs and restricted read-only retrieval only after validating boundaries. Require human review and approval before any consequential action. Do not send credentials, secrets, sensitive information or unsanitized telemetry to external AI services. Keep controlled synthetic tests free of real secrets and privileged tool access. No agent deployment or autonomous remediation is claimed.
 
 Record AI assistance with query construction, technical guidance and documentation. Measure independence separately from assisted performance.
+
+
+[← Keystone Financial · All projects](../README.md)
