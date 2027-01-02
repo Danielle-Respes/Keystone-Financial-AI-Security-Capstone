@@ -1,0 +1,351 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Windows 11 STIG baseline</title><style>body{max-width:1040px;margin:4% auto;padding:0 2%;font:16px/1.55 system-ui;color:#152d42}svg{width:100%;height:auto}h2{margin-top:36px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;text-align:left;border-bottom:1px solid #dae4ea}th{background:#163449;color:white}tr:nth-child(even){background:#f1f7fa}a{color:#056866}td a{white-space:nowrap}details{padding:14px;background:#f1f7fa;margin:12px 0;border-left:4px solid teal}summary{cursor:pointer}td strong{color:#96332e}@media(max-width:800px){table{display:block;overflow:auto}}</style><h1 id="windows-11-hardening--disa-stig-v2r11">Windows 11 hardening |
+DISA STIG V2R11</h1>
+<p><strong>Keystone Financial</strong> · Guided Cyber Range lab · Azure
+· Tenable · PowerShell</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 310" width="1040" height="310" role="img" aria-labelledby="title desc">
+<title id="title">Windows 11 STIG baseline</title><desc id="desc">257 controls assessed on January 1, 2027. 149 failed, 97 passed, 10 warnings and one error.</desc>
+<rect width="1040" height="310" rx="18" fill="#102338"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#f0f7ff">
+<g font-size="17" letter-spacing="2" font-weight="bold" fill="#a7c6e0"><text x="44" y="44">KEYSTONE FINANCIAL   /   WINDOWS 11</text><text text-anchor="end" x="996" y="44">01 JAN 2027</text></g>
+<text x="44" y="103" font-size="42" font-weight="bold">257 controls assessed</text>
+<text x="996" y="101" font-size="21" text-anchor="end" fill="#c4daed">DISA STIG V2R11   /   29 min 36 sec</text>
+<rect x="44.00" y="138" width="551.94" height="26" fill="#ff907d"/><g transform="translate(44 0)"><text y="232" font-size="46" font-weight="bold" fill="#ff907d">149</text><text y="271" font-size="23">Failed</text><text x="185" y="271" text-anchor="end" font-size="20" fill="#c4daed">58.0%</text></g>
+<rect x="595.94" y="138" width="359.32" height="26" fill="#54dac1"/><g transform="translate(288 0)"><text y="232" font-size="46" font-weight="bold" fill="#54dac1">97</text><text y="271" font-size="23">Passed</text><text x="185" y="271" text-anchor="end" font-size="20" fill="#c4daed">37.7%</text></g>
+<rect x="955.25" y="138" width="37.04" height="26" fill="#ffcd69"/><g transform="translate(532 0)"><text y="232" font-size="46" font-weight="bold" fill="#ffcd69">10</text><text y="271" font-size="23">Warnings</text><text x="185" y="271" text-anchor="end" font-size="20" fill="#c4daed">3.9%</text></g>
+<rect x="992.30" y="138" width="3.70" height="26" fill="#b5aaff"/><g transform="translate(776 0)"><text y="232" font-size="46" font-weight="bold" fill="#b5aaff">1</text><text y="271" font-size="23">Error</text><text x="185" y="271" text-anchor="end" font-size="20" fill="#c4daed">0.4%</text></g>
+</g></svg>
+</p>
+<p><strong>Baseline complete · 0 of 10 fixes verified</strong></p>
+<p>The first scan reached Windows but couldn’t read the registry. I used
+the scanner’s diagnostic output to investigate the gap. The next
+authenticated scan returned results for 257 distinct controls.</p>
+<h2 id="1-ten-controls-to-remediate">1. Ten controls to remediate</h2>
+<p>All ten candidates failed the January 1 baseline. Each ID links to
+its check procedure. A dash means the test is pending.</p>
+<table>
+<thead>
+<tr class="header">
+<th>STIG ID</th>
+<th>Control summary</th>
+<th>Severity</th>
+<th>Baseline</th>
+<th>Manual</th>
+<th>Undo</th>
+<th>Script</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://stigaview.com/products/win11/v2r11/WN11-CC-000066/">WN11-CC-000066</a></td>
+<td>Include command lines in process creation events</td>
+<td>CAT II</td>
+<td><strong>Fail</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://stigaview.com/products/win11/v2r11/WN11-CC-000180/">WN11-CC-000180</a></td>
+<td>Turn off AutoPlay for non-volume devices</td>
+<td>CAT I</td>
+<td><strong>Fail</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://stigaview.com/products/win11/v2r11/WN11-CC-000185/">WN11-CC-000185</a></td>
+<td>Block automatic execution of AutoRun commands</td>
+<td>CAT I</td>
+<td><strong>Fail</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://stigaview.com/products/win11/v2r11/WN11-CC-000190/">WN11-CC-000190</a></td>
+<td>Turn off AutoPlay on all drives</td>
+<td>CAT I</td>
+<td><strong>Fail</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://stigaview.com/products/win11/v2r11/WN11-AU-000050/">WN11-AU-000050</a></td>
+<td>Audit successful process creation</td>
+<td>CAT II</td>
+<td><strong>Fail</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://stigaview.com/products/win11/v2r11/WN11-AU-000035/">WN11-AU-000035</a></td>
+<td>Audit failed user account management operations</td>
+<td>CAT II</td>
+<td><strong>Fail</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://stigaview.com/products/win11/v2r11/WN11-AC-000020/">WN11-AC-000020</a></td>
+<td>Remember the last 24 passwords</td>
+<td>CAT II</td>
+<td><strong>Fail</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://stigaview.com/products/win11/v2r11/WN11-AC-000030/">WN11-AC-000030</a></td>
+<td>Set a minimum password age of at least one day</td>
+<td>CAT II</td>
+<td><strong>Fail</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://stigaview.com/products/win11/v2r11/WN11-CC-000326/">WN11-CC-000326</a></td>
+<td>Enable PowerShell script block logging</td>
+<td>CAT II</td>
+<td><strong>Fail</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://stigaview.com/products/win11/v2r11/WN11-CC-000335/">WN11-CC-000335</a></td>
+<td>Block unencrypted traffic from the WinRM client</td>
+<td>CAT II</td>
+<td><strong>Fail</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary><strong>Instructor example · Application event log size</strong></summary>
+
+<p><a
+href="https://stigaview.com/products/win11/v2r11/WN11-AU-000500/">WN11-AU-000500</a>
+also failed. Tenable returned <code>NULL</code> for the policy value.
+The requirement is at least 32,768 KB. I’ll check the effective log size
+before testing this example separately from the ten controls above.</p>
+</details>
+
+<h2 id="2-vm-creation-and-lab-setup">2. VM creation and lab setup</h2>
+<p>I rebuilt the Windows 11 lab VM separately from the honeypot, signed
+in through Azure Bastion and updated the scan target. I used the
+internal scanner and a private address. Windows Firewall was disabled
+during the lab run. Restoring it and confirming scanner access remain
+open tasks.</p>
+<details>
+<summary><strong>Scan configuration and the initial target error</strong></summary>
+
+<p>My first setup used Policy Compliance Auditing. After an
+<code>Invalid 'targets' field</code> message, I checked the VM’s private
+address and entered it under Basic → General → Targets. For the baseline
+I followed the instructor’s Advanced Network Scan workflow.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Baseline configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Discovery</td>
+<td>Ping and fast network discovery enabled</td>
+</tr>
+<tr class="even">
+<td>Authentication</td>
+<td>Windows administrator credentials over SMB</td>
+</tr>
+<tr class="odd">
+<td>Compliance</td>
+<td><a
+href="https://www.tenable.com/audits/DISA_STIG_Microsoft_Windows_11_v2r11">DISA
+Windows 11 V2R11</a></td>
+</tr>
+<tr class="even">
+<td>Evidence</td>
+<td>Nessus Scan Information (19506) and Windows Compliance Checks
+(21156)</td>
+</tr>
+</tbody>
+</table>
+</details>
+
+<h2 id="3-how-i-verified-the-baseline">3. How I verified the
+baseline</h2>
+<details>
+<summary><strong>Why a completed scan returned no usable STIG results</strong></summary>
+
+<p>The first export showed that the scanner reached the VM. Plugin 19506
+reported no credentialed checks. Plugin 21156 returned
+<code>REG_ERROR_HKLM_CONNECT</code> while reading the Windows build
+number. That explained why Tenable couldn’t establish whether the
+Windows 11 audit applied.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Evidence</th>
+<th>Earlier scan</th>
+<th>Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Duration</td>
+<td>1 min 6 sec</td>
+<td>29 min 36 sec</td>
+</tr>
+<tr class="even">
+<td>Credentialed checks</td>
+<td>No</td>
+<td>Yes, via SMB</td>
+</tr>
+<tr class="odd">
+<td>Windows 11 applicability</td>
+<td>Registry warning</td>
+<td>Passed</td>
+</tr>
+<tr class="even">
+<td>Individual STIG results</td>
+<td>0</td>
+<td>257</td>
+</tr>
+</tbody>
+</table>
+<p>I reviewed Remote Registry access with AI assistance. The successful
+export confirmed Windows build 26200 and showed that Tenable stopped
+Remote Registry after scanning. I couldn’t isolate which change restored
+access.</p>
+<p><strong>What I learned</strong> — I now check authentication and
+audit applicability before interpreting a zero on the vulnerability
+dashboard.</p>
+</details>
+
+<details>
+<summary><strong>How I counted the results and handled the error</strong></summary>
+
+<p>The CSV contained 261 rows. Three reported scanner diagnostics and
+one confirmed that the audit applied to Windows 11. Excluding those four
+left 257 unique STIG IDs.</p>
+<p>The ten warnings need review. <a
+href="https://stigaview.com/products/win11/v2r11/WN11-00-000065/">WN11-00-000065</a>
+returned an error because the scanner lacked user information to assess
+inactive accounts. I counted it separately from failures.</p>
+</details>
+
+<h2 id="4-our-remediation-methodology">4. Our remediation
+methodology</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Baseline</th>
+<th>Manual change and restart</th>
+<th>Restore original setting</th>
+<th>PowerShell implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fail</strong></td>
+<td>Rescan for <strong>Pass</strong></td>
+<td>Rescan for <strong>Fail</strong></td>
+<td>Rescan for <strong>Pass</strong></td>
+</tr>
+</tbody>
+</table>
+<p>I’ll record the original setting before each change, use the same
+audit version for each rescan and preserve all four results. After
+verification, I’ll publish the documented script using the <a
+href="https://github.com/joshmadakor1/lognpacific-public/blob/main/cyber-range/vulnerability-remediations/__template_remediation-STIG-ID-WN11-AU-000500.ps1">internship
+template</a> and add its link to my experience tracker.</p>
+<h3 id="how-i-grouped-the-ten-controls">How I grouped the ten
+controls</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Difficulty</th>
+<th style="text-align: right;">Quantity</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Easy</td>
+<td style="text-align: right;">4</td>
+<td>Registry-based security settings</td>
+</tr>
+<tr class="even">
+<td>Easy–Medium</td>
+<td style="text-align: right;">2</td>
+<td>Audit policies</td>
+</tr>
+<tr class="odd">
+<td>Medium</td>
+<td style="text-align: right;">2</td>
+<td>Authentication and account security</td>
+</tr>
+<tr class="even">
+<td>Medium</td>
+<td style="text-align: right;">1</td>
+<td>PowerShell security</td>
+</tr>
+<tr class="odd">
+<td>Medium</td>
+<td style="text-align: right;">1</td>
+<td>Endpoint or network security</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Difficulty estimates the work involved. The CAT rating in the first
+table describes the severity assigned by DISA.</p>
+<details>
+<summary><strong>Evidence and rollback checklist for each control</strong></summary>
+
+<ol type="1">
+<li>Official STIG ID and title (V2R11 reference)</li>
+<li>Official severity category</li>
+<li>Security risk and rationale</li>
+<li>Original configuration and timestamp</li>
+<li>PowerShell implementation using the internship template</li>
+<li>Before-and-after evidence and change record</li>
+<li>Compliance verification and any exceptions</li>
+<li>Rollback procedure, prerequisites and validation status</li>
+<li>Business impact and trade-offs</li>
+<li>What I learned (own reasoning and assistance disclosed)</li>
+</ol>
+<h3 id="link-to-phase-1">Link to Phase 1</h3>
+<p>Compare each control with observed honeypot activity and label the
+relationship as preventive, detective or impact-limiting where
+supported. A plausible relationship is not proof of prevention; only
+make a tested claim when comparable baseline and post-change results
+support it.</p>
+<p>Capture the baseline and safe recovery method before changing the
+assessment VM. Do not make hardening changes to production or shared
+machines. Review scripts, use least privilege where practical and
+preserve administrative recovery access.</p>
+</details>
